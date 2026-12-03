@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "About kyberlib and its author, Sebastien Rousseau | kyberlib"
-description: "Who builds kyberlib, and the facts about the project: its crates, licence, minimum Rust version, latest release, versioning policy and where its source and security policy live."
+description: "Who builds kyberlib, and the project facts: its crates, licence, minimum Rust version, latest release, versioning policy and where its source lives."
 keywords: "kyberlib author, sebastien rousseau, kyberlib licence, kyberlib versions"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -33,11 +33,11 @@ ML-KEM.
 | **Minimum Rust version** | 1.89 |
 | **Licence** | Apache-2.0 or MIT, at your option |
 | **Standard** | FIPS 203 ML-KEM: ML-KEM-512, ML-KEM-768, ML-KEM-1024 |
-| **Latest release** | [0.0.11](https://crates.io/crates/kyberlib/0.0.11), 26 October 2026 |
+| **Latest release** | [0.0.18](https://crates.io/crates/kyberlib/0.0.18), 27 November 2026 |
 | **Source** | [github.com/sebastienrousseau/kyberlib](https://github.com/sebastienrousseau/kyberlib) |
 | **API reference** | [docs.rs/kyberlib](https://docs.rs/kyberlib) |
 | **Security policy** | [SECURITY.md](https://github.com/sebastienrousseau/kyberlib/security/policy) |
-| **Contact** | contact@kyberlib.com |
+| **Contact** | The [contact page](/contact/); security reports through [GitHub](https://github.com/sebastienrousseau/kyberlib/security/advisories/new) |
 
 ## How is it versioned?
 

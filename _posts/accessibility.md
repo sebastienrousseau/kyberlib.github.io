@@ -17,7 +17,8 @@ lead: "kyberlib.com aims to be usable by everyone, with any input device and any
 ---
 ## How is the site built for accessibility?
 
-- The site uses the Prism theme with colours taken from the kyberlib logo.
+- The site uses its kyberlib theme, derived from Prism, with colours taken
+  from the kyberlib logo.
   Every text colour pair is checked at a contrast ratio of at least 7:1, and
   borders and focus rings at 3:1, in light and dark mode; the build fails if
   one falls short.

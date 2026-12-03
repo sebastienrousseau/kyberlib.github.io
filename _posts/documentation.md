@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "API guide: parameter sets, types and Cargo features | kyberlib"
-description: "A guide to kyberlib's API: the ML-KEM-512, 768 and 1024 types and their sizes, the typed KemCore API and the legacy functions, every Cargo feature, and the crates in the workspace."
+title: "API guide: parameter sets, types, features | kyberlib"
+description: "kyberlib's API: the ML-KEM-512, 768 and 1024 types and sizes, the typed KemCore API, the legacy functions, every Cargo feature and the workspace crates."
 keywords: "kyberlib api, KemCore, MlKem768, kyberlib cargo features, ML-KEM key sizes"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -43,32 +43,35 @@ typed one.
 The typed API enforces secret hygiene in the types. The legacy functions take
 and return raw byte arrays, which helps when migrating from 0.0.6 or
 serialising, but the caller then owns the job of not copying or logging the
-secret bytes. The legacy surface uses ML-KEM-768 by default and stays for
-compatibility.
+secret bytes. The legacy surface is ML-KEM-768 and stays for compatibility.
 
 ## Cargo features
 
 | Feature | Default | What it does |
 | :--- | :---: | :--- |
-| `kyber768` | yes | Selects ML-KEM-768 for the legacy free functions. Keep it when you turn default features off. |
 | `std` | yes | Adds `std::error::Error` for `KyberLibError`. Turn off for `no_std`. |
-| `kyber512`, `kyber1024` | no | Select ML-KEM-512 or ML-KEM-1024 for the legacy free functions instead. Enable at most one. |
-| `avx2` | no | x86-64 SIMD acceleration of the polynomial arithmetic. Permits `unsafe` in the SIMD module. |
-| `nasm` | no | The AVX2 backend assembled with NASM, for toolchains without the GNU assembler. |
-| `hazmat` | no | Exposes the IND-CPA primitives under the KEM. Bypasses the Fujisaki-Okamoto transform: for research and testing only. |
+| `fips` | no | Runs the typed API inside the AWS-LC FIPS module through `aws-lc-rs`. Needs CMake, Go and a C compiler. |
+| `hazmat` | no | Exposes the IND-CPA primitives under the KEM and the `Uake` and `Ake` key exchanges. Bypasses the Fujisaki-Okamoto transform: for research and testing only. |
 | `90s`, `90s-fixslice` | no | Kyber Round 3's AES-CTR and SHA-2 variant. Not part of FIPS 203; kept for compatibility. |
-| `fips`, `verified` | no | Placeholders for planned backends (`aws-lc-rs` and `libcrux-ml-kem`). Not implemented: enabling one does nothing yet. |
+| `verified` | no | Reserved for a `libcrux-ml-kem` backend. Enabling it does nothing yet. |
+| `wasm`, `zeroize` | no | No-ops kept for compatibility with 0.0.6. |
 
-The typed `MlKem512`, `MlKem768` and `MlKem1024` types work whichever
-parameter-set feature is on.
+The parameter set is a type, not a feature: `MlKem512`, `MlKem768` and
+`MlKem1024` work in every build. The `kyber512`, `kyber768` and `kyber1024`
+features were removed in 0.0.17, and the `avx2` and `nasm` features in
+0.0.16.
 
 ## Authenticated key exchange
 
 `Uake` (the server is authenticated) and `Ake` (both sides are
-authenticated) wrap the legacy surface in a key-exchange handshake:
+authenticated) wrap the legacy surface in a key-exchange handshake. Since
+0.0.15 they live in `kyberlib::hazmat::kex`, behind the `hazmat` feature,
+because their authentication is implicit only: there is no key confirmation
+or transcript binding, and neither protocol is standardised
+([ADR 0008](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0008-kex-to-hazmat.md)).
 
 ```rust
-use kyberlib::{keypair, Uake};
+use kyberlib::{hazmat::kex::Uake, keypair};
 
 let mut alice = Uake::new();
 let mut bob = Uake::new();
@@ -87,9 +90,8 @@ assert_eq!(alice.shared_secret, bob.shared_secret);
 | :--- | :--- | :--- |
 | `kyberlib` | The core library: FIPS 203 ML-KEM, `no_std` with `alloc` | [Yes](https://crates.io/crates/kyberlib) |
 | `kyberlib-wasm` | `wasm-bindgen` bindings for browsers and JavaScript runtimes | [Yes](https://crates.io/crates/kyberlib-wasm) |
-| `kyberlib-hybrid` | X25519MLKEM768 hybrid key exchange for TLS 1.3 | Not yet |
-| `kyberlib-pkcs8` | PKCS#8 and SubjectPublicKeyInfo encoding | Not yet: a skeleton |
-| `kyberlib-asm` | Planned home of the SIMD backends | Not yet: a skeleton |
+| `kyberlib-hybrid` | The TLS 1.3 hybrid groups X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024, and the X-Wing KEM | Not until the audit |
+| `kyberlib-pkcs8` | PKCS#8, SubjectPublicKeyInfo and PEM per RFC 9935, including encrypted PKCS#8 | Not until the audit |
 
 ## Where is the full reference?
 
@@ -97,4 +99,4 @@ Every public item is documented, which the crate enforces with
 `#![deny(missing_docs)]`. The rendered reference is on
 [docs.rs/kyberlib](https://docs.rs/kyberlib), and the design decisions are in
 the repository's
-[architecture decision records](https://github.com/sebastienrousseau/kyberlib/tree/main/doc/adr).
+[architecture decision records](https://github.com/sebastienrousseau/kyberlib/tree/main/docs/adr).
