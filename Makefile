@@ -19,6 +19,7 @@ build:
 	python3 scripts/anchor_headings.py docs
 	python3 scripts/post-build.py
 	python3 scripts/og_images.py
+	python3 scripts/check-seo.py docs https://kyberlib.com
 	ssg audit -o docs -f ssg.toml --skip-network
 
 serve: build
