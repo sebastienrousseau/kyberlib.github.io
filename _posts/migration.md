@@ -13,7 +13,7 @@ schema: "page"
 changefreq: "monthly"
 eyebrow: "Migration"
 headline: "Moving to kyberlib's FIPS 203 API"
-lead: "What breaks when you upgrade from kyberlib 0.0.6, and what to check when you switch from another crate."
+lead: "What breaks when you upgrade from kyberlib 0.0.6 or 0.0.11, and what to check when you switch from another crate."
 nav_migration: "true"
 ---
 ## From kyberlib 0.0.6 or earlier
