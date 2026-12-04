@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-.PHONY: all build serve screenshot clean help
+.PHONY: all build serve screenshot theme-sync clean help
 
 all: build
 
@@ -7,6 +7,7 @@ help:
 	@echo "make build  - build the site into docs/ and run every check"
 	@echo "make serve  - build, then serve docs/ on http://127.0.0.1:8000"
 	@echo "make screenshot - render static/images/screenshot.png from the build"
+	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/kyberlib - copy _layouts/ from the theme"
 	@echo "make clean  - remove build output"
 
 # contrast.py gates the colour tokens (WCAG AAA text, 3:1 UI); ssg's own
@@ -27,6 +28,15 @@ serve: build
 
 screenshot: build
 	scripts/screenshot.sh
+
+# The layouts come from themes/kyberlib in ssg-themes.github.io.
+# Copy them over _layouts/ and show what changed; CI runs the same
+# target against the commit pinned in quality-gate.yml.
+theme-sync:
+	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)"; exit 1; }
+	rm -rf _layouts
+	cp -R "$(THEME_DIR)/_layouts" _layouts
+	@git --no-pager diff --stat -- _layouts
 
 clean:
 	rm -rf docs public .cache
