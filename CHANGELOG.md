@@ -4,6 +4,53 @@
 
 All notable changes to kyberlib.com are documented here.
 
+## [0.0.16] - Unreleased
+
+In lockstep with kyberlib 0.0.16.
+
+### Added
+
+- `scripts/check-seo.py` runs in `make build` and fails on the URL
+  defects Ahrefs Site Audit reports: internal links to `index.html` or
+  `.html`, sitemap entries that are not a page's canonical URL, hreflang
+  and `og:url` values that differ from the canonical, and published URLs
+  on a development host.
+- `make theme-sync`, and a CI job that fails when `_layouts/` differs
+  from `themes/kyberlib` in ssg-themes.github.io at the pinned commit.
+
+### Changed
+
+- Pages describe kyberlib 0.0.19, the latest release: install snippets,
+  the about page, release verification commands and a 0.0.19 changelog
+  entry. The home page's "In numbers" block is recounted at 0.0.19
+  (Rust 1.89, not 1.74; `kyberlib-asm`, removed in 0.0.16, is gone),
+  from theme commit `2afad61`.
+- The scheduled version check pins `actions/checkout` by commit.
+- The layouts now come from the `kyberlib` site theme in
+  ssg-themes.github.io. With them the site takes the gallery's 44px
+  round mode control, masthead links at least 44px wide (WCAG 2.5.5),
+  a Display P3 block for the accent and focus colours, and the theme's
+  code comment colour, which follows the mode toggle.
+- Built with ssg 0.0.77 (was 0.0.73), the latest release, locally and
+  in both workflows; CI checks the SHA-256 published with the release.
+- The pages describe kyberlib 0.0.18, the latest release (27 November
+  2026): install snippets without the removed `kyber768` feature, the
+  `fips` backend, `Uake` and `Ake` under `hazmat::kex`, Rust 1.89, the
+  hybrid and PKCS#8 crates, no AVX2 backend, and links to `docs/`. The
+  changelog page gains 0.0.17 and 0.0.18, and the migration page a
+  section for upgrades from 0.0.7 to 0.0.11.
+- Titles of at most 60 characters and descriptions of 70 to 160 on
+  every page (Ahrefs WI-15).
+
+### Fixed
+
+- Security reports went to contact@kyberlib.com, which cannot receive
+  mail (kyberlib.com has no MX record). `security.txt`, `SECURITY.md`
+  and every page now point to GitHub's private vulnerability reporting,
+  as the library's own policy does since 0.0.17.
+- The home page said unsafe code was allowed by the AVX2 backend and
+  that kyberlib needs Rust 1.74; neither is true since 0.0.16 and 0.0.11.
+
 ## [0.0.15] - Unreleased
 
 First tagged release of the site. It ships at the kyberlib family's

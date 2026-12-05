@@ -13,7 +13,7 @@
     </div>
     <!--
       Three cards, each a fact from the kyberlib repository: the ACVP
-      harness result (tests/test_acvp.rs), implicit rejection in
+      harness result (crates/kyberlib/tests/test_acvp.rs), implicit rejection in
       decapsulate, and the redacted Debug output of a decapsulation key
       (tests/snapshots). Decorative, so hidden from assistive technology:
       the same facts are in the page text below.
@@ -93,9 +93,9 @@
       </article>
       <article class="card">
         <span class="icon-badge badge-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg></span>
-        <h3>No unsafe code by default</h3>
-        <p>The default build compiles with unsafe code forbidden. Only the optional AVX2 backend opts back in.</p>
-        <a class="card-link" href="{{site_path}}features/#no-unsafe-code-in-the-default-build">How unsafe is contained</a>
+        <h3>No unsafe code</h3>
+        <p>Every build compiles with unsafe code forbidden, and no attribute in the crate can lift the ban.</p>
+        <a class="card-link" href="{{site_path}}features/#no-unsafe-code">How unsafe is kept out</a>
       </article>
       <article class="card">
         <span class="icon-badge badge-burgundy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg></span>
@@ -148,7 +148,7 @@
     <div class="dev-copy stack">
       <p class="eyebrow eyebrow-clay">Install</p>
       <h2 id="dev-heading">A shared secret in ten lines of Rust</h2>
-      <p class="lead dev-lead">Add the crate, generate a key pair, encapsulate against the public key and decapsulate with the secret key. kyberlib needs Rust 1.74 or newer.</p>
+      <p class="lead dev-lead">Add the crate, generate a key pair, encapsulate against the public key and decapsulate with the secret key. kyberlib needs Rust 1.89 or newer.</p>
       <ul class="pills" aria-label="Ways to add kyberlib">
         <li class="pill">cargo add kyberlib</li>
         <li class="pill">cargo add kyberlib-wasm</li>
@@ -219,7 +219,7 @@
     <div class="section-head section-head-centred">
       <p class="eyebrow">In numbers</p>
       <h2 id="scale-heading">What the workspace ships</h2>
-      <p class="lead mx-auto">Counted from the kyberlib repository at version 0.0.10.</p>
+      <p class="lead mx-auto">Counted from the kyberlib repository at version 0.0.19.</p>
     </div>
     <dl class="grid grid-4 stats">
       <div class="stat">
@@ -232,7 +232,7 @@
       </div>
       <div class="stat">
         <dt>Minimum Rust version</dt>
-        <dd>1.74</dd>
+        <dd>1.89</dd>
       </div>
       <div class="stat">
         <dt>Crates on crates.io</dt>
@@ -244,7 +244,6 @@
       <li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>kyberlib-wasm: on crates.io</li>
       <li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>kyberlib-hybrid: in the repository</li>
       <li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>kyberlib-pkcs8: in the repository</li>
-      <li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>kyberlib-asm: in the repository</li>
     </ul>
   </div>
 </section>

@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Security: threat model, constant-time claims and audit status | kyberlib"
-description: "How to report a vulnerability in kyberlib, what it defends against, which functions are constant time, its audit status, its supply-chain controls, and how to verify a release."
+title: "Security: threat model and audit status | kyberlib"
+description: "How to report a kyberlib vulnerability, its threat model, which functions are constant time, its audit status, supply-chain controls and release checks."
 keywords: "kyberlib security, ML-KEM constant time, KyberSlash, kyberlib audit, verify kyberlib release, SLSA"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -18,10 +18,12 @@ nav_security: "true"
 ---
 ## How do I report a vulnerability?
 
-Email **contact@kyberlib.com** with a description, the affected version
-(a commit hash if you have one), a reproducer and the impact you assessed.
-Reports are accepted in English or French. Please do not open a public GitHub
-issue for a security bug.
+Report it privately through GitHub's
+[private vulnerability reporting](https://github.com/sebastienrousseau/kyberlib/security/advisories/new)
+(the repository's Security tab, then *Report a vulnerability*), with a
+description, the affected version (a commit hash if you have one), a
+reproducer and the impact you assessed. Reports are accepted in English or
+French. Please do not open a public GitHub issue for a security bug.
 
 The project aims to acknowledge a report within 48 hours, assign a severity
 within 7 days, and fix critical issues within 30 days. Disclosure is
@@ -54,19 +56,22 @@ interface.
 
 ## Which functions are constant time?
 
-| Function | Reference backend | AVX2 backend |
-| :--- | :--- | :--- |
-| `decapsulate` | Constant time | Constant time |
-| `encapsulate` | Constant time | Constant time |
-| `verify`, `cmov` | Constant time | Constant time |
-| `poly_compress`, `poly_tomsg` | Constant time, KyberSlash audit clean | Constant time, SIMD multiply-high |
-| Key serialisation | Constant time in secret bytes | Constant time |
+| Function | Pure-Rust implementation |
+| :--- | :--- |
+| `decapsulate` | Constant time |
+| `encapsulate` | Constant time |
+| `verify`, `cmov` | Constant time |
+| `poly_compress`, `poly_tomsg` | Constant time, KyberSlash audit clean |
+| Key serialisation | Constant time in secret bytes |
+
+With the `fips` feature these operations run in the AWS-LC FIPS module, and
+its own constant-time properties apply.
 
 The claim is checked statistically with dudect, a Welch's t-test on timing
 distributions; the latest published results are on the
 [performance page](/benchmarks/#is-decapsulation-constant-time). The division
 audit is recorded in
-[ADR 0003](https://github.com/sebastienrousseau/kyberlib/blob/main/doc/adr/0003-kyberslash-audit.md)
+[ADR 0003](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0003-kyberslash-audit.md)
 and enforced by `scripts/kyberslash-guard.sh` in CI.
 
 ## Has it been audited?
@@ -76,16 +81,20 @@ complete and its findings are fixed and re-verified
 ([issue #177](https://github.com/sebastienrousseau/kyberlib/issues/177)). The
 request for proposals, the materials package and the readiness checklist for
 auditors are in
-[doc/audits](https://github.com/sebastienrousseau/kyberlib/tree/main/doc/audits).
+[docs/audits](https://github.com/sebastienrousseau/kyberlib/tree/main/docs/audits).
 
 ## FIPS 140-3
 
 A pure-Rust crate cannot be FIPS 140-3 validated on its own. Passing the NIST
 ACVP vectors shows kyberlib's output matches FIPS 203; it is not a CMVP
-certificate. A `fips` feature that would hand the ML-KEM operations to
-`aws-lc-rs` is planned
-([issue #170](https://github.com/sebastienrousseau/kyberlib/issues/170)) but
-not implemented, so if you need a validated module today, use one directly.
+certificate. For a workload that must use a validated module, the `fips`
+feature runs the typed ML-KEM API inside the AWS-LC FIPS module through
+`aws-lc-rs`, keeping kyberlib's API and key encodings. kyberlib itself holds
+no certificate and will not be submitted for one
+([ADR 0007](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0007-no-cmvp-submission.md)).
+Which operations stay outside the module, and how to check certificate
+coverage for your environment, is in
+[docs/FIPS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/FIPS.md).
 
 ## How is the supply chain controlled?
 
@@ -99,26 +108,22 @@ not implemented, so if you need a validated module today, use one directly.
 ## Verifying a release
 
 The release workflow records SLSA build provenance for each `.crate` file it
-publishes, signed through GitHub's artifact attestations. To check the crate
-crates.io serves you:
+publishes, signed through GitHub's artifact attestations, and attaches the
+crate, a keyless cosign bundle, SHA-256 and SHA-512 sums and a CycloneDX
+cryptography bill of materials to the release, such as
+[v0.0.19](https://github.com/sebastienrousseau/kyberlib/releases/tag/v0.0.19).
+To check them:
 
 ```bash
-curl -fsSLo kyberlib-0.0.11.crate \
-  https://crates.io/api/v1/crates/kyberlib/0.0.11/download
-gh attestation verify --owner sebastienrousseau kyberlib-0.0.11.crate
-```
-
-The attestation names `.github/workflows/release.yml` at the `v0.0.11` tag as
-the build that produced the file. Releases whose assets are attached to the
-GitHub release, such as
-[v0.0.11](https://github.com/sebastienrousseau/kyberlib/releases/tag/v0.0.11),
-also carry a keyless cosign bundle, SHA-256 and SHA-512 sums and a CycloneDX
-cryptography bill of materials:
-
-```bash
+gh release download v0.0.19 -R sebastienrousseau/kyberlib \
+  --pattern 'kyberlib-0.0.19.crate*' --pattern SHA256SUMS
+gh attestation verify --owner sebastienrousseau kyberlib-0.0.19.crate
 cosign verify-blob \
   --certificate-identity-regexp '^https://github\.com/sebastienrousseau/kyberlib/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --bundle kyberlib-0.0.11.crate.cosign-bundle.json \
-  kyberlib-0.0.11.crate
+  --bundle kyberlib-0.0.19.crate.cosign-bundle.json kyberlib-0.0.19.crate
+shasum -a 256 --ignore-missing -c SHA256SUMS
 ```
+
+The attestation names `.github/workflows/release.yml` at the `v0.0.19` tag as
+the build that produced the file.

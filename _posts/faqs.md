@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "Frequently asked questions about kyberlib | kyberlib"
-description: "Answers about kyberlib: what it is, ML-KEM against CRYSTALS-Kyber, choosing a parameter set, FIPS 140-3, the audit, no_std, JavaScript, hybrid TLS and the licence."
+description: "Answers about kyberlib: ML-KEM versus CRYSTALS-Kyber, choosing a parameter set, FIPS 140-3, the audit, no_std, JavaScript, hybrid TLS and the licence."
 keywords: "kyberlib faq, ML-KEM vs Kyber, kyberlib FIPS 140-3, kyberlib audit, kyberlib wasm"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -30,7 +30,7 @@ ML-KEM-768, NIST security category 3, is the default and the one the X25519MLKEM
 
 ## Is kyberlib FIPS 140-3 validated?
 
-No. A pure-Rust crate cannot be validated on its own. kyberlib passes the NIST ACVP test vectors for FIPS 203, which is not a CMVP certificate. A feature that delegates to a validated module is planned but not implemented; see [FIPS 140-3](/security/#fips-140-3).
+No. A pure-Rust crate cannot be validated on its own. kyberlib passes the NIST ACVP test vectors for FIPS 203, which is not a CMVP certificate. The `fips` feature runs ML-KEM inside the AWS-LC FIPS module for workloads that need a validated module; see [FIPS 140-3](/security/#fips-140-3).
 
 ## Has kyberlib been audited?
 
@@ -38,7 +38,7 @@ Not yet. Version 1.0 will not be tagged until a third-party audit is complete an
 
 ## Does it work without the standard library?
 
-Yes. With default features turned off and the `kyber768` feature on, the core builds for `no_std` targets that provide `alloc`. You pass in your own random-number generator.
+Yes. With default features turned off, the core builds for `no_std` targets that provide `alloc`. You pass in your own random-number generator.
 
 ## Can I use it from JavaScript?
 
@@ -46,7 +46,7 @@ Yes, through the [kyberlib-wasm](/features/#webassembly) crate, which wraps ML-K
 
 ## Does it support hybrid key exchange for TLS?
 
-The `kyberlib-hybrid` crate in the repository implements X25519MLKEM768 from `draft-ietf-tls-ecdhe-mlkem-04`. It is not published on crates.io yet, and the P-256 and P-384 hybrids are not implemented.
+Yes. The `kyberlib-hybrid` crate in the repository implements X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 from `draft-ietf-tls-ecdhe-mlkem-05`, checked against rustls, and the X-Wing KEM. It stays unpublished on crates.io until the third-party audit.
 
 ## Is there a command-line tool?
 
@@ -90,7 +90,7 @@ Nothing. kyberlib is free software under the Apache License 2.0 or the MIT licen
       "name": "Is kyberlib FIPS 140-3 validated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. A pure-Rust crate cannot be validated on its own. kyberlib passes the NIST ACVP test vectors for FIPS 203, which is not a CMVP certificate. A feature that delegates to a validated module is planned but not implemented."
+        "text": "No. A pure-Rust crate cannot be validated on its own. kyberlib passes the NIST ACVP test vectors for FIPS 203, which is not a CMVP certificate. The fips feature runs ML-KEM inside the AWS-LC FIPS module for workloads that need a validated module."
       }
     },
     {
@@ -106,7 +106,7 @@ Nothing. kyberlib is free software under the Apache License 2.0 or the MIT licen
       "name": "Does it work without the standard library?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. With default features turned off and the kyber768 feature on, the core builds for no_std targets that provide alloc. You pass in your own random-number generator."
+        "text": "Yes. With default features turned off, the core builds for no_std targets that provide alloc. You pass in your own random-number generator."
       }
     },
     {
@@ -122,7 +122,7 @@ Nothing. kyberlib is free software under the Apache License 2.0 or the MIT licen
       "name": "Does it support hybrid key exchange for TLS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The kyberlib-hybrid crate in the repository implements X25519MLKEM768 from draft-ietf-tls-ecdhe-mlkem-04. It is not published on crates.io yet, and the P-256 and P-384 hybrids are not implemented."
+        "text": "Yes. The kyberlib-hybrid crate in the repository implements X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 from draft-ietf-tls-ecdhe-mlkem-05, checked against rustls, and the X-Wing KEM. It stays unpublished on crates.io until the third-party audit."
       }
     },
     {

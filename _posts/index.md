@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "kyberlib: FIPS 203 ML-KEM post-quantum key exchange for Rust"
-description: "kyberlib is a pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, 768 and 1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber, for std, no_std and WebAssembly."
+description: "kyberlib is a pure-Rust FIPS 203 ML-KEM (512, 768 and 1024), the post-quantum KEM standardised from CRYSTALS-Kyber, for std, no_std and WebAssembly."
 keywords: "kyberlib, ML-KEM, FIPS 203, CRYSTALS-Kyber, post-quantum cryptography, Rust, key encapsulation, no_std, WebAssembly"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

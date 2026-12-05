@@ -20,7 +20,9 @@ lead: "A summary of the project's contributing guide; the guide in the repositor
 Open an [issue](https://github.com/sebastienrousseau/kyberlib/issues) first.
 kyberlib is a cryptographic library, so changes face a higher bar and a longer
 review than in most crates, and additions to the API are often declined.
-Security bugs go to contact@kyberlib.com, never to a public issue.
+Security bugs go through GitHub's
+[private vulnerability reporting](https://github.com/sebastienrousseau/kyberlib/security/advisories/new), never
+to a public issue.
 
 ## What every pull request needs
 
@@ -28,11 +30,11 @@ Security bugs go to contact@kyberlib.com, never to a public issue.
 - Conventional Commits: `<type>(<scope>): <subject>`, imperative, with the
   body wrapped at 72 characters.
 - A test for every change in behaviour, in the same pull request.
-- A green build on Rust 1.74 as well as stable.
+- A green build on Rust 1.89 as well as stable.
 - Clean `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo doc` and
   `cargo deny check`.
 - For a breaking change, a CHANGELOG entry and an architecture decision
-  record under `doc/adr/`.
+  record under `docs/adr/`.
 
 ## Rules for cryptographic code
 
@@ -46,11 +48,11 @@ These override the general Rust style guide where the two disagree:
    `alloc`.
 4. Public types that hold secrets are not `Copy`, are `ZeroizeOnDrop`, and
    redact their `Debug` output.
-5. New `unsafe` code belongs in the `kyberlib-asm` crate, and every
-   `unsafe` block carries a `// SAFETY:` comment.
+5. No `unsafe`: the core crate is `#![forbid(unsafe_code)]` in every build,
+   and SIMD will come from the libcrux backend, not hand-written intrinsics.
 
-Changes to the cryptographic paths also need the AVX2 tests, a Miri pass and
-a fuzzing run; the commands are in the
+Changes to the cryptographic paths also need the NIST ACVP vectors, a Miri
+pass and a fuzzing run; the commands are in the
 [contributing guide](https://github.com/sebastienrousseau/kyberlib/blob/main/CONTRIBUTING.md).
 
 ## Licence of contributions

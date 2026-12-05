@@ -1,0 +1,46 @@
+name: Version Check
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-changelog-version:
+    name: Check site changelog matches latest kyberlib release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verify latest release is documented in changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          import urllib.request
+          from pathlib import Path
+
+          req = urllib.request.Request(
+              "https://api.github.com/repos/sebastienrousseau/kyberlib/releases/latest",
+              headers={"Accept": "application/vnd.github+json", "User-Agent": "kyberlib-version-check"},
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              data = json.load(resp)
+
+          tag = data["tag_name"]
+          version = tag.lstrip("v")
+          changelog = Path("_posts/changelog.md").read_text(encoding="utf-8")
+
+          if not re.search(rf"^##\s+{re.escape(version)}\b", changelog, re.MULTILINE):
+              print(f"ERROR: Latest kyberlib release {version} ({tag}) is missing from _posts/changelog.md", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"OK: _posts/changelog.md includes latest kyberlib release {version} ({tag})")
+          PY

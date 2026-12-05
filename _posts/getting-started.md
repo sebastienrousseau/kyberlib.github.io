@@ -1,7 +1,7 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Getting started with kyberlib: add the crate and agree a shared secret | kyberlib"
+title: "Getting started: agree a shared secret | kyberlib"
 description: "Add kyberlib to a Rust project, generate an ML-KEM-768 key pair, encapsulate and decapsulate a shared secret, serialise keys, and build for no_std targets."
 keywords: "kyberlib getting started, ML-KEM Rust example, cargo add kyberlib, no_std ML-KEM"
 author: "Sebastien Rousseau"
@@ -18,7 +18,7 @@ nav_docs: "true"
 ---
 ## What do I need?
 
-Rust 1.74 or newer: kyberlib's declared minimum supported Rust version, which
+Rust 1.89 or newer: kyberlib's declared minimum supported Rust version, which
 a CI job checks on every pull request. CI runs the test suite on Linux, macOS
 and Windows.
 
@@ -33,7 +33,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-kyberlib = "0.0.11"
+kyberlib = "0.0.19"
 rand = "0.8"
 ```
 
@@ -90,12 +90,11 @@ categories.
 
 ## How do I build for an embedded target?
 
-Turn off the default features, keep a parameter set and supply your own
-random-number generator:
+Turn off the default features and supply your own random-number generator:
 
 ```toml
 [dependencies]
-kyberlib = { version = "0.0.11", default-features = false, features = ["kyber768"] }
+kyberlib = { version = "0.0.19", default-features = false }
 ```
 
 The crate then builds without `std` but still needs `alloc`. See

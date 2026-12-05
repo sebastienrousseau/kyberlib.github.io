@@ -16,5 +16,5 @@ headline: "Get in touch"
 lead: "For bugs and feature requests, a GitHub issue reaches the maintainers and helps the next person with the same question."
 ---
 - **Bugs and feature requests:** [open an issue](https://github.com/sebastienrousseau/kyberlib/issues).
-- **Security problems:** email contact@kyberlib.com, as the [security page](/security/) explains. Do not use this form or a public issue.
+- **Security problems:** report them privately through [GitHub's private vulnerability reporting](https://github.com/sebastienrousseau/kyberlib/security/advisories/new), as the [security page](/security/) explains. Do not use this form or a public issue.
 - **Anything else:** use the form below.

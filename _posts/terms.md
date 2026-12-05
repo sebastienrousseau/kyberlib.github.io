@@ -28,7 +28,7 @@ with no warranty.
 The source of kyberlib.com is available under Apache-2.0 or MIT, at your
 option, in the
 [kyberlib.github.io repository](https://github.com/sebastienrousseau/kyberlib.github.io).
-Its theme, Prism, is MIT-licensed.
+Its theme, derived from Prism, is MIT-licensed.
 
 ## Anything else?
 

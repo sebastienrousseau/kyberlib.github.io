@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Performance: ML-KEM-768 timings and the constant-time check | kyberlib"
-description: "Measured kyberlib timings for ML-KEM-768 key generation, encapsulation and decapsulation, the machine they were measured on, the dudect constant-time results, and how to reproduce them."
+title: "ML-KEM-768 timings and constant-time check | kyberlib"
+description: "Measured kyberlib ML-KEM-768 timings for key generation, encapsulation and decapsulation, the dudect constant-time results, and how to reproduce them."
 keywords: "kyberlib benchmark, ML-KEM-768 performance, Rust ML-KEM speed, dudect"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -19,9 +19,10 @@ nav_docs: "true"
 ## How fast is ML-KEM-768?
 
 These are the figures published in the repository's
-[doc/BENCHMARKS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/doc/BENCHMARKS.md),
+[docs/BENCHMARKS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/BENCHMARKS.md),
 measured on kyberlib 0.0.7 with Criterion in quick mode (one sample window,
-no plots). They are the mean time per operation; lower is better.
+no plots), and not re-measured since. They are the mean time per operation;
+lower is better.
 
 | Operation | Typed `KemCore` API | Legacy free functions |
 | :--- | ---: | ---: |
@@ -41,10 +42,11 @@ the typed API) took 66.99 µs, about 14,900 handshakes per second on one core.
 | **Memory** | 16 GiB |
 | **Operating system** | macOS 26.5 |
 | **Toolchain** | rustc 1.95.0 |
-| **Backend** | The pure-Rust reference backend; the AVX2 backend does not apply on aarch64 |
+| **Backend** | The pure-Rust implementation, the only one besides the optional `fips` backend |
 
-Numbers on another machine, another release or with the `avx2` feature will
-differ. No measurements of the AVX2 backend are published yet.
+Numbers on another machine or another release will differ. kyberlib has no
+SIMD backend: the in-tree AVX2 code never compiled and was removed in 0.0.16,
+and SIMD is planned through the libcrux backend.
 
 ## Is decapsulation constant time?
 
