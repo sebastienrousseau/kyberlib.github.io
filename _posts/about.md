@@ -33,7 +33,7 @@ ML-KEM.
 | **Minimum Rust version** | 1.89 |
 | **Licence** | Apache-2.0 or MIT, at your option |
 | **Standard** | FIPS 203 ML-KEM: ML-KEM-512, ML-KEM-768, ML-KEM-1024 |
-| **Latest release** | [0.0.18](https://crates.io/crates/kyberlib/0.0.18), 27 November 2026 |
+| **Latest release** | [0.0.19](https://crates.io/crates/kyberlib/0.0.19), 5 December 2026 |
 | **Source** | [github.com/sebastienrousseau/kyberlib](https://github.com/sebastienrousseau/kyberlib) |
 | **API reference** | [docs.rs/kyberlib](https://docs.rs/kyberlib) |
 | **Security policy** | [SECURITY.md](https://github.com/sebastienrousseau/kyberlib/security/policy) |

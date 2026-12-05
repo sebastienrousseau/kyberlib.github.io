@@ -20,6 +20,12 @@ In lockstep with kyberlib 0.0.16.
 
 ### Changed
 
+- Pages describe kyberlib 0.0.19, the latest release: install snippets,
+  the about page, release verification commands and a 0.0.19 changelog
+  entry. The home page's "In numbers" block is recounted at 0.0.19
+  (Rust 1.89, not 1.74; `kyberlib-asm`, removed in 0.0.16, is gone),
+  from theme commit `2afad61`.
+- The scheduled version check pins `actions/checkout` by commit.
 - The layouts now come from the `kyberlib` site theme in
   ssg-themes.github.io. With them the site takes the gallery's 44px
   round mode control, masthead links at least 44px wide (WCAG 2.5.5),

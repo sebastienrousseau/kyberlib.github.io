@@ -1,9 +1,9 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Changelog: kyberlib releases up to 0.0.18 | kyberlib"
-description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.18, with links to the full changelog."
-keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.18, kyberlib 0.0.17, kyberlib 0.0.7"
+title: "Changelog: kyberlib releases up to 0.0.19 | kyberlib"
+description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.19, with links to the full changelog."
+keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.19, kyberlib 0.0.18, kyberlib 0.0.7"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -12,9 +12,24 @@ language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Changelog"
-headline: "kyberlib releases up to 27 November 2026"
+headline: "kyberlib releases up to 5 December 2026"
 lead: "The releases since 0.0.6, summarised from the project's CHANGELOG.md. 0.0.8 has no recorded changes, and 0.0.12 to 0.0.16 were not published: 0.0.17 ships their changes."
 ---
+## 0.0.19, 5 December 2026
+
+- `SharedSecret` compares in constant time, through the same `verify`
+  routine decapsulation uses, instead of a slice comparison that can stop
+  at the first differing byte.
+- The secret masks in `poly_frommsg`, `cmov` and `verify` pass through a
+  `core::hint::black_box` value barrier (the Clangover class of compiler
+  issue, CVE-2024-37880), and CI counts the branches in their release
+  assembly on x86-64 and AArch64.
+- Wycheproof ML-KEM vectors for all three parameter sets run in CI next
+  to the 180 NIST ACVP vectors; the old Round 3 known-answer harness,
+  which predates FIPS 203, is removed.
+- Fuzzing gains a seed corpus, PKCS#8 and hybrid targets, a 60-second
+  check on every change and a nightly run.
+
 ## 0.0.18, 27 November 2026
 
 - kyberlib no longer depends on `zeroize_derive` or `syn`: its `Zeroize`
