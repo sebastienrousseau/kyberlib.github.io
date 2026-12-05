@@ -4,6 +4,19 @@
 
 All notable changes to kyberlib.com are documented here.
 
+## [0.0.17] - Unreleased
+
+In lockstep with kyberlib 0.0.21.
+
+### Changed
+
+- Pages describe kyberlib 0.0.21, the latest release: install snippets,
+  the about page, release verification commands, and changelog entries
+  for 0.0.20 and 0.0.21. The changelog lead says 0.0.12 to 0.0.16 have
+  GitHub releases though they never reached crates.io. The home page's
+  "In numbers" block is recounted at 0.0.21 from theme commit
+  `17008a0`; its four figures are unchanged.
+
 ## [0.0.16] - Unreleased
 
 In lockstep with kyberlib 0.0.16.

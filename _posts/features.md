@@ -103,7 +103,7 @@ features:
 
 ```toml
 [dependencies]
-kyberlib = { version = "0.0.19", default-features = false }
+kyberlib = { version = "0.0.21", default-features = false }
 ```
 
 It still needs `alloc`. kyberlib never looks for randomness itself: every
@@ -161,5 +161,5 @@ cover.
 release it builds the `.crate` file, signs it with keyless cosign (Fulcio and
 Rekor, with no long-lived signing key), records SLSA build provenance with GitHub
 artifact attestations, and generates a CycloneDX cryptography bill of
-materials. The kyberlib 0.0.19 crate on crates.io carries that provenance;
+materials. The kyberlib 0.0.21 crate on crates.io carries that provenance;
 the [security page](/security/#verifying-a-release) shows how to check it.

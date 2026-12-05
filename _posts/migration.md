@@ -29,7 +29,7 @@ The byte-level changes are in
 ```diff
  [dependencies]
 -kyberlib = "0.0.6"
-+kyberlib = "0.0.19"
++kyberlib = "0.0.21"
 ```
 
 The free functions still compile and now call the typed API. Moving to the
