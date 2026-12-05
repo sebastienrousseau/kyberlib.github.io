@@ -1,9 +1,9 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Changelog: kyberlib releases up to 0.0.19 | kyberlib"
-description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.19, with links to the full changelog."
-keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.19, kyberlib 0.0.18, kyberlib 0.0.7"
+title: "Changelog: kyberlib releases up to 0.0.21 | kyberlib"
+description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.21, with links to the full changelog."
+keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.21, kyberlib 0.0.20, kyberlib 0.0.7"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -13,8 +13,34 @@ schema: "page"
 changefreq: "monthly"
 eyebrow: "Changelog"
 headline: "kyberlib releases up to 5 December 2026"
-lead: "The releases since 0.0.6, summarised from the project's CHANGELOG.md. 0.0.8 has no recorded changes, and 0.0.12 to 0.0.16 were not published: 0.0.17 ships their changes."
+lead: "The releases since 0.0.6, summarised from the project's CHANGELOG.md. 0.0.8 has no recorded changes, and 0.0.12 to 0.0.16 were not published to crates.io: 0.0.17 ships their changes. Every version has a GitHub release."
 ---
+## 0.0.21, 5 December 2026
+
+- An optional `kem-traits` feature implements the RustCrypto `kem` 0.3
+  traits (`Kem`, `Encapsulate`, `Decapsulate`, `Generate`, `FromSeed`)
+  for ML-KEM-512, -768 and -1024, so kyberlib works with HPKE crates and
+  other code written against those traits. Encapsulation keys import
+  only through the FIPS 203 §7.2 modulus check.
+- Every version from 0.0.1 has a signed tag and a GitHub release,
+  including those that never reached crates.io, and the release
+  workflow stops before publishing if the version is not exactly 0.0.1
+  above the previous one.
+- The devcontainer image is pinned by digest, and CI checks the
+  wasm-pack download against its SHA-256.
+
+## 0.0.20, 5 December 2026
+
+- Every secret type now compares in constant time, as `SharedSecret`
+  has since 0.0.19: the decapsulation keys, `Keypair`, the hazmat key
+  exchanges and the `kyberlib-hybrid` shared secrets.
+- A full dudect run finds no timing leak in decapsulation (`max |t|`
+  1.78 against a 4.5 gate), and the release workflow refuses a tag
+  without a passing run for its version.
+- C2SP CCTV vectors (including all 2,595 invalid encapsulation keys) and
+  Go `crypto/mlkem`'s 10,000-vector accumulated test run in CI.
+- A nightly fuzz crash keeps its input and opens an issue.
+
 ## 0.0.19, 5 December 2026
 
 - `SharedSecret` compares in constant time, through the same `verify`
