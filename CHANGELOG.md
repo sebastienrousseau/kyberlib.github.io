@@ -4,6 +4,16 @@
 
 All notable changes to kyberlib.com are documented here.
 
+## [0.0.18] - Unreleased
+
+### Changed
+
+- The API guide moves from /documentation/ to /guide/. kyberlib.com
+  redirects /documentation to the API reference on docs.kyberlib.com,
+  so the page there could not be reached, and the sitemap, the header
+  panel, the footer and in-page links all pointed at a redirect. The
+  layouts come from ssg-themes 4edd477, which carries the same move.
+
 ## [0.0.17] - Unreleased
 
 In lockstep with kyberlib 0.0.21.
