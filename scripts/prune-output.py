@@ -28,7 +28,13 @@ import shutil
 import sys
 from pathlib import Path
 
-NESTED_COPIES = ("sitemap.xml", "rss.xml", "news-sitemap.xml", "robots.txt", "manifest.json")
+NESTED_COPIES = (
+    "sitemap.xml",
+    "rss.xml",
+    "news-sitemap.xml",
+    "robots.txt",
+    "manifest.json",
+)
 DROPPED = ("news-sitemap.xml", "CNAME", "logo.svg", ".ssg-plugin-cache.json")
 INTERNAL_DIRS = (".meta", ".ssg", ".ssg-cache")
 NOT_FOUND = "404"
@@ -68,7 +74,10 @@ def _is_not_found(url: str) -> bool:
 
 
 def prune_feeds(out: Path) -> None:
-    for name, tag, link in (("rss.xml", "item", r"<link>([^<]+)</link>"), ("atom.xml", "entry", r'<link href="([^"]+)"')):
+    for name, tag, link in (
+        ("rss.xml", "item", r"<link>([^<]+)</link>"),
+        ("atom.xml", "entry", r'<link href="([^"]+)"'),
+    ):
         path = out / name
         if not path.is_file():
             continue
@@ -77,13 +86,22 @@ def prune_feeds(out: Path) -> None:
             found = re.search(link, match.group(0))
             return "" if found and _is_not_found(found.group(1)) else match.group(0)
 
-        text = re.sub(rf"\s*<{tag}>.*?</{tag}>", keep, path.read_text(encoding="utf-8"), flags=re.DOTALL)
+        text = re.sub(
+            rf"\s*<{tag}>.*?</{tag}>",
+            keep,
+            path.read_text(encoding="utf-8"),
+            flags=re.DOTALL,
+        )
         path.write_text(text, encoding="utf-8")
     feed_path = out / "feed.json"
     if feed_path.is_file():
         feed = json.loads(feed_path.read_text(encoding="utf-8"))
-        feed["items"] = [i for i in feed.get("items", []) if not _is_not_found(i.get("url", ""))]
-        feed_path.write_text(json.dumps(feed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        feed["items"] = [
+            i for i in feed.get("items", []) if not _is_not_found(i.get("url", ""))
+        ]
+        feed_path.write_text(
+            json.dumps(feed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
 
 
 def main(argv: list[str]) -> None:
@@ -93,7 +111,9 @@ def main(argv: list[str]) -> None:
     removed = drop_nested_copies(out)
     publish_not_found(out)
     prune_feeds(out)
-    print(f"prune-output: removed {removed} nested copies; 404 published as 404.html only")
+    print(
+        f"prune-output: removed {removed} nested copies; 404 published as 404.html only"
+    )
 
 
 if __name__ == "__main__":
