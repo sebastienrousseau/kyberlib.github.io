@@ -18,8 +18,13 @@ In lockstep with kyberlib 0.0.23.
   (`.crate.sigstore.json`) that 0.0.23 attaches. The home page's
   "In numbers" block still says it was counted at 0.0.21: it comes
   from the theme.
+- The terms and accessibility descriptions were under the 110
+  characters WEBSITE-STANDARD asks for.
 
 ### Added
+
+- `docs/WEBSITE-RUNBOOK.md`: the standard's runbook, ticked with
+  evidence.
 
 - Cloudflare Workers static assets host the site (WEBSITE-STANDARD
   section 1): `wrangler.jsonc` deploys `kyberlib-preview` on workers.dev
