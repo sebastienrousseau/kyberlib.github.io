@@ -6,6 +6,19 @@ All notable changes to kyberlib.com are documented here.
 
 ## [0.0.18] - Unreleased
 
+In lockstep with kyberlib 0.0.23.
+
+### Fixed
+
+- The weekly Version Check was red: kyberlib 0.0.22 and 0.0.23 were
+  missing from the changelog page. Both are described now, and the
+  install snippets, the about page and the release verification
+  commands name 0.0.23, with the provenance bundle
+  (`.crate.intoto.jsonl`) and the renamed cosign bundle
+  (`.crate.sigstore.json`) that 0.0.23 attaches. The home page's
+  "In numbers" block still says it was counted at 0.0.21: it comes
+  from the theme.
+
 ### Changed
 
 - The API guide moves from /documentation/ to /guide/. kyberlib.com

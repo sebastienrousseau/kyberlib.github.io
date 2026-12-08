@@ -33,7 +33,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-kyberlib = "0.0.21"
+kyberlib = "0.0.23"
 rand = "0.8"
 ```
 
@@ -94,7 +94,7 @@ Turn off the default features and supply your own random-number generator:
 
 ```toml
 [dependencies]
-kyberlib = { version = "0.0.21", default-features = false }
+kyberlib = { version = "0.0.23", default-features = false }
 ```
 
 The crate then builds without `std` but still needs `alloc`. See

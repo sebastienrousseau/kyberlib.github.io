@@ -109,21 +109,23 @@ coverage for your environment, is in
 
 The release workflow records SLSA build provenance for each `.crate` file it
 publishes, signed through GitHub's artifact attestations, and attaches the
-crate, a keyless cosign bundle, SHA-256 and SHA-512 sums and a CycloneDX
-cryptography bill of materials to the release, such as
-[v0.0.21](https://github.com/sebastienrousseau/kyberlib/releases/tag/v0.0.21).
+crate, its provenance bundle, a keyless cosign bundle, SHA-256 and SHA-512
+sums, a CycloneDX SBOM for each crate and a CycloneDX cryptography bill of
+materials to the release, such as
+[v0.0.23](https://github.com/sebastienrousseau/kyberlib/releases/tag/v0.0.23).
 To check them:
 
 ```bash
-gh release download v0.0.21 -R sebastienrousseau/kyberlib \
-  --pattern 'kyberlib-0.0.21.crate*' --pattern SHA256SUMS
-gh attestation verify --owner sebastienrousseau kyberlib-0.0.21.crate
+gh release download v0.0.23 -R sebastienrousseau/kyberlib \
+  --pattern 'kyberlib-0.0.23.crate*' --pattern SHA256SUMS
+gh attestation verify --owner sebastienrousseau \
+  --bundle kyberlib-0.0.23.crate.intoto.jsonl kyberlib-0.0.23.crate
 cosign verify-blob \
   --certificate-identity-regexp '^https://github\.com/sebastienrousseau/kyberlib/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --bundle kyberlib-0.0.21.crate.cosign-bundle.json kyberlib-0.0.21.crate
+  --bundle kyberlib-0.0.23.crate.sigstore.json kyberlib-0.0.23.crate
 shasum -a 256 --ignore-missing -c SHA256SUMS
 ```
 
-The attestation names `.github/workflows/release.yml` at the `v0.0.21` tag as
+The attestation names `.github/workflows/release.yml` at the `v0.0.23` tag as
 the build that produced the file.

@@ -1,9 +1,9 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Changelog: kyberlib releases up to 0.0.21 | kyberlib"
-description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.21, with links to the full changelog."
-keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.21, kyberlib 0.0.20, kyberlib 0.0.7"
+title: "Changelog: kyberlib releases up to 0.0.23 | kyberlib"
+description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.23, with links to the full changelog."
+keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.23, kyberlib 0.0.22, kyberlib 0.0.7"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -12,9 +12,37 @@ language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Changelog"
-headline: "kyberlib releases up to 5 December 2026"
+headline: "kyberlib releases up to 7 December 2026"
 lead: "The releases since 0.0.6, summarised from the project's CHANGELOG.md. 0.0.8 has no recorded changes, and 0.0.12 to 0.0.16 were not published to crates.io: 0.0.17 ships their changes. Every version has a GitHub release."
 ---
+## 0.0.23, 7 December 2026
+
+- Security: `kyberlib-hybrid` moves to x25519-dalek 3.0 with a
+  curve25519-dalek floor of 5.1.0 (RUSTSEC-2026-0620), and the
+  workspace's serde_json floor is 1.0.157 (RUSTSEC-2026-0649 and
+  RUSTSEC-2026-0650; a dev-dependency only). The advisory for the
+  secret-dependent branches fixed in 0.0.19 is published as
+  GHSA-h7mh-pvcw-w44r.
+- A Valgrind memcheck job tracks secret RNG output through key
+  generation, encapsulation and decapsulation at every optimisation
+  level.
+- The API reference moves to
+  [docs.kyberlib.com](https://docs.kyberlib.com/kyberlib/index.html),
+  served by Cloudflare Workers.
+- Releases attach the SLSA provenance bundle
+  (`kyberlib-<v>.crate.intoto.jsonl`), the cosign signature under its
+  new name (`kyberlib-<v>.crate.sigstore.json`) and a CycloneDX SBOM for
+  each crate, which releases up to 0.0.22 lacked.
+
+## 0.0.22, 6 December 2026
+
+- A full dudect run on this release passes (`max |t|` 1.95 against
+  the 4.5 gate).
+- The project holds the OpenSSF Best Practices passing badge.
+- CI builds the dev container whenever it changes, which found and
+  fixed a `postCreateCommand` failure for the `vscode` user.
+- `sha2` 0.11.3 and `hybrid-array` 0.4.15.
+
 ## 0.0.21, 5 December 2026
 
 - An optional `kem-traits` feature implements the RustCrypto `kem` 0.3
