@@ -35,6 +35,12 @@ In lockstep with kyberlib 0.0.23.
 - `mise.toml` pins ssg 0.0.77, the version CI installs by SHA-256.
 - Dependabot keeps the SHA-pinned GitHub Actions current.
 
+### Removed
+
+- `.github/workflows/pages.yml`: `main` deploys the Worker only. The
+  last GitHub Pages deployment stays as the fallback until kyberlib.com
+  is verified on the Worker, then the Pages site is deleted.
+
 ### Changed
 
 - The build writes `public/` instead of `docs/`, so `docs/` holds the

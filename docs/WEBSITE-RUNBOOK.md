@@ -26,8 +26,11 @@ Policy: <https://sebastienrousseau.com/about/#security>. Retired paths:
   (2026-12-08 `gh secret list`: CLOUDFLARE_API_TOKEN and
   CLOUDFLARE_ACCOUNT_ID, set 2026-12-05; values never read).
 - [ ] GitHub Pages kept as fallback until one release has shipped.
-  Pending: Pages is retired once the Worker serves kyberlib.com, as the
-  migration brief for this site directs.
+  The Pages workflow is removed in 0.0.18, so main deploys only the
+  Worker; the last Pages deployment stays configured as the fallback
+  until the live domain is verified on the Worker, then the Pages site
+  is deleted (`gh api -X DELETE repos/sebastienrousseau/kyberlib.github.io/pages`).
+  Pending.
 
 ## 2. Cloudflare zone
 - [ ] DNSSEC on, DS at registrar, AD returned. Pending: owner zone script
@@ -115,7 +118,13 @@ Policy: <https://sebastienrousseau.com/about/#security>. Retired paths:
 
 ## 6. Release
 - [ ] feat/v<next> pull request, preview checked, merged by the owner.
-  Pending: PR #9 (feat/v0.0.18).
+  PR #9 (feat/v0.0.18). Preview checked 2026-12-08 on
+  kyberlib-preview.team-rousseau-account.workers.dev at be6bb03: `/` 200,
+  `/no-such-page` 404 with the site's 404 page, `/404` and `/404/` 404,
+  all 16 sitemap URLs 200, `/about` and `/about/index.html` 307 to
+  `/about/`, `.ssg-plugin-cache.json`, `CNAME` and `/logo.svg` 404, no
+  development host, logo from cloudcdn.pro, CSP from `_headers`.
+  Pending: merge.
 
 ## 7. Verification (live domain, after deploy)
 - [ ] Every check in WEBSITE-STANDARD.md section 7 passes. Pending.
