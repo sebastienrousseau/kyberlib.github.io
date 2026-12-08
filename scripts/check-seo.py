@@ -2,7 +2,7 @@
 
 Usage: python3 scripts/check-seo.py [site_dir] [base_url]
 
-Reads every HTML page under site_dir (default: docs) and its sitemap.xml,
+Reads every HTML page under site_dir (default: public) and its sitemap.xml,
 then fails (exit 1) when:
 
 - an internal link points at /x/index.html or /x.html instead of /x/
@@ -124,7 +124,7 @@ def main(argv):
     cli = argparse.ArgumentParser(
         description="Check built HTML for Ahrefs URL defects."
     )
-    cli.add_argument("site_dir", nargs="?", default="docs", type=pathlib.Path)
+    cli.add_argument("site_dir", nargs="?", default="public", type=pathlib.Path)
     cli.add_argument("base_url", nargs="?", default="https://kyberlib.com")
     args = cli.parse_args(argv[1:])
     site_dir = args.site_dir

@@ -5,9 +5,11 @@
 - Points og:url and the hreflang alternate at each page's own canonical
   URL (the layout's shared head cannot know it; ssg sets the canonical).
 - Replaces the dev-server origin ssg leaves in some links with base_url.
+- Points the logo and favicon at cloudcdn.pro, where every image the
+  site shows is served from (the theme links /logo.svg).
 - Writes one sitemap.xml for the whole site, dated by the last commit,
   so a rebuild of the same commit produces the same file.
-- Writes CNAME and llms.txt, and copies robots.txt, .well-known/,
+- Writes llms.txt, and copies robots.txt, .well-known/,
   static/ (site files such as a logo) and 404.html into the output.
 - Fails the build unless ssg's own 10-pillar quality gate passed 10/10.
 """
@@ -28,6 +30,7 @@ BASE = CONFIG["base_url"].rstrip("/")
 OUT = Path(CONFIG["output_dir"])
 SKIP_IN_SITEMAP = {"404", "offline", "thanks"}
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)"\s*/?>')
+LOGO = "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 
 
 def last_commit_date() -> str:
@@ -51,6 +54,7 @@ def fix_page(page: Path) -> str | None:
     text = page.read_text(encoding="utf-8")
     for dev in ("http://127.0.0.1:8000", "http://localhost:8000"):
         text = text.replace(dev, BASE)
+    text = text.replace('="/logo.svg"', f'="{LOGO}"')
     m = CANONICAL.search(text)
     url = m.group(1) if m else None
     if url:
@@ -122,12 +126,10 @@ def main() -> None:
     shutil.copytree(".well-known", OUT / ".well-known", dirs_exist_ok=True)
     if Path("static").is_dir():
         shutil.copytree("static", OUT, dirs_exist_ok=True)
-    # GitHub Pages serves /404.html for a missing page; every link in it
-    # is root-relative, so a copy of the built 404 page works there.
+    # Workers static assets (not_found_handling "404-page") serve the root
+    # /404.html for a missing path; every link in it is root-relative.
     if (OUT / "404" / "index.html").is_file():
         shutil.copy2(OUT / "404" / "index.html", OUT / "404.html")
-    domain = BASE.split("://", 1)[1]
-    (OUT / "CNAME").write_text(domain + "\n", encoding="utf-8")
     pages = "".join(f"- [{t}]({u})\n" for u, t in entries)
     (OUT / "llms.txt").write_text(
         f"# {CONFIG['site_name']}\n\n> {CONFIG['site_description']}\n\n## Pages\n\n{pages}", encoding="utf-8"

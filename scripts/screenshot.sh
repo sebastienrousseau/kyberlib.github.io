@@ -7,10 +7,10 @@ set -euo pipefail
 
 chrome="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 command -v "$chrome" >/dev/null 2>&1 || [ -x "$chrome" ] || { echo "set CHROME to a Chrome or Chromium binary" >&2; exit 1; }
-[ -f docs/index.html ] || { echo "docs/ is missing; run make build first" >&2; exit 1; }
+[ -f public/index.html ] || { echo "public/ is missing; run make build first" >&2; exit 1; }
 
 port=8766
-python3 -m http.server "$port" --bind 127.0.0.1 --directory docs >/dev/null 2>&1 &
+python3 -m http.server "$port" --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
 server=$!
 trap 'kill "$server"' EXIT
 for _ in $(seq 1 50); do curl -fs "http://127.0.0.1:$port/" >/dev/null && break; sleep 0.1; done

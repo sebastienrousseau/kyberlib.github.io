@@ -19,8 +19,29 @@ In lockstep with kyberlib 0.0.23.
   "In numbers" block still says it was counted at 0.0.21: it comes
   from the theme.
 
+### Added
+
+- Cloudflare Workers static assets host the site (WEBSITE-STANDARD
+  section 1): `wrangler.jsonc` deploys `kyberlib-preview` on workers.dev
+  from `feat/**` pushes and `kyberlib` on the `kyberlib.com/*` route from
+  `main`, through `.github/workflows/deploy-cloudflare.yml` (a dry run
+  on pull requests). A missing page gets the site's 404 page with a 404
+  status, and `worker/notFound.js` answers `/404` with a 404 too.
+- `mise.toml` pins ssg 0.0.77, the version CI installs by SHA-256.
+- Dependabot keeps the SHA-pinned GitHub Actions current.
+
 ### Changed
 
+- The build writes `public/` instead of `docs/`, so `docs/` holds the
+  repository's own documents.
+- `scripts/prune-output.py` drops what the host must not serve: ssg's
+  per-page copies of sitemap.xml, rss.xml, robots.txt and manifest.json,
+  the news sitemap, CNAME, ssg's build caches, and `/404/` (the 404
+  page is the root 404.html, now marked noindex and left out of the
+  feeds).
+- The logo and favicon come from cloudcdn.pro.
+- No `/.well-known/ai-plugin.json` or `mcp.json`: they named an OpenAPI
+  file, an MCP endpoint and a mailbox the site does not have.
 - The API guide moves from /documentation/ to /guide/. kyberlib.com
   redirects /documentation to the API reference on docs.kyberlib.com,
   so the page there could not be reached, and the sitemap, the header

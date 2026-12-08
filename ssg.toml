@@ -9,18 +9,20 @@ language = "en-GB"
 
 content_dir = "_posts"
 template_dir = "_layouts"
-output_dir = "docs"
+output_dir = "public"
 
-# Agentic discovery: /agents.txt, /.well-known/ai-plugin.json and
-# /.well-known/mcp.json. Permissive, because the site exists to be read.
+# Agentic discovery: /agents.txt, permissive because the site exists to
+# be read. No /.well-known/ai-plugin.json or mcp.json: they would name an
+# OpenAPI file, an MCP endpoint and a mailbox the site does not have.
 [agents]
 agents_txt = true
-ai_plugin = true
+ai_plugin = false
 
 [agents.mcp]
-enabled = true
+enabled = false
 
-# Security headers for hosts that read `_headers`. GitHub Pages ignores the
-# file; it is kept so the same build deploys elsewhere with the headers.
+# Security headers in `_headers`, which Cloudflare Workers static assets
+# apply to every response (wrangler.jsonc serves public/). The per-page
+# CSP script hashes can only come from here; the zone adds the rest.
 [edge_headers]
 targets = ["netlify", "cloudflare"]
