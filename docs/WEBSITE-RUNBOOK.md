@@ -6,7 +6,7 @@ Domain: kyberlib.com · Repository: sebastienrousseau/kyberlib.github.io · Work
 Last verified: 2026-12-08
 
 Part 2 of `WEBSITE-STANDARD.md`, filled in for this site. Output
-directory: `public`. Security contact: `mailto:sebastian.rousseau@gmail.com`.
+directory: `public`. Security contact: `mailto:sebastienrousseau@users.noreply.github.com`.
 Policy: <https://sebastienrousseau.com/about/#security>. Retired paths:
 `/documentation` (and everything under it) to
 <https://docs.kyberlib.com/kyberlib/index.html>, a zone rule.
@@ -70,7 +70,7 @@ Policy: <https://sebastienrousseau.com/about/#security>. Retired paths:
 - [ ] Rate limit, log read after one week. Pending: owner zone script.
 - [ ] Bot Fight Mode off, no AI-crawler block, Email Obfuscation off.
   Pending: owner zone script.
-- [x] security.txt: Contact mailto:sebastian.rousseau@gmail.com, Policy
+- [x] security.txt: Contact mailto:sebastienrousseau@users.noreply.github.com, Policy
   https://sebastienrousseau.com/about/#security, Expires 2027-10-30
   (`.well-known/security.txt`, copied to the output by post-build.py;
   root `security.txt` is the same file, from ssg).
