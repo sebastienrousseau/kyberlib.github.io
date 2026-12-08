@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "Accessibility statement | kyberlib"
-description: "How kyberlib.com is built to be accessible, how it is checked on every build, and how to report a barrier."
+description: "How kyberlib.com is built to be accessible, how it is checked against WCAG on every build, and how to report a barrier."
 keywords: "kyberlib accessibility, accessibility statement"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "Terms of use | kyberlib"
-description: "The terms for using kyberlib.com and the licences that apply to kyberlib and to this website's source."
+description: "The terms for using kyberlib.com, and the Apache-2.0 and MIT licences that apply to kyberlib and to this website's source."
 keywords: "kyberlib terms, kyberlib licence"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
