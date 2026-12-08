@@ -4,6 +4,65 @@
 
 All notable changes to kyberlib.com are documented here.
 
+## [0.0.18] - Unreleased
+
+In lockstep with kyberlib 0.0.23.
+
+### Fixed
+
+- The weekly Version Check was red: kyberlib 0.0.22 and 0.0.23 were
+  missing from the changelog page. Both are described now, and the
+  install snippets, the about page and the release verification
+  commands name 0.0.23, with the provenance bundle
+  (`.crate.intoto.jsonl`) and the renamed cosign bundle
+  (`.crate.sigstore.json`) that 0.0.23 attaches. The home page's
+  "In numbers" block still says it was counted at 0.0.21: it comes
+  from the theme.
+- The terms and accessibility descriptions were under the 110
+  characters WEBSITE-STANDARD asks for.
+
+### Added
+
+- `docs/WEBSITE-RUNBOOK.md`: the standard's runbook, ticked with
+  evidence.
+
+- Cloudflare Workers static assets host the site (WEBSITE-STANDARD
+  section 1): `wrangler.jsonc` deploys `kyberlib-preview` on workers.dev
+  from `feat/**` pushes and `kyberlib` on the `kyberlib.com/*` route from
+  `main`, through `.github/workflows/deploy-cloudflare.yml` (a dry run
+  on pull requests). A missing page gets the site's 404 page with a 404
+  status, and `worker/notFound.js` answers `/404` with a 404 too.
+- `mise.toml` pins ssg 0.0.77, the version CI installs by SHA-256.
+- Dependabot keeps the SHA-pinned GitHub Actions current.
+
+### Removed
+
+- `.github/workflows/pages.yml`: `main` deploys the Worker only. The
+  last GitHub Pages deployment stays as the fallback until kyberlib.com
+  is verified on the Worker, then the Pages site is deleted.
+
+### Changed
+
+- The layouts come from the renamed, brand-free `enclave` theme
+  (formerly `kyberlib`) in ssg-themes.github.io. The product copy the
+  old layouts printed now lives in each page's front matter, so the
+  pages render as before.
+- The build writes `public/` instead of `docs/`, so `docs/` holds the
+  repository's own documents.
+- `scripts/prune-output.py` drops what the host must not serve: ssg's
+  per-page copies of sitemap.xml, rss.xml, robots.txt and manifest.json,
+  the news sitemap, CNAME, ssg's build caches, and `/404/` (the 404
+  page is the root 404.html, now marked noindex and left out of the
+  feeds).
+- The logo and favicon come from cloudcdn.pro.
+- No `/.well-known/ai-plugin.json` or `mcp.json`: they named an OpenAPI
+  file, an MCP endpoint and a mailbox the site does not have.
+- The API guide moves from /documentation/ to /guide/. kyberlib.com
+  redirects /documentation to the API reference on docs.kyberlib.com,
+  so the page there could not be reached, and the sitemap, the header
+  panel, the footer and in-page links all pointed at a redirect. The
+  layouts come from ssg-themes 4edd477, which carries the same move.
+
 ## [0.0.17] - Unreleased
 
 In lockstep with kyberlib 0.0.21.
@@ -57,8 +116,8 @@ In lockstep with kyberlib 0.0.16.
 
 ### Fixed
 
-- Security reports went to contact@kyberlib.com, which cannot receive
-  mail (kyberlib.com has no MX record). `security.txt`, `SECURITY.md`
+- Security reports went to the kyberlib.com contact address, which
+  cannot receive mail (kyberlib.com has no MX record). `security.txt`, `SECURITY.md`
   and every page now point to GitHub's private vulnerability reporting,
   as the library's own policy does since 0.0.17.
 - The home page said unsafe code was allowed by the AVX2 backend and

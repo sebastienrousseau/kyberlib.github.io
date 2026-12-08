@@ -19,6 +19,7 @@ requesting `/page/`, which is a 200, and axe has no rule for it. Hence the
 second half of this script, which resolves fragments itself and fails the
 build when one is dangling.
 """
+
 from __future__ import annotations
 
 import pathlib
@@ -26,10 +27,10 @@ import re
 import sys
 import unicodedata
 
-HEADING = re.compile(r"<(h[2-4])([^>]*)>(.*?)</\1>", re.S)
+HEADING = re.compile(r"<(h[2-4])([^>]*)>(.*?)</\1>", re.DOTALL)
 TAG = re.compile(r"<[^>]+>")
 ID_ATTR = re.compile(r'\bid\s*=\s*"([^"]*)"')
-PROSE = re.compile(r'<div class="prose">(.*?)</div>\s*<nav class="pager"', re.S)
+PROSE = re.compile(r'<div class="prose">(.*?)</div>\s*<nav class="pager"', re.DOTALL)
 
 
 def slug(text: str) -> str:

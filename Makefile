@@ -4,32 +4,33 @@
 all: build
 
 help:
-	@echo "make build  - build the site into docs/ and run every check"
-	@echo "make serve  - build, then serve docs/ on http://127.0.0.1:8000"
+	@echo "make build  - build the site into public/ and run every check"
+	@echo "make serve  - build, then serve public/ on http://127.0.0.1:8000"
 	@echo "make screenshot - render static/images/screenshot.png from the build"
-	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/kyberlib - copy _layouts/ from the theme"
+	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/enclave - copy _layouts/ from the theme"
 	@echo "make clean  - remove build output"
 
 # contrast.py gates the colour tokens (WCAG AAA text, 3:1 UI); ssg's own
 # quality gate runs inside post-build.py; `ssg audit` then checks
 # the final files (WCAG, JSON-LD, CSP/SRI, links, metadata, feeds...).
 build:
-	rm -rf docs
+	rm -rf public
 	python3 scripts/contrast.py
 	ssg build -f ssg.toml -q
-	python3 scripts/anchor_headings.py docs
+	python3 scripts/anchor_headings.py public
 	python3 scripts/post-build.py
 	python3 scripts/og_images.py
-	python3 scripts/check-seo.py docs https://kyberlib.com
-	ssg audit -o docs -f ssg.toml --skip-network
+	python3 scripts/prune-output.py public
+	ssg audit -o public -f ssg.toml --skip-network
+	python3 scripts/check-seo.py public https://kyberlib.com
 
 serve: build
-	python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+	python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 screenshot: build
 	scripts/screenshot.sh
 
-# The layouts come from themes/kyberlib in ssg-themes.github.io.
+# The layouts come from themes/enclave in ssg-themes.github.io.
 # Copy them over _layouts/ and show what changed; CI runs the same
 # target against the commit pinned in quality-gate.yml.
 theme-sync:
@@ -39,4 +40,4 @@ theme-sync:
 	@git --no-pager diff --stat -- _layouts
 
 clean:
-	rm -rf docs public .cache
+	rm -rf public .cache

@@ -1,9 +1,9 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Changelog: kyberlib releases up to 0.0.21 | kyberlib"
-description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.21, with links to the full changelog."
-keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.21, kyberlib 0.0.20, kyberlib 0.0.7"
+title: "Changelog: kyberlib releases up to 0.0.23 | kyberlib"
+description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.23, with links to the full changelog."
+keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.23, kyberlib 0.0.22, kyberlib 0.0.7"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -12,9 +12,88 @@ language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Changelog"
-headline: "kyberlib releases up to 5 December 2026"
+headline: "kyberlib releases up to 7 December 2026"
 lead: "The releases since 0.0.6, summarised from the project's CHANGELOG.md. 0.0.8 has no recorded changes, and 0.0.12 to 0.0.16 were not published to crates.io: 0.0.17 ships their changes. Every version has a GitHub release."
+brand_name: "kyberlib"
+brand_id: "kyberlib"
+logo_url: "/logo.svg"
+product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
+product_os: "Linux, macOS, Windows"
+product_language: "Rust"
+product_license: "[\"https://www.apache.org/licenses/LICENSE-2.0\", \"https://opensource.org/licenses/MIT\"]"
+repo_url: "https://github.com/sebastienrousseau/kyberlib"
+package_url: "https://crates.io/crates/kyberlib"
+api_docs_url: "https://docs.rs/kyberlib"
+author_type: "Person"
+author_name: "Sebastien Rousseau"
+author_url: "https://sebastienrousseau.com/"
+author_same_as: "[\"https://github.com/sebastienrousseau\"]"
+footer_feature_1_anchor: "fips-203-ml-kem"
+footer_feature_1_label: "FIPS 203 ML-KEM"
+footer_feature_2_anchor: "nist-acvp-conformance"
+footer_feature_2_label: "ACVP conformance"
+footer_feature_3_anchor: "kyberslash-clean-arithmetic"
+footer_feature_3_label: "Timing side channels"
+footer_feature_4_anchor: "no-std-and-embedded-targets"
+footer_feature_4_label: "no_std targets"
+footer_feature_5_anchor: "webassembly"
+footer_feature_5_label: "WebAssembly"
+footer_feature_6_anchor: "signed-releases"
+footer_feature_6_label: "Signed releases"
+api_docs_label: "API reference on docs.rs"
+package_label: "kyberlib on crates.io"
+repo_label: "Source on GitHub"
+copyright_year: "2026"
+copyright_url: "https://sebastienrousseau.com/"
+copyright_holder: "Sebastien Rousseau"
+licence_note: "kyberlib is free software under the Apache License 2.0 or the MIT licence, at your option."
+footer_tagline: "Made with ❤️ in London."
+nav_feature_1_anchor: "fips-203-ml-kem"
+nav_feature_1_title: "FIPS 203 ML-KEM"
+nav_feature_1_desc: "ML-KEM-512, -768 and -1024 behind one trait."
+nav_feature_2_anchor: "nist-acvp-conformance"
+nav_feature_2_title: "NIST ACVP conformance"
+nav_feature_2_desc: "180 of 180 NIST test vectors pass."
+nav_feature_3_anchor: "kyberslash-clean-arithmetic"
+nav_feature_3_title: "Timing side channels"
+nav_feature_3_desc: "No division on secret values, checked in CI."
+nav_feature_4_anchor: "webassembly"
+nav_feature_4_title: "WebAssembly"
+nav_feature_4_desc: "kyberlib-wasm for browsers and JavaScript runtimes."
+nav_start_desc: "Add the crate and run a first key exchange."
+nav_guide_desc: "Types, parameter sets and Cargo features."
+nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
+nav_performance_desc: "Measured timings and the constant-time check."
+form_origin: "https://formspree.io"
 ---
+## 0.0.23, 7 December 2026
+
+- Security: `kyberlib-hybrid` moves to x25519-dalek 3.0 with a
+  curve25519-dalek floor of 5.1.0 (RUSTSEC-2026-0620), and the
+  workspace's serde_json floor is 1.0.157 (RUSTSEC-2026-0649 and
+  RUSTSEC-2026-0650; a dev-dependency only). The advisory for the
+  secret-dependent branches fixed in 0.0.19 is published as
+  GHSA-h7mh-pvcw-w44r.
+- A Valgrind memcheck job tracks secret RNG output through key
+  generation, encapsulation and decapsulation at every optimisation
+  level.
+- The API reference moves to
+  [docs.kyberlib.com](https://docs.kyberlib.com/kyberlib/index.html),
+  served by Cloudflare Workers.
+- Releases attach the SLSA provenance bundle
+  (`kyberlib-<v>.crate.intoto.jsonl`), the cosign signature under its
+  new name (`kyberlib-<v>.crate.sigstore.json`) and a CycloneDX SBOM for
+  each crate, which releases up to 0.0.22 lacked.
+
+## 0.0.22, 6 December 2026
+
+- A full dudect run on this release passes (`max |t|` 1.95 against
+  the 4.5 gate).
+- The project holds the OpenSSF Best Practices passing badge.
+- CI builds the dev container whenever it changes, which found and
+  fixed a `postCreateCommand` failure for the `vscode` user.
+- `sha2` 0.11.3 and `hybrid-array` 0.4.15.
+
 ## 0.0.21, 5 December 2026
 
 - An optional `kem-traits` feature implements the RustCrypto `kem` 0.3

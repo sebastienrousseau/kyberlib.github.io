@@ -17,6 +17,7 @@ Two additions over the theme's list:
   `background` to a single token is checked at 7:1 as well, so a new
   component cannot pair two tokens without the gate seeing it.
 """
+
 from __future__ import annotations
 
 import re
@@ -37,7 +38,7 @@ def luminance(hex_colour: str) -> float:
     h = hex_colour.lstrip("#")
     if len(h) == 3:
         h = "".join(ch * 2 for ch in h)
-    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    r, g, b = (int(h[i : i + 2], 16) for i in (0, 2, 4))
     return 0.2126 * _linear(r) + 0.7152 * _linear(g) + 0.0722 * _linear(b)
 
 
@@ -48,20 +49,18 @@ def ratio(fg: str, bg: str) -> float:
     return (l1 + 0.05) / (l2 + 0.05)
 
 
-
 def parse_tokens(css: str, selector: str) -> dict[str, str]:
     """Extracts `--name: #hex;` pairs from the first block matching `selector`."""
     idx = css.find(selector)
     if idx == -1:
         return {}
-    block = css[idx: css.find("}", idx)]
+    block = css[idx : css.find("}", idx)]
     return {
         name: value
         for name, value in re.findall(
             r"(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;", block
         )
     }
-
 
 
 PAIRS = [
@@ -88,10 +87,20 @@ PRISM_PAIRS = [
     ("--hero-ink", "--hero-bg", AAA_TEXT, "masthead text on navy"),
     ("--hero-ink-soft", "--hero-bg", AAA_TEXT, "masthead secondary text on navy"),
     ("--hero-ink", "--hero-surface", AAA_TEXT, "masthead text on raised navy"),
-    ("--hero-ink-soft", "--hero-surface", AAA_TEXT, "masthead secondary text on raised navy"),
+    (
+        "--hero-ink-soft",
+        "--hero-surface",
+        AAA_TEXT,
+        "masthead secondary text on raised navy",
+    ),
     ("--hero-accent", "--hero-bg", AAA_TEXT, "eyebrow on navy"),
     ("--hero-accent", "--hero-bg", UI_NONTEXT, "masthead focus ring against navy"),
-    ("--hero-accent", "--hero-surface", UI_NONTEXT, "masthead focus ring against raised navy"),
+    (
+        "--hero-accent",
+        "--hero-surface",
+        UI_NONTEXT,
+        "masthead focus ring against raised navy",
+    ),
     ("--hero-clay", "--hero-bg", AAA_TEXT, "developer eyebrow on navy"),
     ("--hero-clay", "--hero-surface", AAA_TEXT, "notification title on raised navy"),
     ("--hero-gold", "--hero-bg", AAA_TEXT, "wordmark dot on navy"),
@@ -130,21 +139,66 @@ PRISM_PAIRS = [
     ("--badge-ink", "--badge-gold-to", UI_NONTEXT, "glyph on the gold badge"),
     ("--badge-ink", "--badge-burgundy-to", UI_NONTEXT, "glyph on the burgundy badge"),
     ("--badge-ink", "--badge-navy-to", UI_NONTEXT, "glyph on the navy badge"),
-    ("--badge-ink", "--badge-blue-from", UI_NONTEXT, "glyph on the blue badge, dark stop"),
-    ("--badge-ink", "--badge-clay-from", UI_NONTEXT, "glyph on the clay badge, dark stop"),
-    ("--badge-ink", "--badge-green-from", UI_NONTEXT, "glyph on the green badge, dark stop"),
-    ("--badge-ink", "--badge-gold-from", UI_NONTEXT, "glyph on the gold badge, dark stop"),
-    ("--badge-ink", "--badge-burgundy-from", UI_NONTEXT, "glyph on the burgundy badge, dark stop"),
-    ("--badge-ink", "--badge-navy-from", UI_NONTEXT, "glyph on the navy badge, dark stop"),
+    (
+        "--badge-ink",
+        "--badge-blue-from",
+        UI_NONTEXT,
+        "glyph on the blue badge, dark stop",
+    ),
+    (
+        "--badge-ink",
+        "--badge-clay-from",
+        UI_NONTEXT,
+        "glyph on the clay badge, dark stop",
+    ),
+    (
+        "--badge-ink",
+        "--badge-green-from",
+        UI_NONTEXT,
+        "glyph on the green badge, dark stop",
+    ),
+    (
+        "--badge-ink",
+        "--badge-gold-from",
+        UI_NONTEXT,
+        "glyph on the gold badge, dark stop",
+    ),
+    (
+        "--badge-ink",
+        "--badge-burgundy-from",
+        UI_NONTEXT,
+        "glyph on the burgundy badge, dark stop",
+    ),
+    (
+        "--badge-ink",
+        "--badge-navy-from",
+        UI_NONTEXT,
+        "glyph on the navy badge, dark stop",
+    ),
 ]
 
 HOVER_PAIRS = [
     ("--accent-ink", "--accent-hover", AAA_TEXT, "button label on hovered accent"),
-    ("--ink", "--surface-soft", AAA_TEXT, "body text on soft surface (code, hovered items)"),
+    (
+        "--ink",
+        "--surface-soft",
+        AAA_TEXT,
+        "body text on soft surface (code, hovered items)",
+    ),
     ("--ink-soft", "--surface-soft", AAA_TEXT, "secondary text on soft surface"),
     ("--hero-bg", "--hero-ink-soft", AAA_TEXT, "hero button label on hover"),
-    ("--hero-ink-soft", "--hero-surface", AAA_TEXT, "masthead menu text on raised navy"),
-    ("--hero-accent", "--hero-surface", AAA_TEXT, "masthead accent text on raised navy"),
+    (
+        "--hero-ink-soft",
+        "--hero-surface",
+        AAA_TEXT,
+        "masthead menu text on raised navy",
+    ),
+    (
+        "--hero-accent",
+        "--hero-surface",
+        AAA_TEXT,
+        "masthead accent text on raised navy",
+    ),
     ("--code-plain", "--code-bar", AAA_TEXT, "code text on the window title bar"),
 ]
 
@@ -155,7 +209,7 @@ BACKGROUND = re.compile(r"background(?:-color)?:\s*var\((--[a-z0-9-]+)\)\s*;")
 
 def rule_pairs(css: str) -> list[tuple[str, str, float, str]]:
     """Every rule that sets both colour and background to one token each."""
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
     pairs = []
     for selector, body in RULE.findall(css):
         fg, bg = COLOR.search(body), BACKGROUND.search(body)
@@ -173,21 +227,27 @@ MODES = (
 
 
 def main() -> int:
-    css = (Path(__file__).resolve().parent.parent / "_layouts" / "styles.css").read_text(encoding="utf-8")
+    css = (
+        Path(__file__).resolve().parent.parent / "_layouts" / "styles.css"
+    ).read_text(encoding="utf-8")
     failures, checked = [], 0
     for mode, selector in MODES:
         tokens = parse_tokens(css, selector)
         if not tokens:
             failures.append(f"{mode}: no tokens found for `{selector}`")
             continue
-        for fg, bg, target, label in PAIRS + PRISM_PAIRS + HOVER_PAIRS + rule_pairs(css):
+        for fg, bg, target, label in (
+            PAIRS + PRISM_PAIRS + HOVER_PAIRS + rule_pairs(css)
+        ):
             if fg not in tokens or bg not in tokens:
                 failures.append(f"{mode}: {fg} or {bg} not declared ({label})")
                 continue
             got = ratio(tokens[fg], tokens[bg])
             checked += 1
             if got + 1e-9 < target:
-                failures.append(f"{mode}: {label}: {tokens[fg]} on {tokens[bg]} = {got:.2f}:1, need {target}:1")
+                failures.append(
+                    f"{mode}: {label}: {tokens[fg]} on {tokens[bg]} = {got:.2f}:1, need {target}:1"
+                )
     if failures:
         print(f"contrast: {len(failures)} failure(s)", file=sys.stderr)
         for f in failures:

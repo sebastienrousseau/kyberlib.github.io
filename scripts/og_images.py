@@ -19,9 +19,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 CONFIG = tomllib.loads(Path("ssg.toml").read_text(encoding="utf-8"))
 BASE = CONFIG["base_url"].rstrip("/")

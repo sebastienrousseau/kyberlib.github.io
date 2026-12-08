@@ -39,7 +39,7 @@ jobs:
       - name: Build and audit
         run: make build
 
-  # The layouts come from themes/kyberlib in ssg-themes.github.io. Check
+  # The layouts come from themes/enclave in ssg-themes.github.io. Check
   # the theme out at a pinned commit and fail when the committed _layouts/
   # differ from it, so a layout change made here without the theme change
   # (or the reverse) is caught in review. Bump THEME_SHA in the same pull
@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      THEME_SHA: "17008a08ad39eb4542215f7839108d380faffeb4"
+      THEME_SHA: "1d1ee165856e380a75e92c03bd0d2a9c06ade868"
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -66,8 +66,8 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/kyberlib
+          make theme-sync THEME_DIR=.theme/themes/enclave
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/kyberlib at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/enclave at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi
