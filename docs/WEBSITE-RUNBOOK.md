@@ -103,10 +103,12 @@ Policy: <https://sebastienrousseau.com/about/#security>. Retired paths:
 - [x] Every external link 200; forms post to real endpoints (2026-12-08:
   39 external links, all 200; crates.io needs `Accept: text/html`; the
   contact form posts to formspree.io).
-- [ ] Image alt, width and height; social cards. Logo has alt, width
-  and height; every page has a 1200x630 Open Graph card. Pending: the
-  cards are served from kyberlib.com/og/, not cloudcdn.pro, until they
-  are uploaded there.
+- [ ] Image alt, width and height; social cards. Every image has alt,
+  width and height, and every page names its 1200x630 Open Graph card on
+  cloudcdn.pro (`og-<slug>-0.0.25.png`); the build fails otherwise.
+  The repository serves no image. Pending: the owner uploads the staged
+  photographs, demo and cards to cloudcdn.pro/kyberlib/v1/images/; until
+  then those URLs return 404.
 
 ## 5. Search consoles
 - [ ] Google Search Console verified; sitemap submitted; old ones removed.
@@ -124,7 +126,7 @@ Policy: <https://sebastienrousseau.com/about/#security>. Retired paths:
   all 16 sitemap URLs 200, `/about` and `/about/index.html` 307 to
   `/about/`, `.ssg-plugin-cache.json`, `CNAME` and `/logo.svg` 404, no
   development host, logo from cloudcdn.pro, CSP from `_headers`.
-  Pending: merge.
+  Merged 2026-12-08. Next: the feat/v0.0.25 pull request.
 
 ## 7. Verification (live domain, after deploy)
 - [ ] Every check in WEBSITE-STANDARD.md section 7 passes. Pending.
@@ -132,3 +134,7 @@ Policy: <https://sebastienrousseau.com/about/#security>. Retired paths:
 ## Log
 - 2026-12-08: migration to Workers static assets prepared on
   feat/v0.0.18; zone checks above read with curl and dig.
+- 2026-12-12: feat/v0.0.25 for kyberlib 0.0.25: design ported from the
+  remit theme of pain001.com, every image moved to cloudcdn.pro, content
+  checked against the kyberlib repository at 0.0.25. Pending: the image
+  upload, the enclave theme update in ssg-themes (THEME_SHA), merge.

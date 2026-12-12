@@ -81,6 +81,10 @@ PAIRS = [
     ("--focus", "--surface", UI_NONTEXT, "focus ring against surface"),
     ("--line", "--surface", UI_NONTEXT, "control border against surface"),
     ("--line", "--bg", UI_NONTEXT, "control border against ground"),
+    ("--cta-ink", "--cta-bg", AAA_TEXT, "call-to-action label on its fill"),
+    ("--cta-ink", "--cta-bg-hover", AAA_TEXT, "call-to-action label on hover"),
+    ("--brand", "--bg", AAA_TEXT, "brand signal on ground"),
+    ("--code-plain", "--code-bar", AAA_TEXT, "install command on its pill"),
 ]
 
 PRISM_PAIRS = [
