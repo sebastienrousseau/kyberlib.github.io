@@ -27,19 +27,19 @@
       <figcaption class="verify-bar"><span class="verify-title">Verify a release yourself</span><span class="verify-note">No account, no NDA</span></figcaption>
       <ol class="verify-steps">
         <li><p class="verify-label">Fetch the crate and its checksums</p><pre tabindex="0"><code>gh release download v{{verified_version}} \
-  -R sebastienrousseau/kyberlib \
-  --pattern 'kyberlib-{{verified_version}}.crate*' \
+  -R {{verify_owner}}/{{verify_crate}} \
+  --pattern '{{verify_crate}}-{{verified_version}}.crate*' \
   --pattern 'SHA256SUMS'</code></pre></li>
         <li><p class="verify-label">Check every file against SHA256SUMS</p><pre tabindex="0"><code>shasum -a 256 -c SHA256SUMS --ignore-missing</code></pre><p class="verify-result"><span aria-hidden="true">✓</span> OK for every file</p></li>
-        <li><p class="verify-label">Verify the SLSA build provenance</p><pre tabindex="0"><code>gh attestation verify --owner sebastienrousseau \
-  kyberlib-{{verified_version}}.crate</code></pre><p class="verify-result"><span aria-hidden="true">✓</span> Exit 0</p></li>
+        <li><p class="verify-label">Verify the SLSA build provenance</p><pre tabindex="0"><code>gh attestation verify --owner {{verify_owner}} \
+  {{verify_crate}}-{{verified_version}}.crate</code></pre><p class="verify-result"><span aria-hidden="true">✓</span> Exit 0</p></li>
         <li><p class="verify-label">Verify the keyless cosign signature</p><pre tabindex="0"><code>cosign verify-blob \
   --certificate-identity-regexp \
-    '^https://github\.com/sebastienrousseau/kyberlib/' \
+    '^https://github\.com/{{verify_owner}}/{{verify_crate}}/' \
   --certificate-oidc-issuer \
     https://token.actions.githubusercontent.com \
-  --bundle kyberlib-{{verified_version}}.crate.sigstore.json \
-  kyberlib-{{verified_version}}.crate</code></pre><p class="verify-result"><span aria-hidden="true">✓</span> Verified OK</p></li>
+  --bundle {{verify_crate}}-{{verified_version}}.crate.sigstore.json \
+  {{verify_crate}}-{{verified_version}}.crate</code></pre><p class="verify-result"><span aria-hidden="true">✓</span> Verified OK</p></li>
       </ol>
       <p class="verify-foot">{{verified_note}}</p>
     </figure>
