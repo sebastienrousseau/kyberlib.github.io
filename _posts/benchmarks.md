@@ -133,7 +133,7 @@ implicit rejection requires; the dudect test below measures that properly.
 
 ## What machine was that?
 
-| | |
+| Component | Setting |
 | :--- | :--- |
 | **CPU** | AMD Ryzen AI 9 HX 370, core 4, a compact Zen 5c core (3.29 GHz maximum), pinned with `taskset -c 4` |
 | **Memory** | 16 GiB |
