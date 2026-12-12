@@ -42,6 +42,14 @@ library's, and the build fails unless `VERSION`, every page's
   are listed for the published crates only; the FAQ describes
   kyberlib-cli as an experimental preview; the home page carries the
   kyberlib ecosystem table.
+- New "For banks" page (`/for-banks/`), linked from the header, the
+  footer and the home page: a release-verification panel whose four
+  commands were run against v0.0.24, the six evidence artefacts, a risk
+  review table (FIPS 140-3, audit, timing, data handling, supply chain,
+  continuity, vulnerabilities), why now (NCSC and EU PQC timelines),
+  the maintenance policy and what kyberlib is not.
+- The copyright line runs from 2023, when kyberlib started on GitHub:
+  "© 2023–2026".
 - Structured data: SoftwareSourceCode at version 0.0.25 and a
   BreadcrumbList on every inner page.
 

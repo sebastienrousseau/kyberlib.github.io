@@ -3592,3 +3592,42 @@ html.no-js .motion-toggle { display: none; }
 .page-photo { max-block-size: none; border-radius: 18px; }
 .page-hero { border-block-end: 0; padding-block: clamp(var(--space-12), 1rem + 4vw, 6rem) var(--space-8); }
 .page-body { padding-block-start: clamp(var(--space-12), 1rem + 3vw, var(--space-16)); }
+
+/* ---- for banks ----
+   The hero pairs the copy with a dark verification panel; below it, the
+   evidence grid and the review table. Every colour is a token. */
+.banks-hero-inner { display: grid; gap: var(--space-12); align-items: start; }
+@media (min-width: 64rem) { .banks-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--space-16); } }
+.banks-hero-copy { display: grid; gap: var(--space-4); justify-items: start; }
+.banks-hero-copy h1 { font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem); letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
+.banks-hero-copy .hero-lead { max-inline-size: 36rem; }
+.banks-hero-copy .cta-row { margin-block-start: var(--space-2); }
+.verify-panel { margin: 0; border: 1px solid var(--edge); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--lift); overflow: hidden; }
+.verify-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding: var(--space-4) var(--space-6); border-block-end: 1px solid var(--edge); font-size: 0.875rem; }
+.verify-title { font-weight: 600; }
+.verify-note { color: var(--ink-muted); }
+.verify-steps { display: grid; gap: var(--space-4); margin: 0; padding: var(--space-6); list-style: none; counter-reset: step; }
+.verify-steps li { counter-increment: step; display: grid; gap: var(--space-2); }
+.verify-label { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--ink-soft); }
+.verify-label::before { content: counter(step) ". "; color: var(--ink-muted); }
+.verify-steps pre { margin: 0; padding: var(--space-3) var(--space-4); border-radius: 12px; background: var(--bg); overflow-x: auto; font-size: 0.8125rem; line-height: 1.6; }
+.verify-steps code { background: none; padding: 0; color: var(--ink); white-space: pre; }
+.verify-result { margin: 0; font-size: 0.875rem; color: var(--ink-soft); }
+.verify-result span { color: var(--accent); }
+.verify-foot { margin: 0; padding: 0 var(--space-6) var(--space-6); font-size: 0.8125rem; color: var(--ink-muted); }
+.evidence-grid { display: grid; gap: clamp(var(--space-4), 1.5vw, var(--space-6)); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin: clamp(var(--space-8), 4vw, var(--space-12)) 0 0; padding: 0; list-style: none; }
+@media (min-width: 64rem) { .evidence-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.evidence-item { display: grid; align-content: start; gap: var(--space-2); padding: clamp(var(--space-6), 2.5vw, 2.5rem); border: 1px solid var(--edge); border-radius: 28px; background: var(--surface); }
+.evidence-label { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--ink-muted); }
+.evidence-link { font-size: var(--t-headline, 1.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.evidence-link:hover { color: var(--accent); }
+.evidence-item p:last-child { margin: 0; color: var(--ink-soft); }
+.review-table-wrap { margin-block-start: clamp(var(--space-8), 4vw, var(--space-12)); overflow-x: auto; border: 1px solid var(--edge); border-radius: 28px; background: var(--surface); }
+.review-table { inline-size: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.review-table th, .review-table td { padding: var(--space-4) var(--space-6); border-block-end: 1px solid var(--edge); text-align: start; vertical-align: top; }
+.review-table tbody tr:last-child > * { border-block-end: 0; }
+.review-table thead th { font-size: 0.875rem; font-weight: 600; color: var(--ink-muted); }
+.review-table tbody th { inline-size: 26%; font-weight: 600; color: var(--ink); }
+.review-table td { color: var(--ink-soft); }
+.review-table td:last-child { white-space: nowrap; }
+.review-cta { margin-block-start: var(--space-12); }
