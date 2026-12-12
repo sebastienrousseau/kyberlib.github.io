@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-.PHONY: all build serve screenshot theme-sync clean help
+.PHONY: all build serve screenshot og-cards theme-sync clean help
 
 all: build
 
 help:
 	@echo "make build  - build the site into public/ and run every check"
 	@echo "make serve  - build, then serve public/ on http://127.0.0.1:8000"
-	@echo "make screenshot - render static/images/screenshot.png from the build"
+	@echo "make screenshot - render build/kyberlib-com-<VERSION>.png for cloudcdn.pro"
+	@echo "make og-cards - render each page's Open Graph card into build/og for cloudcdn.pro"
 	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/enclave - copy _layouts/ from the theme"
 	@echo "make clean  - remove build output"
 
@@ -30,6 +31,12 @@ serve: build
 screenshot: build
 	scripts/screenshot.sh
 
+# Every image is served from cloudcdn.pro. The build only checks that each
+# page names its card there; this renders the cards for upload.
+OG_DIR ?= build/og
+og-cards: build
+	python3 scripts/og_images.py --render $(OG_DIR)
+
 # The layouts come from themes/enclave in ssg-themes.github.io.
 # Copy them over _layouts/ and show what changed; CI runs the same
 # target against the commit pinned in quality-gate.yml.
@@ -40,4 +47,4 @@ theme-sync:
 	@git --no-pager diff --stat -- _layouts
 
 clean:
-	rm -rf public .cache
+	rm -rf public build .cache
