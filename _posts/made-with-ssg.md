@@ -152,4 +152,6 @@ own. Images are served from cloudcdn.pro.
 | [A computer generated image of a complex structure](https://unsplash.com/photos/tGGuWW28-5M) | A Chosen Soul | Why kyberlib |
 | [Aerial photography of London skyline](https://unsplash.com/photos/Oja2ty_9ZLM) | Benjamin Davies | Why kyberlib, home page |
 | [Desert dune at night](https://unsplash.com/photos/6KQETG8J-zI) | Daniel Olah | Home page |
+| [Grey concrete building](https://unsplash.com/photos/2_K82gx9Uk8) | Etienne Martin | For banks |
+| [Purple and blue light digital wallpaper](https://unsplash.com/photos/8bghKxNU1j0) | JJ Ying | FAQ |
 | Commercialising Quantum Global 2026 stage, London | Sebastien Rousseau | Why kyberlib |
