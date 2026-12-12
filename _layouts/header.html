@@ -89,7 +89,41 @@
           </ul>
           </div>
         </li>
-        <li class="nav-item"><a class="nav-link" href="{{site_path}}security/" {{#if nav_security}}aria-current="page"{{/if}}>Security</a></li>
+        {{#if nav_security_1_title}}<li class="nav-item has-panel">
+          <a class="nav-link" href="{{site_path}}security/" {{#if nav_security}}aria-current="page"{{/if}}>Security</a>
+          <button class="nav-disclosure" type="button" aria-expanded="false" aria-controls="panel-security">
+            <span class="visually-hidden">Security menu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="nav-panel" id="panel-security" hidden>
+          <ul class="panel-grid">
+          <li>
+          <a class="panel-item" href="{{site_path}}security/#{{nav_security_1_anchor}}">
+          <span class="panel-icon badge-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_security_1_title}}</span><span class="panel-desc">{{nav_security_1_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}security/#{{nav_security_2_anchor}}">
+          <span class="panel-icon badge-green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_security_2_title}}</span><span class="panel-desc">{{nav_security_2_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}security/#{{nav_security_3_anchor}}">
+          <span class="panel-icon badge-clay" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_security_3_title}}</span><span class="panel-desc">{{nav_security_3_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}security/#{{nav_security_4_anchor}}">
+          <span class="panel-icon badge-burgundy" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_security_4_title}}</span><span class="panel-desc">{{nav_security_4_desc}}</span></span>
+          </a>
+          </li>
+          </ul>
+          </div>
+        </li>{{else}}<li class="nav-item"><a class="nav-link" href="{{site_path}}security/" {{#if nav_security}}aria-current="page"{{/if}}>Security</a></li>{{/if}}
         {{#if banks_menu}}<li class="nav-item has-panel">
           <a class="nav-link" href="{{site_path}}for-banks/" {{#if nav_banks}}aria-current="page"{{/if}}>For banks</a>
           <button class="nav-disclosure" type="button" aria-expanded="false" aria-controls="panel-banks">
@@ -137,8 +171,76 @@
           </ul>
           </div>
         </li>{{/if}}
-        <li class="nav-item"><a class="nav-link" href="{{site_path}}benchmarks/" {{#if nav_benchmarks}}aria-current="page"{{/if}}>Benchmarks</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{site_path}}faqs/" {{#if nav_faqs}}aria-current="page"{{/if}}>FAQ</a></li>
+        {{#if nav_benchmarks_1_title}}<li class="nav-item has-panel panel-end">
+          <a class="nav-link" href="{{site_path}}benchmarks/" {{#if nav_benchmarks}}aria-current="page"{{/if}}>Benchmarks</a>
+          <button class="nav-disclosure" type="button" aria-expanded="false" aria-controls="panel-benchmarks">
+            <span class="visually-hidden">Benchmarks menu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="nav-panel" id="panel-benchmarks" hidden>
+          <ul class="panel-grid">
+          <li>
+          <a class="panel-item" href="{{site_path}}benchmarks/#{{nav_benchmarks_1_anchor}}">
+          <span class="panel-icon badge-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9" /><path d="M10 19V5" /><path d="M16 19v-7" /><path d="M22 19V2" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_benchmarks_1_title}}</span><span class="panel-desc">{{nav_benchmarks_1_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}benchmarks/#{{nav_benchmarks_2_anchor}}">
+          <span class="panel-icon badge-green" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_benchmarks_2_title}}</span><span class="panel-desc">{{nav_benchmarks_2_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}benchmarks/#{{nav_benchmarks_3_anchor}}">
+          <span class="panel-icon badge-clay" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_benchmarks_3_title}}</span><span class="panel-desc">{{nav_benchmarks_3_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}benchmarks/#{{nav_benchmarks_4_anchor}}">
+          <span class="panel-icon badge-burgundy" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_benchmarks_4_title}}</span><span class="panel-desc">{{nav_benchmarks_4_desc}}</span></span>
+          </a>
+          </li>
+          </ul>
+          </div>
+        </li>{{else}}<li class="nav-item"><a class="nav-link" href="{{site_path}}benchmarks/" {{#if nav_benchmarks}}aria-current="page"{{/if}}>Benchmarks</a></li>{{/if}}
+        {{#if nav_faq_1_title}}<li class="nav-item has-panel panel-end">
+          <a class="nav-link" href="{{site_path}}faqs/" {{#if nav_faqs}}aria-current="page"{{/if}}>FAQ</a>
+          <button class="nav-disclosure" type="button" aria-expanded="false" aria-controls="panel-faq">
+            <span class="visually-hidden">FAQ menu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="nav-panel" id="panel-faq" hidden>
+          <ul class="panel-grid">
+          <li>
+          <a class="panel-item" href="{{site_path}}faqs/#{{nav_faq_1_anchor}}">
+          <span class="panel-icon badge-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_faq_1_title}}</span><span class="panel-desc">{{nav_faq_1_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}faqs/#{{nav_faq_2_anchor}}">
+          <span class="panel-icon badge-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_faq_2_title}}</span><span class="panel-desc">{{nav_faq_2_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}faqs/#{{nav_faq_3_anchor}}">
+          <span class="panel-icon badge-clay" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_faq_3_title}}</span><span class="panel-desc">{{nav_faq_3_desc}}</span></span>
+          </a>
+          </li>
+          <li>
+          <a class="panel-item" href="{{site_path}}faqs/#{{nav_faq_4_anchor}}">
+          <span class="panel-icon badge-burgundy" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+          <span class="panel-text"><span class="panel-title">{{nav_faq_4_title}}</span><span class="panel-desc">{{nav_faq_4_desc}}</span></span>
+          </a>
+          </li>
+          </ul>
+          </div>
+        </li>{{else}}<li class="nav-item"><a class="nav-link" href="{{site_path}}faqs/" {{#if nav_faqs}}aria-current="page"{{/if}}>FAQ</a></li>{{/if}}
       </ul>
 
       <div class="nav-actions">

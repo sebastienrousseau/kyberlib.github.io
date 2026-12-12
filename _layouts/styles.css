@@ -822,6 +822,13 @@
 
   /* Bridges the gap between the item and the panel so a pointer crossing
      it does not leave the item and dismiss the panel. */
+  /* Panels on the right half of the row open from the item's right edge
+     so they stay inside the viewport. */
+  .nav-item.panel-end .nav-panel {
+    left: auto;
+    right: 0;
+  }
+
   .nav-panel::before {
     content: "";
     position: absolute;
@@ -2299,8 +2306,11 @@
   }
 
   /* ---- forms ---- */
+  /* One shrinkable column: an auto track takes the input's intrinsic
+     width (about 20 characters), which is wider than a 320px column. */
   .field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
   }
 
@@ -2312,6 +2322,9 @@
   .field input,
   .field textarea,
   .field select {
+    inline-size: 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
     min-height: 2.75rem;
     padding: 0.6rem 0.8rem;
     border: 1px solid var(--line);
@@ -3566,7 +3579,8 @@ html.no-js .motion-toggle { display: none; }
 
 /* The long-form block under the home page tiles: one centred reading
    column, so the page keeps a single axis from top to bottom. */
-.detail-stack { display: grid; justify-items: center; gap: var(--space-12); }
+/* minmax(0, 1fr): an auto track grows to a long code span and widens the page. */
+.detail-stack { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-12); }
 .detail-stack > .prose { inline-size: 100%; max-inline-size: 46rem; }
 .detail-stack > .cta-row { justify-content: center; }
 .content-body h2 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; }
