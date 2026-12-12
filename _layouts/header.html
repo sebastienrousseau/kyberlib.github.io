@@ -90,7 +90,7 @@
           </div>
         </li>
         <li class="nav-item"><a class="nav-link" href="{{site_path}}security/" {{#if nav_security}}aria-current="page"{{/if}}>Security</a></li>
-        <li class="nav-item has-panel">
+        {{#if banks_menu}}<li class="nav-item has-panel">
           <a class="nav-link" href="{{site_path}}for-banks/" {{#if nav_banks}}aria-current="page"{{/if}}>For banks</a>
           <button class="nav-disclosure" type="button" aria-expanded="false" aria-controls="panel-banks">
             <span class="visually-hidden">For banks menu</span>
@@ -149,3 +149,4 @@
     </nav>
   </div>
 </header>
+{{/if}}

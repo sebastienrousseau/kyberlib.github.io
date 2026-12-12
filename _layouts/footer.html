@@ -28,8 +28,8 @@
         <ul>
           <li><a href="{{site_path}}about/">About</a></li>
           <li><a href="{{site_path}}security/">Security</a></li>
-          <li><a href="{{site_path}}why/">Why {{brand_name}}?</a></li>
-          <li><a href="{{site_path}}for-banks/">For banks</a></li>
+          {{#if banks_menu}}<li><a href="{{site_path}}why/">Why {{brand_name}}?</a></li>
+          <li><a href="{{site_path}}for-banks/">For banks</a></li>{{/if}}
           <li><a href="{{site_path}}changelog/">Changelog</a></li>
           <li><a href="{{site_path}}contribute/">Contributing</a></li>
           <li><a href="{{site_path}}faqs/">FAQ</a></li>
