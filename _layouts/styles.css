@@ -2352,10 +2352,6 @@
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     }
 
-    .nav-menu {
-      flex-wrap: nowrap;
-    }
-
     /* Between 64rem and 75rem there is a row for the menu but not for a
        labelled search button as well; the generator's own small-screen
        rule already reduces it to the icon, and this does the same here. */
@@ -2377,10 +2373,17 @@
     .btn-header {
       display: inline-flex;
     }
+
+    .nav-menu {
+      flex-wrap: nowrap;
+    }
   }
 
-  /* ---- narrow layout: the drawer ---- */
-  @media (max-width: 63.999rem) {
+  /* ---- narrow layout: the drawer ----
+     Up to 75rem, not 64rem: from 64rem the full row of menu labels, search
+     and the header button does not fit once a translation is longer than
+     the English (the French menu needed 1,192px at 1,024px). */
+  @media (max-width: 74.999rem) {
     html.no-js .nav-menu {
       display: flex;
       position: static;
