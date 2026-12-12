@@ -22,6 +22,9 @@ library's, and the build fails unless `VERSION`, every page's
   into the stage. Sections are spaced 64 to 144 px apart, card photos
   run edge to edge, the long-form block is one centred column, and the
   code sample scrolls sideways on a phone instead of wrapping.
+- Inner pages use one centred column at the reading measure (68ch):
+  the header, the photo and the article share its edges, so the text
+  fills the column instead of stopping short of a wider header.
 - Every image is served from cloudcdn.pro: the logo, the photographs
   (two Unsplash+ renders by Galina Nelyubova, Unsplash License photos by
   Laura Ockel, A Chosen Soul and Daniel Olah, and the maintainer's own

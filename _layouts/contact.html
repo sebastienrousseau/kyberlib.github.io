@@ -1,7 +1,7 @@
 {{#extends "base"}}
 {{#block "main"}}
 <section class="page-hero">
-  <div class="container hero-copy">
+  <div class="container hero-copy page-column">
     {{#if breadcrumb_name}}<nav class="breadcrumb" aria-label="Breadcrumb">
       <ol><li><a href="{{site_path}}">Home</a></li><li aria-current="page">{{breadcrumb_name}}</li></ol>
     </nav>{{/if}}
@@ -11,8 +11,8 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
+<section class="section page-body">
+  <div class="container page-column">
     <article class="narrow prose content-body">
       {{!content}}
     </article>

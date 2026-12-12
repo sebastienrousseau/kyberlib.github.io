@@ -3578,3 +3578,17 @@ html.no-js .motion-toggle { display: none; }
 }
 .code-window .code-body { overflow-x: auto; white-space: pre; }
 .code-window .code-body code { white-space: inherit; }
+
+/* Inner pages: one centred column at the reading measure. The header,
+   the photo and the article share its edges, so the text fills the
+   column it sits in instead of stopping short of a wider header. The
+   measure is in ch of the body font, set on elements at the body size. */
+.page-column,
+.page-hero .container.page-column,
+.page-photo { inline-size: min(100% - 2rem, var(--measure)); }
+.page-hero .container.page-column > * { max-inline-size: none; }
+.page-hero .container.page-column > h1 { font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); letter-spacing: -0.035em; line-height: 1.06; text-wrap: balance; }
+.page-column > .prose { max-inline-size: none; }
+.page-photo { max-block-size: none; border-radius: 18px; }
+.page-hero { border-block-end: 0; padding-block: clamp(var(--space-12), 1rem + 4vw, 6rem) var(--space-8); }
+.page-body { padding-block-start: clamp(var(--space-12), 1rem + 3vw, var(--space-16)); }
