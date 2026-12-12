@@ -242,3 +242,6 @@ Prism, are MIT-licensed; see [`LICENSES/`](LICENSES/). kyberlib itself is also
 Apache-2.0 OR MIT. The logo in `static/logo.svg` is kyberlib's, from
 `cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg`.
 
+### Independence disclaimer
+
+kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer.

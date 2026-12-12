@@ -97,3 +97,7 @@ the version is 0.0.x, the patch number is the one that marks breaking
 changes, so 0.0.x to 0.0.(x+1) may break your build. Only the latest release
 receives security fixes. Version 1.0 waits on the third-party audit described
 on the [security page](/security/#has-it-been-audited).
+
+## Independence disclaimer
+
+kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer.
