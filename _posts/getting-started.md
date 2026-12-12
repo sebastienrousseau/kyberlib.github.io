@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Getting started: agree a shared secret | kyberlib"
-description: "Add kyberlib to a Rust project, generate an ML-KEM-768 key pair, encapsulate and decapsulate a shared secret, serialise keys, and build for no_std targets."
+title: "Getting started with kyberlib: ML-KEM key exchange in Rust"
+description: "Add kyberlib to a Rust project and agree a 32-byte post-quantum shared secret with FIPS 203 ML-KEM-768: install, key generation, encapsulation and no_std."
 keywords: "kyberlib getting started, ML-KEM Rust example, cargo add kyberlib, no_std ML-KEM"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -17,7 +17,7 @@ lead: "From an empty Rust project to two matching shared secrets in one file."
 nav_docs: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -66,6 +66,13 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-getting-started-0.0.25.png"
+breadcrumb_name: "Getting started"
+photo: "https://cloudcdn.pro/kyberlib/v1/images/hexagons-chuttersnap"
+photo_alt: "A building facade of repeating hexagonal windows"
 ---
 ## What do I need?
 
@@ -84,7 +91,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-kyberlib = "0.0.23"
+kyberlib = "0.0.25"
 rand = "0.8"
 ```
 
@@ -145,7 +152,7 @@ Turn off the default features and supply your own random-number generator:
 
 ```toml
 [dependencies]
-kyberlib = { version = "0.0.23", default-features = false }
+kyberlib = { version = "0.0.25", default-features = false }
 ```
 
 The crate then builds without `std` but still needs `alloc`. See

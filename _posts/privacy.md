@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Privacy: what kyberlib.com collects | kyberlib"
-description: "What happens to your data on kyberlib.com: hosting on GitHub Pages, the contact form, and the theme preference stored in your browser."
+title: "Privacy on kyberlib.com: no cookies, no analytics, one form"
+description: "What the kyberlib.com website stores and who processes it: no cookies or analytics, theme and motion choices kept in your browser, and the contact form."
 keywords: "kyberlib privacy, kyberlib.com privacy policy"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -16,7 +16,7 @@ headline: "What this site collects"
 lead: "Very little, and nothing that identifies you unless you send a message."
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -65,18 +65,23 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-privacy-0.0.25.png"
+breadcrumb_name: "Privacy"
 ---
 ## What does the site itself store?
 
-Only your choice of light, dark or system theme, saved in your browser's
-local storage so the next page uses it. The site sets no cookies and runs no
-analytics.
+Two choices you make, saved in your browser's local storage so the next page
+uses them: light, dark or system theme, and whether to reduce motion. The
+site sets no cookies and runs no analytics.
 
 ## Who hosts it?
 
-The site is served by GitHub Pages, which processes the technical data any
-web request carries, such as your IP address, under GitHub's own privacy
-policy.
+The pages are served by Cloudflare Workers, and the images by cloudcdn.pro,
+also on Cloudflare. Cloudflare processes the technical data any web request
+carries, such as your IP address, under its own privacy policy.
 
 ## What happens to a message I send?
 

@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Features: FIPS 203, ACVP and side channels | kyberlib"
-description: "kyberlib implements all three FIPS 203 ML-KEM sets, passes 180/180 NIST ACVP vectors, has no unsafe code at all and runs on no_std and WebAssembly."
+title: "kyberlib features: ML-KEM, ACVP checks and side channels"
+description: "What kyberlib does: FIPS 203 ML-KEM in pure Rust with no unsafe code, 180/180 NIST ACVP vectors, timing-leak guards, zeroised keys, no_std and WebAssembly."
 keywords: "kyberlib features, ML-KEM-768, ML-KEM-1024, ACVP, KyberSlash, zeroize, no_std, wasm"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -17,7 +17,7 @@ lead: "Each section says what the feature is, how it is checked and what it does
 nav_features: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -66,6 +66,13 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-features-0.0.25.png"
+breadcrumb_name: "Features"
+photo: "https://cloudcdn.pro/kyberlib/v1/images/fibre-kirill-sh"
+photo_alt: "Yellow fibre-optic cables plugged into a network switch in a server rack"
 ---
 ## FIPS 203 ML-KEM
 
@@ -106,7 +113,9 @@ into the repository with their SHA-256 sums, and are run by
 
 Run them yourself from a clone of the repository with `make acvp`. The 60
 key-check vectors in the same corpus, which test whether malformed keys are
-rejected, are not run yet.
+rejected, are not run by this harness yet; invalid keys are covered by other
+suites run in CI: Wycheproof's ML-KEM vectors, C2SP CCTV's 2,595 invalid
+encapsulation keys, and Go `crypto/mlkem`'s 10,000-vector accumulated test.
 
 Passing ACVP vectors shows the output matches the standard byte for byte. It
 is not a FIPS 140-3 validation, which a pure-Rust crate cannot obtain on its
@@ -126,7 +135,7 @@ SIMD speed is planned through the libcrux backend
 **No division or remainder operation runs on secret-derived values.**
 KyberSlash (TCHES 2025) showed that a hardware divide on secret data leaks
 timing. kyberlib reduces modulo `q` with Barrett multiply-and-shift instead.
-The audit is recorded in
+The source review is recorded in
 [ADR 0003](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0003-kyberslash-audit.md),
 and `scripts/kyberslash-guard.sh` runs in CI on every pull request, failing
 the build if a `/` or `%` against `KYBER_Q` appears in the source.
@@ -154,7 +163,7 @@ features:
 
 ```toml
 [dependencies]
-kyberlib = { version = "0.0.23", default-features = false }
+kyberlib = { version = "0.0.25", default-features = false }
 ```
 
 It still needs `alloc`. kyberlib never looks for randomness itself: every
@@ -183,13 +192,17 @@ crates.io; it is not on npm.
 ## Hybrid key exchange
 
 **The `kyberlib-hybrid` crate implements the three TLS 1.3 hybrid groups**
-from `draft-ietf-tls-ecdhe-mlkem-05`: X25519MLKEM768, SecP256r1MLKEM768 and
-SecP384r1MLKEM1024, each checked against rustls in both directions. It also
+of RFC 10024: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. The
+X25519MLKEM768 and SecP256r1MLKEM768 groups are checked against rustls in both
+directions; rustls has no combined SecP384r1MLKEM1024 group, so that one is
+checked against its separate ECDH and ML-KEM parts. A client-side ML-KEM
+failure is returned as `KyberLibError::Decapsulation`, which a TLS stack maps
+to `internal_error` as RFC 10024 asks. It also
 implements the X-Wing KEM from `draft-connolly-cfrg-xwing-kem-11`, checked
 against the draft's test vectors. For X25519MLKEM768 the client share is
 1,216 bytes, the server share 1,120 bytes, and the combined shared secret 64
-bytes. The crate is in the repository but stays unpublished on crates.io
-until the third-party audit; use it as a git dependency.
+bytes. The crate is complete but stays unpublished on crates.io until the
+third-party audit; use it as a git or path dependency.
 
 ## Key files
 
@@ -201,16 +214,27 @@ unpublished until the audit.
 ## A FIPS 140-3 module when you need one
 
 **The `fips` feature runs the typed ML-KEM API inside the AWS-LC FIPS
-module** through `aws-lc-rs`, with the same API and key encodings. Building
-it needs CMake, Go and a C compiler; the
-[security page](/security/#fips-140-3) explains what it does and does not
-cover.
+module** through `aws-lc-rs`, with the same API and key encodings. kyberlib
+itself is not FIPS 140-3 validated and holds no certificate; whether your
+build is covered by AWS-LC's certificate depends on the AWS-LC version and
+your environment. Building it needs CMake, Go and a C compiler.
+
+The ordinary `decapsulate` falls back to the pure-Rust code if the module
+returns an error. New in 0.0.25, `try_decapsulate` on each typed
+decapsulation key, and `kyberlib::fips::try_decapsulate::<P>` on raw bytes,
+never leave the module: a key the module rejects or a failure inside it is
+returned as `InvalidKey`, `Decapsulation` or `InvalidLength`, while a
+tampered ciphertext of the right size still gets FIPS 203 implicit
+rejection. Without `fips`, `try_decapsulate` always returns `Ok`. The
+[security page](/security/#fips-140-3) explains what stays outside the
+module.
 
 ## Signed releases
 
 **The release workflow signs and attests what it publishes.** For each
 release it builds the `.crate` file, signs it with keyless cosign (Fulcio and
-Rekor, with no long-lived signing key), records SLSA build provenance with GitHub
-artifact attestations, and generates a CycloneDX cryptography bill of
-materials. The kyberlib 0.0.23 crate on crates.io carries that provenance;
-the [security page](/security/#verifying-a-release) shows how to check it.
+Rekor, with no long-lived signing key), records SLSA build provenance with
+GitHub artifact attestations, and attaches a CycloneDX 1.6 cryptography bill
+of materials, which the release workflow validates, with CycloneDX SBOMs for
+`kyberlib` and `kyberlib-wasm` and SHA-256 and SHA-512 sums. The
+[security page](/security/#verifying-a-release) shows how to check a release.

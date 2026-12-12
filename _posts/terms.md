@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Terms of use | kyberlib"
-description: "The terms for using kyberlib.com, and the Apache-2.0 and MIT licences that apply to kyberlib and to this website's source."
+title: "Terms of use for kyberlib and the kyberlib.com website"
+description: "The licences for kyberlib, the post-quantum ML-KEM Rust library, and for this website: Apache-2.0 or MIT at your option, with no warranty of any kind."
 keywords: "kyberlib terms, kyberlib licence"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -16,7 +16,7 @@ headline: "Terms of use"
 lead: "Short and plain: the software and this site are offered as they are."
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -65,6 +65,11 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-terms-0.0.25.png"
+breadcrumb_name: "Terms"
 ---
 ## Which licence applies to kyberlib?
 
@@ -79,7 +84,9 @@ with no warranty.
 The source of kyberlib.com is available under Apache-2.0 or MIT, at your
 option, in the
 [kyberlib.github.io repository](https://github.com/sebastienrousseau/kyberlib.github.io).
-Its theme, derived from Prism, is MIT-licensed.
+Its theme, derived from Prism, is MIT-licensed. The photographs belong to
+their photographers and are used under the Unsplash License; the
+[image credits](/made-with-ssg/#image-credits) name each one.
 
 ## Anything else?
 

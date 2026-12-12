@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Security: threat model and audit status | kyberlib"
-description: "How to report a kyberlib vulnerability, its threat model, which functions are constant time, its audit status, supply-chain controls and release checks."
+title: "kyberlib security: threat model, constant time, audit status"
+description: "How kyberlib handles security: the threat model, constant-time evidence per function, the FIPS 140-3 route, audit status and how to verify a signed release."
 keywords: "kyberlib security, ML-KEM constant time, KyberSlash, kyberlib audit, verify kyberlib release, SLSA"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -17,7 +17,7 @@ lead: "What kyberlib defends against, what it leaves to you, and the evidence fo
 nav_security: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -66,6 +66,13 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-security-0.0.25.png"
+breadcrumb_name: "Security"
+photo: "https://cloudcdn.pro/kyberlib/v1/images/cables-vick"
+photo_alt: "Network cables running between equipment racks in a dark server room"
 ---
 ## How do I report a vulnerability?
 
@@ -107,32 +114,43 @@ interface.
 
 ## Which functions are constant time?
 
-| Function | Pure-Rust implementation |
-| :--- | :--- |
-| `decapsulate` | Constant time |
-| `encapsulate` | Constant time |
-| `verify`, `cmov` | Constant time |
-| `poly_compress`, `poly_tomsg` | Constant time, KyberSlash audit clean |
-| Key serialisation | Constant time in secret bytes |
+Each claim is labelled with its evidence, as in the repository's
+[SECURITY.md](https://github.com/sebastienrousseau/kyberlib/security/policy).
+*Measured* means a recorded statistical run found no leak; *reviewed* means
+source or assembly review, enforced by a CI check where one is named. Neither
+is a proof.
+
+| Claim | Evidence | Label |
+| :--- | :--- | :--- |
+| `decapsulate`: implicit rejection, in the secret key and the ciphertext | The 0.0.25 dudect run (200,000 samples per class, largest \|t\| 2.70 against a 4.5 gate, on a pinned laptop core, not an isolated host) and the CT assembly check | Measured |
+| `encapsulate`, in the public key | The KyberSlash source review ([ADR 0003](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0003-kyberslash-audit.md)) and `scripts/kyberslash-guard.sh` in CI | Reviewed |
+| `verify`, `cmov`, `poly_frommsg`: no secret-dependent branches | A CI branch count in their x86-64 and AArch64 release assembly, and a Valgrind memcheck job over key generation, encapsulation and decapsulation at opt-levels 0, 1, 2, 3, s and z | Reviewed |
+| Equality on every secret type | `ct_eq` through `verify`; CI fails if a secret type derives or hand-writes `PartialEq` | Reviewed |
+| `poly_compress`, `poly_tomsg`, key serialisation | The KyberSlash source review (ADR 0003) | Reviewed |
 
 With the `fips` feature these operations run in the AWS-LC FIPS module, and
 its own constant-time properties apply.
 
-The claim is checked statistically with dudect, a Welch's t-test on timing
-distributions; the latest published results are on the
-[performance page](/benchmarks/#is-decapsulation-constant-time). The division
-audit is recorded in
-[ADR 0003](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0003-kyberslash-audit.md)
-and enforced by `scripts/kyberslash-guard.sh` in CI.
+**Versions before 0.0.19 are affected by a timing issue.** In 0.0.18 and
+earlier, the compiler could turn the masks in `poly_frommsg`, `cmov` and
+`verify` into secret-dependent branches or memory accesses at some
+optimisation levels. 0.0.19 fixed it with value barriers, and the assembly
+and Valgrind checks above keep it fixed. Run 0.0.19 or later; only the latest
+release, 0.0.25, receives security fixes.
+
+The dudect method and the per-release results are on the
+[benchmarks page](/benchmarks/#is-decapsulation-constant-time).
 
 ## Has it been audited?
 
 **Not yet.** Version 1.0 will not be tagged until a third-party audit is
 complete and its findings are fixed and re-verified
-([issue #177](https://github.com/sebastienrousseau/kyberlib/issues/177)). The
-request for proposals, the materials package and the readiness checklist for
-auditors are in
+([issue #280](https://github.com/sebastienrousseau/kyberlib/issues/280)). No
+audit has been commissioned yet. The request for proposals, the materials
+package and the capability and evidence matrix for auditors are in
 [docs/audits](https://github.com/sebastienrousseau/kyberlib/tree/main/docs/audits).
+The `kyberlib-hybrid` and `kyberlib-pkcs8` crates stay unpublished until the
+audit closes.
 
 ## FIPS 140-3
 
@@ -140,8 +158,12 @@ A pure-Rust crate cannot be FIPS 140-3 validated on its own. Passing the NIST
 ACVP vectors shows kyberlib's output matches FIPS 203; it is not a CMVP
 certificate. For a workload that must use a validated module, the `fips`
 feature runs the typed ML-KEM API inside the AWS-LC FIPS module through
-`aws-lc-rs`, keeping kyberlib's API and key encodings. kyberlib itself holds
-no certificate and will not be submitted for one
+`aws-lc-rs`, keeping kyberlib's API and key encodings. Key generation,
+encapsulation and decapsulation through the typed API run in the module; seeded
+key generation, the legacy byte-array functions, `hazmat` and the key
+exchanges stay in pure Rust. The ordinary `decapsulate` falls back to pure Rust
+if the module returns an error; `try_decapsulate`, new in 0.0.25, never does.
+kyberlib itself holds no certificate and will not be submitted for one
 ([ADR 0007](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0007-no-cmvp-submission.md)).
 Which operations stay outside the module, and how to check certificate
 coverage for your environment, is in
@@ -161,22 +183,22 @@ coverage for your environment, is in
 The release workflow records SLSA build provenance for each `.crate` file it
 publishes, signed through GitHub's artifact attestations, and attaches the
 crate, its provenance bundle, a keyless cosign bundle, SHA-256 and SHA-512
-sums, a CycloneDX SBOM for each crate and a CycloneDX cryptography bill of
-materials to the release, such as
-[v0.0.23](https://github.com/sebastienrousseau/kyberlib/releases/tag/v0.0.23).
-To check them:
+sums, CycloneDX SBOMs for the two published crates (`kyberlib` and
+`kyberlib-wasm`) and a CycloneDX 1.6 cryptography bill of materials to each
+[GitHub release](https://github.com/sebastienrousseau/kyberlib/releases).
+To check the 0.0.25 release:
 
 ```bash
-gh release download v0.0.23 -R sebastienrousseau/kyberlib \
-  --pattern 'kyberlib-0.0.23.crate*' --pattern SHA256SUMS
+gh release download v0.0.25 -R sebastienrousseau/kyberlib \
+  --pattern 'kyberlib-0.0.25.crate*' --pattern SHA256SUMS
 gh attestation verify --owner sebastienrousseau \
-  --bundle kyberlib-0.0.23.crate.intoto.jsonl kyberlib-0.0.23.crate
+  --bundle kyberlib-0.0.25.crate.intoto.jsonl kyberlib-0.0.25.crate
 cosign verify-blob \
   --certificate-identity-regexp '^https://github\.com/sebastienrousseau/kyberlib/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --bundle kyberlib-0.0.23.crate.sigstore.json kyberlib-0.0.23.crate
+  --bundle kyberlib-0.0.25.crate.sigstore.json kyberlib-0.0.25.crate
 shasum -a 256 --ignore-missing -c SHA256SUMS
 ```
 
-The attestation names `.github/workflows/release.yml` at the `v0.0.23` tag as
+The attestation names `.github/workflows/release.yml` at the `v0.0.25` tag as
 the build that produced the file.

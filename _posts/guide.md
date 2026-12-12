@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "API guide: parameter sets, types, features | kyberlib"
-description: "kyberlib's API: the ML-KEM-512, 768 and 1024 types and sizes, the typed KemCore API, the legacy functions, every Cargo feature and the workspace crates."
+title: "kyberlib API guide: ML-KEM parameter sets, types, features"
+description: "The kyberlib API in one page: FIPS 203 ML-KEM-512, -768 and -1024 sizes, the typed KemCore API and legacy functions, Cargo features and the workspace crates."
 keywords: "kyberlib api, KemCore, MlKem768, kyberlib cargo features, ML-KEM key sizes"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -17,7 +17,7 @@ lead: "The types, sizes and features you choose between, with the full reference
 nav_docs: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -66,6 +66,11 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-guide-0.0.25.png"
+breadcrumb_name: "API guide"
 ---
 ## Parameter sets
 
@@ -101,16 +106,17 @@ secret bytes. The legacy surface is ML-KEM-768 and stays for compatibility.
 | Feature | Default | What it does |
 | :--- | :---: | :--- |
 | `std` | yes | Adds `std::error::Error` for `KyberLibError`. Turn off for `no_std`. |
-| `fips` | no | Runs the typed API inside the AWS-LC FIPS module through `aws-lc-rs`. Needs CMake, Go and a C compiler. |
+| `fips` | no | Runs the typed API inside the AWS-LC FIPS module through `aws-lc-rs`, and adds the strict `try_decapsulate` path. Turns on `std`. Needs CMake, Go and a C compiler. |
+| `kem-traits` | no | Implements the RustCrypto `kem` 0.3 traits for `MlKem512`, `MlKem768` and `MlKem1024`, in `kyberlib::kem_traits`, for HPKE crates and other code written against them. |
 | `hazmat` | no | Exposes the IND-CPA primitives under the KEM and the `Uake` and `Ake` key exchanges. Bypasses the Fujisaki-Okamoto transform: for research and testing only. |
 | `90s`, `90s-fixslice` | no | Kyber Round 3's AES-CTR and SHA-2 variant. Not part of FIPS 203; kept for compatibility. |
 | `verified` | no | Reserved for a `libcrux-ml-kem` backend. Enabling it does nothing yet. |
-| `wasm`, `zeroize` | no | No-ops kept for compatibility with 0.0.6. |
 
 The parameter set is a type, not a feature: `MlKem512`, `MlKem768` and
 `MlKem1024` work in every build. The `kyber512`, `kyber768` and `kyber1024`
 features were removed in 0.0.17, and the `avx2` and `nasm` features in
-0.0.16.
+0.0.16. WebAssembly bindings live in `kyberlib-wasm`, and secrets are always
+zeroised, with no feature to turn on.
 
 ## Authenticated key exchange
 
@@ -141,13 +147,15 @@ assert_eq!(alice.shared_secret, bob.shared_secret);
 | :--- | :--- | :--- |
 | `kyberlib` | The core library: FIPS 203 ML-KEM, `no_std` with `alloc` | [Yes](https://crates.io/crates/kyberlib) |
 | `kyberlib-wasm` | `wasm-bindgen` bindings for browsers and JavaScript runtimes | [Yes](https://crates.io/crates/kyberlib-wasm) |
-| `kyberlib-hybrid` | The TLS 1.3 hybrid groups X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024, and the X-Wing KEM | Not until the audit |
+| `kyberlib-hybrid` | The RFC 10024 TLS 1.3 hybrid groups X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024, and the X-Wing KEM | Not until the audit |
 | `kyberlib-pkcs8` | PKCS#8, SubjectPublicKeyInfo and PEM per RFC 9935, including encrypted PKCS#8 | Not until the audit |
 
 ## Where is the full reference?
 
 Every public item is documented, which the crate enforces with
 `#![deny(missing_docs)]`. The rendered reference is on
-[docs.rs/kyberlib](https://docs.rs/kyberlib), and the design decisions are in
+[docs.rs/kyberlib](https://docs.rs/kyberlib), the reference for every crate
+in the workspace is on
+[docs.kyberlib.com](https://docs.kyberlib.com/kyberlib/index.html), and the design decisions are in
 the repository's
 [architecture decision records](https://github.com/sebastienrousseau/kyberlib/tree/main/docs/adr).

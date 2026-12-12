@@ -1,22 +1,21 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "kyberlib: FIPS 203 ML-KEM post-quantum key exchange for Rust"
-description: "kyberlib is a pure-Rust FIPS 203 ML-KEM (512, 768 and 1024), the post-quantum KEM standardised from CRYSTALS-Kyber, for std, no_std and WebAssembly."
+title: "kyberlib: FIPS 203 ML-KEM post-quantum key exchange in Rust"
+description: "kyberlib is a pure-Rust FIPS 203 ML-KEM library (512, 768, 1024) for post-quantum key exchange, passing all 180 NIST ACVP vectors, for std, no_std and Wasm."
 keywords: "kyberlib, ML-KEM, FIPS 203, CRYSTALS-Kyber, post-quantum cryptography, Rust, key encapsulation, no_std, WebAssembly"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
-news_publication_date: "2026-10-26"
 layout: "index"
 language: "en-GB"
 schema: "page"
 changefreq: "weekly"
-eyebrow: "Open-source Rust library"
-headline: "Post-quantum key exchange for Rust, built to FIPS 203"
-lead: "kyberlib implements ML-KEM, the key-encapsulation mechanism NIST standardised from CRYSTALS-Kyber, in pure Rust, and passes all 180 NIST ACVP test vectors."
+eyebrow: "Pure-Rust FIPS 203 ML-KEM"
+headline: "Post-quantum key exchange for Rust,"
+lead: "kyberlib implements ML-KEM, the key-encapsulation mechanism NIST standardised from CRYSTALS-Kyber, in pure Rust with no unsafe code, and passes all 180 NIST ACVP test vectors."
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -65,24 +64,7 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
-stage_1_label: "NIST ACVP vectors passing"
-stage_1_value: "180 / 180"
-stage_1_code: "make acvp"
-stage_1_pill: "512 · 768 · 1024"
-stage_2_label: "Tampered ciphertext"
-stage_2_value: "Implicit rejection"
-stage_2_pill: "FIPS 203"
-stage_2_code: "dk.decapsulate(&amp;ct)"
-stage_2_note: "no Result"
-stage_3_title: "println!(\"\u007bdk:?\u007d\")"
-stage_3_value: "[REDACTED 2400 bytes]"
-stage_3_meta: "MlKem768DecapKey, zeroised on drop"
-platform_1: "Linux"
-platform_2: "macOS"
-platform_3: "Windows"
-platform_4: "WebAssembly"
-platform_5: "no_std + alloc"
-features_heading: "A post-quantum key exchange you can audit"
+features_heading: "A post-quantum key exchange"
 feature_1_title: "FIPS 203 ML-KEM"
 feature_1_text: "ML-KEM-512, ML-KEM-768 and ML-KEM-1024, the key-encapsulation mechanism NIST standardised from CRYSTALS-Kyber, behind one KemCore trait."
 feature_1_anchor: "fips-203-ml-kem"
@@ -96,7 +78,7 @@ feature_3_text: "No division or remainder on secret-derived values. A script in 
 feature_3_anchor: "kyberslash-clean-arithmetic"
 feature_3_link: "How timing leaks are kept out"
 feature_4_title: "No unsafe code"
-feature_4_text: "Every build compiles with unsafe code forbidden, and no attribute in the crate can lift the ban."
+feature_4_text: "The core crate forbids unsafe code in every build, and no attribute inside it can lift the ban."
 feature_4_anchor: "no-unsafe-code"
 feature_4_link: "How unsafe is kept out"
 feature_5_title: "Secret keys that clean up after themselves"
@@ -118,7 +100,7 @@ highlight_1_href: "guide/#parameter-sets"
 highlight_1_link: "Compare the parameter sets"
 highlight_2_tag: "NIST category 3"
 highlight_2_title: "ML-KEM-768"
-highlight_2_text: "Public key 1,184, secret key 2,400, ciphertext 1,088. The default parameter set, and the one used by the hybrid TLS key exchange."
+highlight_2_text: "Public key 1,184, secret key 2,400, ciphertext 1,088. The usual choice, and the one the legacy functions, kyberlib-wasm and X25519MLKEM768 use."
 highlight_2_href: "guide/#parameter-sets"
 highlight_2_link: "Compare the parameter sets"
 highlight_3_tag: "NIST category 5"
@@ -127,7 +109,7 @@ highlight_3_text: "Public key 1,568, secret key 3,168, ciphertext 1,568. The hig
 highlight_3_href: "guide/#parameter-sets"
 highlight_3_link: "Compare the parameter sets"
 install_heading: "A shared secret in ten lines of Rust"
-install_lead: "Add the crate, generate a key pair, encapsulate against the public key and decapsulate with the secret key. kyberlib needs Rust 1.89 or newer."
+install_lead: "Add the crate, generate a key pair, encapsulate against the public key and decapsulate with the secret key. kyberlib 0.0.25 needs Rust 1.89 or newer."
 install_label: "Ways to add kyberlib"
 install_1: "cargo add kyberlib"
 install_2: "cargo add kyberlib-wasm"
@@ -141,24 +123,62 @@ metric_1_value: "180 / 180"
 metric_2_label: "Release signing"
 metric_2_value: "Keyless cosign"
 metric_3_label: "Build provenance"
-metric_3_value: "SLSA"
+metric_3_value: "SLSA attestation"
 metric_4_label: "Cryptography bill of materials"
-metric_4_value: "CycloneDX"
-scale_heading: "What the workspace ships"
-scale_lead: "Counted from the kyberlib repository at version 0.0.21."
-stat_1_label: "Parameter sets"
-stat_1_value: "3"
-stat_2_label: "ACVP vectors passing"
-stat_2_value: "180"
+metric_4_value: "CycloneDX 1.6"
+scale_heading: "Checked against the standard."
+scale_lead: "Counted from the kyberlib repository at version 0.0.25."
+stat_1_label: "NIST ACVP vectors, all passing"
+stat_1_value: "180"
+stat_2_label: "ML-KEM parameter sets"
+stat_2_value: "3"
 stat_3_label: "Minimum Rust version"
 stat_3_value: "1.89"
 stat_4_label: "Crates on crates.io"
 stat_4_value: "2"
-stream_label: "Crates in the kyberlib workspace"
-stream_1: "kyberlib: on crates.io"
-stream_2: "kyberlib-wasm: on crates.io"
-stream_3: "kyberlib-hybrid: in the repository"
-stream_4: "kyberlib-pkcs8: in the repository"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-home-0.0.25.png"
+photo: "https://cloudcdn.pro/kyberlib/v1/images/lattice-koletic"
+photo_alt: "Looking up into a steel lattice roof whose triangular frame repeats towards the horizon"
+headline_muted: "built to FIPS 203."
+spec_line: "ML-KEM-512 · 768 · 1024 · std, no_std + alloc and WebAssembly · Apache-2.0 or MIT"
+hero_link: "Reviewing it for a security team? Start with the threat model"
+hero_link_href: "security/"
+demo_gif: "https://cloudcdn.pro/kyberlib/v1/images/demo-0.0.25.gif"
+demo_width: "1200"
+demo_height: "640"
+demo_eyebrow: "See it run"
+demo_heading: "One key exchange, then 180 NIST vectors."
+demo_lead: "Recorded from the kyberlib repository at 0.0.25: an ML-KEM-768 round trip with the typed API, then the NIST ACVP suite for all three parameter sets."
+demo_alt: "A terminal running cargo run --example typed_kem, which establishes a 32-byte ML-KEM-768 shared secret, then make acvp, which passes all 180 NIST ACVP vectors for ML-KEM-512, -768 and -1024"
+demo_caption: "Rendered from the repository's demo recipe with make demo; the commands and their output are real."
+scale_eyebrow: "kyberlib by the numbers"
+features_heading_muted: "you can check."
+features_lead: "Each tile opens its section on the features page, which says how the claim is tested and where it stops."
+pillars_eyebrow: "What reviewers check first"
+pillars_heading: "Evidence first."
+pillars_heading_muted: "Claims second."
+pillars_lead: "Every claim on this site links to a check that runs in CI or a record kept with each release."
+pillar_1_photo: "https://cloudcdn.pro/kyberlib/v1/images/cables-vick"
+pillar_1_alt: "Network cables running between equipment racks in a dark server room"
+pillar_1_title: "Threat model and audit status"
+pillar_1_text: "What kyberlib defends against, what it does not, the evidence behind each constant-time claim, and an honest answer on the audit: not done yet."
+pillar_1_href: "security/"
+pillar_1_link: "Read the security page"
+pillar_2_photo: "https://cloudcdn.pro/kyberlib/v1/images/fans-chen"
+pillar_2_alt: "Rows of cooling fans on server hardware, lit in blue and pink"
+pillar_2_title: "Measured, not estimated"
+pillar_2_text: "ML-KEM-768 timings for 0.0.25 on one pinned core, a release gate that fails on a slowdown above 5%, and the dudect timing test."
+pillar_2_href: "benchmarks/"
+pillar_2_link: "See the benchmarks"
+pillar_3_photo: "https://cloudcdn.pro/kyberlib/v1/images/fibre-kirill-sh"
+pillar_3_alt: "Yellow fibre-optic cables plugged into a network switch in a server rack"
+pillar_3_title: "Signed, attested releases"
+pillar_3_text: "Each GitHub release attaches the crate with a keyless cosign signature, SLSA build provenance, a CycloneDX cryptography bill of materials and checksums."
+pillar_3_href: "security/#verifying-a-release"
+pillar_3_link: "Verify a release"
 ---
 ## What is kyberlib?
 
@@ -170,6 +190,28 @@ encapsulates a secret against the public key, and the receiver decapsulates
 the ciphertext to recover the same secret. It supports ML-KEM-512,
 ML-KEM-768 and ML-KEM-1024, builds with or without the Rust standard library,
 and is dual-licensed under Apache-2.0 or MIT.
+
+## The kyberlib ecosystem
+
+kyberlib is one library and the tools built around it, all at version
+0.0.25. `kyberlib` and `kyberlib-wasm` are on crates.io.
+`kyberlib-hybrid` and `kyberlib-pkcs8` are complete but stay
+unpublished until the third-party audit. The CLI, the C library and the
+two SDKs are experimental previews: built from source, not published,
+and smaller than the library, as each row says.
+
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [`kyberlib`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib) | FIPS 203 ML-KEM-512, -768 and -1024; typed `KemCore` API; optional `fips` backend. On crates.io | Any Rust program that needs post-quantum key exchange |
+| [`kyberlib-wasm`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-wasm) | `wasm-bindgen` bindings for ML-KEM-768. On crates.io; no npm package | Browsers, Node.js, Deno, Cloudflare Workers |
+| [`kyberlib-hybrid`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-hybrid) | RFC 10024 TLS hybrid groups X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024, and the X-Wing KEM. Unpublished until the audit | TLS stacks; HPKE-style protocols that need one hybrid secret |
+| [`kyberlib-pkcs8`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-pkcs8) | RFC 9935 PKCS#8, SubjectPublicKeyInfo and PEM, including encrypted PKCS#8. Unpublished until the audit | Key files that OpenSSL 3.5 reads and writes |
+| [`kyberlib-cli`](https://github.com/sebastienrousseau/kyberlib-cli) | Experimental preview: runs an ML-KEM-768 round trip, and all three parameter sets in an interactive terminal UI. Build from source | Trying kyberlib from a terminal |
+| [`kyberlib-c`](https://github.com/sebastienrousseau/kyberlib-c) | Experimental preview: a C ABI with one function, which checks that an ML-KEM-768 encapsulation key is 1,184 bytes long (no FIPS 203 modulus check yet). Build from source | Early C integration testing |
+| [`kyberlib-sdk-python`](https://github.com/sebastienrousseau/kyberlib-sdk-python) | Experimental preview: checks ML-KEM-768 key lengths in pure Python; it does not call kyberlib yet. Build from source | Following the Python API as it takes shape |
+| [`kyberlib-sdk-typescript`](https://github.com/sebastienrousseau/kyberlib-sdk-typescript) | Experimental preview: checks ML-KEM-768 key lengths in TypeScript; it does not call `kyberlib-wasm` yet. Build from source | Following the TypeScript API as it takes shape |
+| [kyberlib.com](https://kyberlib.com/) | Project website ([source](https://github.com/sebastienrousseau/kyberlib.github.io)) | Guides, security notes and the changelog |
+| [docs.kyberlib.com](https://docs.kyberlib.com/kyberlib/index.html) | API reference for every crate in the workspace | Looking up types and functions |
 
 ## Is it CRYSTALS-Kyber or ML-KEM?
 
@@ -183,10 +225,13 @@ shared secrets from 0.0.6 do not work with 0.0.7 or later; the
 ## Can I use it in production?
 
 Read the [security page](/security/) first. kyberlib is pre-1.0 and has not
-yet had a third-party audit: version 1.0 will not be tagged until one is
-complete and its findings are fixed. It is not FIPS 140-3 validated, and as a
-pure-Rust crate it cannot be on its own. The [FAQ](/faqs/) lists the other
-cases where a different library fits better today.
+had a third-party audit: version 1.0 will not be tagged until one is
+complete and its findings are fixed. kyberlib is not FIPS 140-3 validated,
+and as a pure-Rust crate it cannot be on its own; its `fips` feature runs the
+typed API inside the AWS-LC FIPS module instead. Run 0.0.19 or later: it
+fixed secret-dependent branches that the compiler could produce in earlier
+versions. The [FAQ](/faqs/) lists the cases where a different library fits
+better today.
 
 ## Who makes it?
 

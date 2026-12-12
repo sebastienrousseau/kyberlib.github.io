@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Migrate from 0.0.6 or another ML-KEM crate | kyberlib"
-description: "How to move from kyberlib 0.0.6 (CRYSTALS-Kyber Round 3) to FIPS 203 ML-KEM, and what changes when you switch to kyberlib from another Rust ML-KEM crate."
+title: "Upgrade to kyberlib 0.0.25 from 0.0.6 or other ML-KEM crates"
+description: "How to move to kyberlib 0.0.25: from CRYSTALS-Kyber Round 3 in 0.0.6 to FIPS 203 ML-KEM, the API changes since 0.0.7, and switching from another Rust crate."
 keywords: "kyberlib migration, CRYSTALS-Kyber to ML-KEM, pqcrypto-kyber migration, ml-kem crate alternative"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -17,7 +17,7 @@ lead: "What breaks when you upgrade from kyberlib 0.0.6 or 0.0.11, and what to c
 nav_migration: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -66,6 +66,11 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-migration-0.0.25.png"
+breadcrumb_name: "Migration"
 ---
 ## From kyberlib 0.0.6 or earlier
 
@@ -80,7 +85,7 @@ The byte-level changes are in
 ```diff
  [dependencies]
 -kyberlib = "0.0.6"
-+kyberlib = "0.0.23"
++kyberlib = "0.0.25"
 ```
 
 The free functions still compile and now call the typed API. Moving to the
@@ -109,7 +114,7 @@ Other changes in 0.0.7 that can break a build:
 ## From kyberlib 0.0.7 to 0.0.11
 
 Keys, ciphertexts and shared secrets are unchanged, but 0.0.12 to 0.0.17
-changed the API. Check these when you move to 0.0.18:
+changed the API. Check these when you move to 0.0.17 or later:
 
 - **The parameter-set features are gone (0.0.17).** Remove `kyber512`,
   `kyber768` and `kyber1024` from `Cargo.toml`: a build that names one fails
@@ -126,6 +131,14 @@ changed the API. Check these when you move to 0.0.18:
   coefficients are not reduced modulo q is now rejected with
   `KyberLibError::InvalidKey`, as FIPS 203 section 7.2 requires, and
   `try_from_slice` on a decapsulation key runs the section 7.3 hash check.
+
+## From kyberlib 0.0.17 or later
+
+Update the version in `Cargo.toml`; the release checklist records no
+SemVer-breaking change to the core crate since 0.0.19. Do not stay on 0.0.18 or
+earlier: 0.0.19 fixed secret-dependent branches the compiler could produce in
+`poly_frommsg`, `cmov` and `verify`. 0.0.25 adds `try_decapsulate`, a strict
+decapsulation for the `fips` backend that never falls back to pure Rust.
 
 The full list, release by release, is in
 [CHANGELOG.md](https://github.com/sebastienrousseau/kyberlib/blob/main/CHANGELOG.md).

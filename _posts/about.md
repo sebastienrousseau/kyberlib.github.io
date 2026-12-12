@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "About kyberlib and its author, Sebastien Rousseau | kyberlib"
-description: "Who builds kyberlib, and the project facts: its crates, licence, minimum Rust version, latest release, versioning policy and where its source lives."
+title: "About kyberlib: the post-quantum Rust library and its author"
+description: "Who builds kyberlib, the pure-Rust FIPS 203 ML-KEM library: project facts, the 0.0.25 release, the minimum Rust version, licences and how versions work."
 keywords: "kyberlib author, sebastien rousseau, kyberlib licence, kyberlib versions"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -16,7 +16,7 @@ headline: "About kyberlib"
 lead: "kyberlib is an open-source project by Sebastien Rousseau and its contributors."
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -65,6 +65,11 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-about-0.0.25.png"
+breadcrumb_name: "About"
 ---
 ## Who builds kyberlib?
 
@@ -79,15 +84,16 @@ ML-KEM.
 
 | | |
 | :--- | :--- |
-| **Crates** | `kyberlib` and `kyberlib-wasm` on crates.io |
+| **Crates** | `kyberlib` and `kyberlib-wasm` on crates.io; `kyberlib-hybrid` and `kyberlib-pkcs8` in the repository, unpublished until the audit |
 | **Language** | Rust, 2021 edition |
 | **Minimum Rust version** | 1.89 |
 | **Licence** | Apache-2.0 or MIT, at your option |
 | **Standard** | FIPS 203 ML-KEM: ML-KEM-512, ML-KEM-768, ML-KEM-1024 |
-| **Latest release** | [0.0.23](https://crates.io/crates/kyberlib/0.0.23), 7 December 2026 |
+| **Latest release** | [0.0.25](/changelog/#0-0-25-12-december-2026), 12 December 2026 |
 | **Source** | [github.com/sebastienrousseau/kyberlib](https://github.com/sebastienrousseau/kyberlib) |
-| **API reference** | [docs.rs/kyberlib](https://docs.rs/kyberlib) |
+| **API reference** | [docs.rs/kyberlib](https://docs.rs/kyberlib) and [docs.kyberlib.com](https://docs.kyberlib.com/kyberlib/index.html) |
 | **Security policy** | [SECURITY.md](https://github.com/sebastienrousseau/kyberlib/security/policy) |
+| **Audit** | No third-party audit yet; [status](/security/#has-it-been-audited) |
 | **Contact** | The [contact page](/contact/); security reports through [GitHub](https://github.com/sebastienrousseau/kyberlib/security/advisories/new) |
 
 ## How is it versioned?
@@ -98,6 +104,7 @@ changes, so 0.0.x to 0.0.(x+1) may break your build. Only the latest release
 receives security fixes. Version 1.0 waits on the third-party audit described
 on the [security page](/security/#has-it-been-audited).
 
-## Independence disclaimer
+## Is kyberlib tied to an employer?
 
-kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer.
+No. kyberlib is an independent open-source project maintained in a personal
+capacity. It is not affiliated with or endorsed by any employer.

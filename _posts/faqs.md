@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Frequently asked questions about kyberlib | kyberlib"
-description: "Answers about kyberlib: ML-KEM versus CRYSTALS-Kyber, choosing a parameter set, FIPS 140-3, the audit, no_std, JavaScript, hybrid TLS and the licence."
+title: "kyberlib FAQ: ML-KEM, FIPS 140-3, audits, no_std and Wasm"
+description: "Answers about kyberlib: how it relates to CRYSTALS-Kyber, which ML-KEM parameter set to use, FIPS 140-3, audit status, no_std, WebAssembly and hybrid TLS."
 keywords: "kyberlib faq, ML-KEM vs Kyber, kyberlib FIPS 140-3, kyberlib audit, kyberlib wasm"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -17,7 +17,7 @@ lead: "Short answers first; each links to the page with the detail where there i
 nav_faqs: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -66,6 +66,11 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-faqs-0.0.25.png"
+breadcrumb_name: "FAQ"
 ---
 ## What is kyberlib?
 
@@ -77,7 +82,7 @@ Not byte for byte. Versions up to 0.0.6 implemented CRYSTALS-Kyber Round 3; sinc
 
 ## Which parameter set should I use?
 
-ML-KEM-768, NIST security category 3, is the default and the one the X25519MLKEM768 hybrid uses. ML-KEM-512 has smaller keys at category 1, and ML-KEM-1024 reaches category 5. All three share one API; their sizes are in the [API guide](/guide/#parameter-sets).
+ML-KEM-768, NIST security category 3, is the usual choice: the legacy functions, kyberlib-wasm and the X25519MLKEM768 hybrid use it. ML-KEM-512 has smaller keys at category 1, and ML-KEM-1024 reaches category 5. All three share one API; their sizes are in the [API guide](/guide/#parameter-sets).
 
 ## Is kyberlib FIPS 140-3 validated?
 
@@ -85,7 +90,7 @@ No. A pure-Rust crate cannot be validated on its own. kyberlib passes the NIST A
 
 ## Has kyberlib been audited?
 
-Not yet. Version 1.0 will not be tagged until a third-party audit is complete and its findings are fixed. The audit materials are listed on the [security page](/security/#has-it-been-audited).
+Not yet, and no audit has been commissioned. Version 1.0 will not be tagged until a third-party audit is complete and its findings are fixed. The audit materials are listed on the [security page](/security/#has-it-been-audited).
 
 ## Does it work without the standard library?
 
@@ -97,11 +102,15 @@ Yes, through the [kyberlib-wasm](/features/#webassembly) crate, which wraps ML-K
 
 ## Does it support hybrid key exchange for TLS?
 
-Yes. The `kyberlib-hybrid` crate in the repository implements X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 from `draft-ietf-tls-ecdhe-mlkem-05`, checked against rustls, and the X-Wing KEM. It stays unpublished on crates.io until the third-party audit.
+Yes. The `kyberlib-hybrid` crate in the repository implements X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 from RFC 10024, checked against rustls, and the X-Wing KEM. It is complete but stays unpublished on crates.io until the third-party audit.
 
 ## Is there a command-line tool?
 
-No. kyberlib is a library only, and a command-line companion is not on the plan for version 1.0.
+Only as an experimental preview. [kyberlib-cli](https://github.com/sebastienrousseau/kyberlib-cli) runs an ML-KEM-768 round trip, and all three parameter sets in an interactive terminal UI. It is built from source and not published. kyberlib itself is a library.
+
+## When should I use a different library?
+
+When you need an audited library today (none of the pure-Rust ML-KEM crates has a published third-party audit), a FIPS 140-3 certificate you cannot check coverage for yourself, SIMD speed today (`aws-lc-rs` and `libcrux-ml-kem` have AVX2 and NEON paths), or the hybrid and key-file crates from crates.io. The repository's [comparison](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/COMPARISON.md) says which crate fits each case.
 
 ## What does it cost, and under which licence?
 
@@ -133,7 +142,7 @@ Nothing. kyberlib is free software under the Apache License 2.0 or the MIT licen
       "name": "Which parameter set should I use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ML-KEM-768, NIST security category 3, is the default and the one the X25519MLKEM768 hybrid uses. ML-KEM-512 has smaller keys at category 1, and ML-KEM-1024 reaches category 5. All three share one API."
+        "text": "ML-KEM-768, NIST security category 3, is the usual choice: the legacy functions, kyberlib-wasm and the X25519MLKEM768 hybrid use it. ML-KEM-512 has smaller keys at category 1, and ML-KEM-1024 reaches category 5. All three share one API."
       }
     },
     {
@@ -149,7 +158,7 @@ Nothing. kyberlib is free software under the Apache License 2.0 or the MIT licen
       "name": "Has kyberlib been audited?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not yet. Version 1.0 will not be tagged until a third-party audit is complete and its findings are fixed."
+        "text": "Not yet, and no audit has been commissioned. Version 1.0 will not be tagged until a third-party audit is complete and its findings are fixed."
       }
     },
     {
@@ -173,7 +182,7 @@ Nothing. kyberlib is free software under the Apache License 2.0 or the MIT licen
       "name": "Does it support hybrid key exchange for TLS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The kyberlib-hybrid crate in the repository implements X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 from draft-ietf-tls-ecdhe-mlkem-05, checked against rustls, and the X-Wing KEM. It stays unpublished on crates.io until the third-party audit."
+        "text": "Yes. The kyberlib-hybrid crate in the repository implements X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024 from RFC 10024, checked against rustls, and the X-Wing KEM. It is complete but stays unpublished on crates.io until the third-party audit."
       }
     },
     {
@@ -181,7 +190,15 @@ Nothing. kyberlib is free software under the Apache License 2.0 or the MIT licen
       "name": "Is there a command-line tool?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. kyberlib is a library only, and a command-line companion is not on the plan for version 1.0."
+        "text": "Only as an experimental preview. kyberlib-cli runs an ML-KEM-768 round trip, and all three parameter sets in an interactive terminal UI. It is built from source and not published. kyberlib itself is a library."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I use a different library?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When you need an audited library today (none of the pure-Rust ML-KEM crates has a published third-party audit), a FIPS 140-3 certificate you cannot check coverage for yourself, SIMD speed today (aws-lc-rs and libcrux-ml-kem have AVX2 and NEON paths), or the hybrid and key-file crates from crates.io."
       }
     },
     {

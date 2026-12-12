@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Accessibility statement | kyberlib"
-description: "How kyberlib.com is built to be accessible, how it is checked against WCAG on every build, and how to report a barrier."
+title: "Accessibility statement for the kyberlib.com website"
+description: "How kyberlib.com is built and checked for accessibility: WCAG contrast gated at 7:1 for text, keyboard navigation, reduced motion and how to report a barrier."
 keywords: "kyberlib accessibility, accessibility statement"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -16,7 +16,7 @@ headline: "Accessibility statement"
 lead: "kyberlib.com aims to be usable by everyone, with any input device and any assistive technology."
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -65,10 +65,15 @@ nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-accessibility-0.0.25.png"
+breadcrumb_name: "Accessibility"
 ---
 ## How is the site built for accessibility?
 
-- The site uses its kyberlib theme, derived from Prism, with colours taken
+- The site uses the Enclave theme, derived from Prism, with colours taken
   from the kyberlib logo.
   Every text colour pair is checked at a contrast ratio of at least 7:1, and
   borders and focus rings at 3:1, in light and dark mode; the build fails if
@@ -76,7 +81,11 @@ form_origin: "https://formspree.io"
 - Navigation works without JavaScript; the menus are disclosure buttons with
   their expanded state announced, and Escape closes them.
 - Every page has a skip link, one level-one heading and a language attribute.
-- Light, dark and system themes are available from the header.
+- Light, dark and system themes, and a reduce-motion switch, are in the
+  footer of every page; the site also follows your system's reduced-motion
+  setting.
+- Text never sits on a photograph, so every text colour pair can be
+  measured.
 
 ## How is it checked?
 
