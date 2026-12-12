@@ -155,7 +155,7 @@
     <div class="section-head section-head-centred">
       <p class="eyebrow">What it does</p>
       <h2 id="features-heading">{{features_heading}}{{#if features_heading_muted}} <span class="h-muted">{{features_heading_muted}}</span>{{/if}}</h2>
-      <p class="lead">{{features_lead}}</p>
+      {{#if features_lead}}<p class="lead">{{features_lead}}</p>{{/if}}
     </div>
     <div class="tiles tiles-3">
       <article class="tile" data-reveal>
@@ -198,7 +198,7 @@
   </div>
 </section>
 
-<section class="section section-soft" id="pillars" aria-labelledby="pillars-heading">
+{{#if pillars_heading}}<section class="section section-soft" id="pillars" aria-labelledby="pillars-heading">
   <div class="container">
     <div class="section-head section-head-centred">
       <p class="eyebrow">{{pillars_eyebrow}}</p>
@@ -235,7 +235,7 @@
       </article>
     </div>
   </div>
-</section>
+</section>{{/if}}
 
 {{#if research_heading}}<section class="section" id="research" aria-labelledby="research-heading">
   <div class="container">
