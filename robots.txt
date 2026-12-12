@@ -1,4 +1,28 @@
+# kyberlib.com is documentation for an open-source library: every page is
+# meant to be read, indexed and quoted, by search engines and AI assistants.
+# Content signals (https://contentsignals.org): search, AI answers and AI
+# training are all allowed.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
 User-agent: *
+Allow: /
+
+# Named so a blanket rule elsewhere can never shut them out.
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckDuckBot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://kyberlib.com/sitemap.xml

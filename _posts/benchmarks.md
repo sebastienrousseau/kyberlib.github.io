@@ -68,11 +68,10 @@ nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
 product_version: "0.0.25"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-photo_credits: "Photographs: quantum-computer renders by <a href=\"https://unsplash.com/photos/V70-ng4FuiA\">Galina Nelyubova</a> (Unsplash+ License); silicon wafer by <a href=\"https://unsplash.com/photos/qOx9KsvpqcM\">Laura Ockel</a>, glass chip by <a href=\"https://unsplash.com/photos/IQi4jAlVeOI\">A Chosen Soul</a> and desert dune by <a href=\"https://unsplash.com/photos/6KQETG8J-zI\">Daniel Olah</a> (Unsplash License); signal artwork by Sebastien Rousseau. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
 og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-benchmarks-0.0.25.png"
 breadcrumb_name: "Benchmarks"
-photo: "https://cloudcdn.pro/kyberlib/v1/images/signal-rousseau"
-photo_alt: "A blue signal waveform sweeping across a pale background"
+photo: "https://cloudcdn.pro/kyberlib/v1/images/chip-corbeel"
+photo_alt: "A processor on a circuit board, tilted inside a glowing orange ring among copper spheres"
 nav_benchmarks: "true"
 ---
 ## How fast is ML-KEM-768?

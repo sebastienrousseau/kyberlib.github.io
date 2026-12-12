@@ -54,6 +54,22 @@ library's, and the build fails unless `VERSION`, every page's
 - New "Why kyberlib?" page (`/why/`), first in the For banks menu and
   in the footer: the quantum risk, why act now, what kyberlib does, what
   it costs, how safe it is today, who is behind it, and further reading.
+- The home page is rebuilt to sell the library before it proves it: a
+  one-line promise ("Quantum-safe key exchange. In ten lines of Rust."),
+  "Get the highlights" (180/180 vectors, 117 µs per key exchange, no
+  unsafe code, three security levels, free), "Three calls. One shared
+  secret." explaining ML-KEM in three steps, the code, the demo, a
+  "why now" band with the UK deadlines, then the parameter sets (with
+  ML-KEM-768 marked recommended), the six tested promises, the evidence
+  and the research.
+- Every photograph is credited: three images with no traceable source
+  are replaced by Unsplash License photographs (Brecht Corbeel, A Chosen
+  Soul, Benjamin Davies), Benchmarks gets a processor photograph, and
+  the credits live only in the colophon's Image credits table, not in
+  every footer.
+- SEO and AI discovery: robots.txt names the search and AI crawlers it
+  welcomes and carries a Content-Signal line; production deploys ping
+  IndexNow (Bing, Yandex, Seznam, Naver) with every sitemap URL.
 - The Why page has its own layout: a dark hero with a quantum-computer
   photograph, a four-figure stat band, photo-and-text rows for the risk,
   the deadlines and what kyberlib does, safety cards, a "who is behind

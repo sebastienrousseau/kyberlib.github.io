@@ -67,7 +67,6 @@ nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
 product_version: "0.0.25"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-photo_credits: "Photographs: quantum-computer renders by <a href=\"https://unsplash.com/photos/V70-ng4FuiA\">Galina Nelyubova</a> (Unsplash+ License); silicon wafer by <a href=\"https://unsplash.com/photos/qOx9KsvpqcM\">Laura Ockel</a>, glass chip by <a href=\"https://unsplash.com/photos/IQi4jAlVeOI\">A Chosen Soul</a> and desert dune by <a href=\"https://unsplash.com/photos/6KQETG8J-zI\">Daniel Olah</a> (Unsplash License); signal artwork by Sebastien Rousseau. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
 og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-made-with-ssg-0.0.25.png"
 breadcrumb_name: "Colophon"
 ---
@@ -99,21 +98,21 @@ commands and their real output.
 ## Image credits
 
 The photographs come from [Unsplash](https://unsplash.com/). The two
-quantum-computer renders are Unsplash+ images, used under the
-[Unsplash+ License](https://unsplash.com/plus/license); the others are used
-under the [Unsplash License](https://unsplash.com/license). The signal
-artwork, the images on the Why page and the photograph of the
-Commercialising Quantum Global stage are the maintainer's own.
+quantum-computer renders by Galina Nelyubova are Unsplash+ images, used under
+the [Unsplash+ License](https://unsplash.com/plus/license); the others are
+used under the [Unsplash License](https://unsplash.com/license). The
+photograph of the Commercialising Quantum Global stage is the maintainer's
+own. Images are served from cloudcdn.pro.
 
 | Photograph | Author | Used on |
 | :--- | :--- | :--- |
 | [Quantum computer processor with metallic wiring](https://unsplash.com/photos/V70-ng4FuiA) | Galina Nelyubova for Unsplash+ | Home page |
 | [Quantum computer processor with copper rings](https://unsplash.com/photos/7ej8VWfwFsg) | Galina Nelyubova for Unsplash+ | Getting started |
+| [Electronic circuit board illuminated by orange glowing rings](https://unsplash.com/photos/PovknxczbIg) | Brecht Corbeel | Why kyberlib |
+| [A circuit board with a glowing ring and metallic spheres](https://unsplash.com/photos/D2bLauGNflE) | Brecht Corbeel | Benchmarks, home page |
 | [Silicon wafer](https://unsplash.com/photos/qOx9KsvpqcM) | Laura Ockel | Features, Why kyberlib |
 | [Glass processor render](https://unsplash.com/photos/IQi4jAlVeOI) | A Chosen Soul | Security, home page |
+| [A computer generated image of a complex structure](https://unsplash.com/photos/tGGuWW28-5M) | A Chosen Soul | Why kyberlib |
+| [Aerial photography of London skyline](https://unsplash.com/photos/Oja2ty_9ZLM) | Benjamin Davies | Why kyberlib, home page |
 | [Desert dune at night](https://unsplash.com/photos/6KQETG8J-zI) | Daniel Olah | Home page |
-| Blue signal waveforms | Sebastien Rousseau | Benchmarks, home page |
-| Quantum computer room | Sebastien Rousseau | Why kyberlib |
-| Circuit board at night | Sebastien Rousseau | Why kyberlib |
-| Aerial view of London | Sebastien Rousseau | Why kyberlib |
 | Commercialising Quantum Global 2026 stage, London | Sebastien Rousseau | Why kyberlib |

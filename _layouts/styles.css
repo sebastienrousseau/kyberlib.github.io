@@ -3684,3 +3684,25 @@ html.no-js .motion-toggle { display: none; }
   #is-it-safe .content-body > ul > li { grid-column: span 2; }
   #is-it-safe .content-body > ul > li:nth-child(n + 4) { grid-column: span 3; }
 }
+
+/* Home: "Get the highlights" strip, three-step explainer, why-now band. */
+.highlights-band { padding-block: clamp(var(--space-12), 1rem + 5vw, var(--space-20, 5rem)); }
+.highlights-title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem); letter-spacing: -0.035em; margin: 0 0 var(--space-8); }
+.hl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hl-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 48rem) { .hl-grid { gap: var(--space-4); grid-template-columns: repeat(3, minmax(0, 1fr)); } .hl-grid > :last-child:nth-child(odd) { grid-column: auto; } }
+@media (min-width: 72rem) { .hl-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.hl-card { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-6); border-radius: 24px; background: var(--surface-soft); border: 1px solid var(--edge); }
+.hl-value { font-size: clamp(2.25rem, 1.7rem + 1.8vw, 3rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; color: var(--ink); }
+.hl-text { color: var(--ink-soft); line-height: 1.45; }
+.how-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); counter-reset: none; }
+@media (min-width: 64rem) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.how-step { display: grid; align-content: start; gap: var(--space-3); padding: var(--tile-pad, var(--space-8)); border-radius: 28px; background: var(--surface); border: 1px solid var(--edge); }
+.how-num { inline-size: 2.5rem; block-size: 2.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.how-step h3 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+.how-step p { margin: 0; color: var(--ink-soft); line-height: 1.55; }
+.how-step code { justify-self: start; margin-block-start: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: 10px; background: var(--surface-soft); color: var(--ink); font-size: 0.875rem; overflow-wrap: anywhere; }
+.how-note { text-align: center; margin: var(--space-8) auto 0; max-inline-size: 40rem; color: var(--ink-muted); }
+.why-now-band { background: var(--bg); color: var(--ink); }
+.why-now-band .story-copy .btn { margin-block-start: var(--space-2); }
+.badge-pill { display: inline-block; margin-inline-start: var(--space-2); padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--accent-soft); color: var(--ink); font-size: 0.75rem; font-weight: 600; letter-spacing: 0; vertical-align: middle; }

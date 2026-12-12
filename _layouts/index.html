@@ -14,7 +14,7 @@
     <p class="lead hero-lead">{{lead}}</p>
     <div class="cta-row cta-centred">
       <a class="btn btn-primary" href="{{site_path}}getting-started/">Get started</a>
-      <a class="btn btn-secondary" href="{{site_path}}features/">See what it does</a>
+      <a class="btn btn-secondary" href="{{site_path}}{{hero_cta_2_href}}">{{hero_cta_2}}</a>
     </div>
     {{#if install_1}}<div class="hero-install">
       <code id="hero-install-cmd">{{install_1}}</code>
@@ -28,6 +28,61 @@
     <source type="image/avif" srcset="{{photo}}-wide-768.avif 768w, {{photo}}-wide-1280.avif 1280w, {{photo}}-wide-1920.avif 1920w" sizes="(min-width: 90rem) 1440px, 100vw" />
     <img class="hero-banner-photo" src="{{photo}}-wide-1280.webp" srcset="{{photo}}-wide-768.webp 768w, {{photo}}-wide-1280.webp 1280w, {{photo}}-wide-1920.webp 1920w" sizes="(min-width: 90rem) 1440px, 100vw" width="1920" height="960" alt="{{photo_alt}}" fetchpriority="high" decoding="async" />
   </picture>{{/if}}
+</section>
+
+<section class="section highlights-band" id="highlights" aria-labelledby="highlights-heading">
+  <div class="container">
+    <h2 id="highlights-heading" class="highlights-title">{{hl_heading}}</h2>
+    <ul class="hl-grid" role="list">
+      <li class="hl-card" data-reveal><span class="hl-value">{{hl_1_value}}</span><span class="hl-text">{{hl_1_text}}</span></li>
+      <li class="hl-card" data-reveal><span class="hl-value">{{hl_2_value}}</span><span class="hl-text">{{hl_2_text}}</span></li>
+      <li class="hl-card" data-reveal><span class="hl-value">{{hl_3_value}}</span><span class="hl-text">{{hl_3_text}}</span></li>
+      <li class="hl-card" data-reveal><span class="hl-value">{{hl_4_value}}</span><span class="hl-text">{{hl_4_text}}</span></li>
+      <li class="hl-card" data-reveal><span class="hl-value">{{hl_5_value}}</span><span class="hl-text">{{hl_5_text}}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-soft" id="how-it-works" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-head section-head-centred">
+      <p class="eyebrow">{{how_eyebrow}}</p>
+      <h2 id="how-heading">{{how_heading}}{{#if how_heading_muted}} <span class="h-muted">{{how_heading_muted}}</span>{{/if}}</h2>
+      <p class="lead">{{how_lead}}</p>
+    </div>
+    <ol class="how-steps" role="list">
+      <li class="how-step" data-reveal><span class="how-num" aria-hidden="true">1</span><h3>{{how_1_title}}</h3><p>{{how_1_text}}</p><code>{{how_1_code}}</code></li>
+      <li class="how-step" data-reveal><span class="how-num" aria-hidden="true">2</span><h3>{{how_2_title}}</h3><p>{{how_2_text}}</p><code>{{how_2_code}}</code></li>
+      <li class="how-step" data-reveal><span class="how-num" aria-hidden="true">3</span><h3>{{how_3_title}}</h3><p>{{how_3_text}}</p><code>{{how_3_code}}</code></li>
+    </ol>
+    <p class="how-note">{{how_note}}</p>
+  </div>
+</section>
+
+<section class="section section-dark theme-dark" id="developers" aria-labelledby="dev-heading">
+  <div class="container dev-grid">
+    <div class="dev-copy">
+      <p class="eyebrow">Install</p>
+      <h2 id="dev-heading">{{install_heading}}</h2>
+      <p class="lead dev-lead">{{install_lead}}</p>
+      <ul class="pills" aria-label="{{install_label}}">
+        <li class="pill">{{install_1}}</li>
+        <li class="pill">{{install_2}}</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{{site_path}}getting-started/">Read the getting started guide</a>
+      </div>
+    </div>
+
+    <!-- code_html is pre-highlighted HTML (syn-* spans), printed as is. -->
+    <figure class="code-window">
+      <figcaption class="code-titlebar">
+        <span class="traffic" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="code-filename">src/main.rs</span>
+      </figcaption>
+      <pre class="code-body" tabindex="0" aria-label="Example: a shared secret in ten lines of Rust"><code>{{!code_html}}</code></pre>
+    </figure>
+  </div>
 </section>
 
 {{#if demo_gif}}<section class="hero hero-centred" aria-labelledby="run-heading">
@@ -44,23 +99,58 @@
   </div>
 </section>{{/if}}
 
-<section class="section proof" id="numbers" aria-labelledby="numbers-heading">
-  <div class="container">
-    <div class="section-head section-head-centred">
-      <p class="eyebrow">{{scale_eyebrow}}</p>
-      <h2 id="numbers-heading">{{scale_heading}}</h2>
-      <p class="lead">{{scale_lead}}</p>
+
+<section class="section theme-dark why-now-band" id="why-now" aria-labelledby="whynow-heading">
+  <div class="container story-row" data-reveal>
+    <picture>
+      <source type="image/avif" srcset="{{whynow_photo}}-card-480.avif 480w, {{whynow_photo}}-card-960.avif 960w" sizes="(min-width: 64rem) 36rem, 100vw" />
+      <img class="story-photo" src="{{whynow_photo}}-card-960.webp" srcset="{{whynow_photo}}-card-480.webp 480w, {{whynow_photo}}-card-960.webp 960w" sizes="(min-width: 64rem) 36rem, 100vw" width="960" height="640" alt="{{whynow_alt}}" loading="lazy" decoding="async" />
+    </picture>
+    <div class="story-copy">
+      <p class="eyebrow">{{whynow_eyebrow}}</p>
+      <h2 id="whynow-heading">{{whynow_heading}}</h2>
+      <p>{{whynow_text}}</p>
+      <ul class="date-list">
+        <li><strong>{{whynow_1_year}}</strong><span>{{whynow_1_text}}</span></li>
+        <li><strong>{{whynow_2_year}}</strong><span>{{whynow_2_text}}</span></li>
+        <li><strong>{{whynow_3_year}}</strong><span>{{whynow_3_text}}</span></li>
+      </ul>
+      <a class="btn btn-primary" href="{{site_path}}why/">{{whynow_cta}}</a>
     </div>
-    <dl class="proof-grid">
-      <div class="proof-item"><dt>{{stat_1_label}}</dt><dd>{{stat_1_value}}</dd></div>
-      <div class="proof-item"><dt>{{stat_2_label}}</dt><dd>{{stat_2_value}}</dd></div>
-      <div class="proof-item"><dt>{{stat_3_label}}</dt><dd>{{stat_3_value}}</dd></div>
-      <div class="proof-item"><dt>{{stat_4_label}}</dt><dd>{{stat_4_value}}</dd></div>
-    </dl>
   </div>
 </section>
 
-<section class="section section-soft" id="features" aria-labelledby="features-heading">
+<section class="section section-soft" id="{{highlights_id}}" aria-labelledby="{{highlights_id}}-heading">
+  <div class="container">
+    <div class="section-head section-head-centred">
+      <p class="eyebrow">{{highlights_eyebrow}}</p>
+      <h2 id="{{highlights_id}}-heading">{{highlights_heading}}</h2>
+      <p class="lead">{{highlights_lead}}</p>
+    </div>
+    <div class="tiles tiles-3">
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{highlight_1_tag}}</p>
+        <h3>{{highlight_1_title}}</h3>
+        <p>{{highlight_1_text}}</p>
+        <a class="text-link" href="{{site_path}}{{highlight_1_href}}">{{highlight_1_link}}</a>
+      </article>
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{highlight_2_tag}}{{#if highlight_2_badge}} <span class="badge-pill">{{highlight_2_badge}}</span>{{/if}}</p>
+        <h3>{{highlight_2_title}}</h3>
+        <p>{{highlight_2_text}}</p>
+        <a class="text-link" href="{{site_path}}{{highlight_2_href}}">{{highlight_2_link}}</a>
+      </article>
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{highlight_3_tag}}</p>
+        <h3>{{highlight_3_title}}</h3>
+        <p>{{highlight_3_text}}</p>
+        <a class="text-link" href="{{site_path}}{{highlight_3_href}}">{{highlight_3_link}}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-heading">
   <div class="container">
     <div class="section-head section-head-centred">
       <p class="eyebrow">What it does</p>
@@ -105,62 +195,6 @@
         <a class="text-link" href="{{site_path}}features/#{{feature_6_anchor}}">{{feature_6_link}}</a>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="section" id="{{highlights_id}}" aria-labelledby="{{highlights_id}}-heading">
-  <div class="container">
-    <div class="section-head section-head-centred">
-      <p class="eyebrow">{{highlights_eyebrow}}</p>
-      <h2 id="{{highlights_id}}-heading">{{highlights_heading}}</h2>
-      <p class="lead">{{highlights_lead}}</p>
-    </div>
-    <div class="tiles tiles-3">
-      <article class="tile" data-reveal>
-        <p class="tile-eyebrow">{{highlight_1_tag}}</p>
-        <h3>{{highlight_1_title}}</h3>
-        <p>{{highlight_1_text}}</p>
-        <a class="text-link" href="{{site_path}}{{highlight_1_href}}">{{highlight_1_link}}</a>
-      </article>
-      <article class="tile" data-reveal>
-        <p class="tile-eyebrow">{{highlight_2_tag}}</p>
-        <h3>{{highlight_2_title}}</h3>
-        <p>{{highlight_2_text}}</p>
-        <a class="text-link" href="{{site_path}}{{highlight_2_href}}">{{highlight_2_link}}</a>
-      </article>
-      <article class="tile" data-reveal>
-        <p class="tile-eyebrow">{{highlight_3_tag}}</p>
-        <h3>{{highlight_3_title}}</h3>
-        <p>{{highlight_3_text}}</p>
-        <a class="text-link" href="{{site_path}}{{highlight_3_href}}">{{highlight_3_link}}</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section-dark theme-dark" id="developers" aria-labelledby="dev-heading">
-  <div class="container dev-grid">
-    <div class="dev-copy">
-      <p class="eyebrow">Install</p>
-      <h2 id="dev-heading">{{install_heading}}</h2>
-      <p class="lead dev-lead">{{install_lead}}</p>
-      <ul class="pills" aria-label="{{install_label}}">
-        <li class="pill">{{install_1}}</li>
-        <li class="pill">{{install_2}}</li>
-      </ul>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="{{site_path}}getting-started/">Read the getting started guide</a>
-      </div>
-    </div>
-
-    <!-- code_html is pre-highlighted HTML (syn-* spans), printed as is. -->
-    <figure class="code-window">
-      <figcaption class="code-titlebar">
-        <span class="traffic" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="code-filename">src/main.rs</span>
-      </figcaption>
-      <pre class="code-body" tabindex="0" aria-label="Example: a shared secret in ten lines of Rust"><code>{{!code_html}}</code></pre>
-    </figure>
   </div>
 </section>
 
@@ -233,7 +267,8 @@
   </div>
 </section>
 
-{{/if}}<section class="section" id="trust" aria-labelledby="trust-heading">
+{{/if}}
+<section class="section" id="trust" aria-labelledby="trust-heading">
   <div class="container">
     <div class="card governance-card">
       <div class="stack">
