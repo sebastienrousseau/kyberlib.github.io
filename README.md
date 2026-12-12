@@ -22,7 +22,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/kyberlib/v1/images/kyberlib-com-0.0.25.png" alt="The kyberlib.com home page: a steel lattice roof photograph behind a card with the headline Post-quantum key exchange for Rust, built to FIPS 203, the cargo add kyberlib command and links to the threat model" width="100%" />
+  <img src="https://cloudcdn.pro/kyberlib/v1/images/kyberlib-com-0.0.25.png" alt="The kyberlib.com home page: a dark stage with the headline Post-quantum key exchange for Rust, built to FIPS 203, the cargo add kyberlib command and a link to the threat model, above a quantum computer render" width="100%" />
 </p>
 
 ---

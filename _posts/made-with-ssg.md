@@ -67,7 +67,7 @@ nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
 product_version: "0.0.25"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-photo_credits: "Photographs from <a href=\"https://unsplash.com/\">Unsplash</a> under the Unsplash License: steel lattice by <a href=\"https://unsplash.com/@juricakoletic\">Jurica Koletić</a>, fibre-optic switch by <a href=\"https://unsplash.com/@kirill2020\">Kirill Sh</a>, server cables by <a href=\"https://unsplash.com/@tvick\">Taylor Vick</a>, hexagonal facade by <a href=\"https://unsplash.com/@chuttersnap\">CHUTTERSNAP</a>, cooling fans by <a href=\"https://unsplash.com/@winstonchen\">Winston Chen</a>. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+photo_credits: "Photographs: quantum-computer renders by <a href=\"https://unsplash.com/photos/V70-ng4FuiA\">Galina Nelyubova</a> (Unsplash+ License); silicon wafer by <a href=\"https://unsplash.com/photos/qOx9KsvpqcM\">Laura Ockel</a>, glass chip by <a href=\"https://unsplash.com/photos/IQi4jAlVeOI\">A Chosen Soul</a> and desert dune by <a href=\"https://unsplash.com/photos/6KQETG8J-zI\">Daniel Olah</a> (Unsplash License); signal artwork by Sebastien Rousseau. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
 og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-made-with-ssg-0.0.25.png"
 breadcrumb_name: "Colophon"
 ---
@@ -98,13 +98,17 @@ commands and their real output.
 
 ## Image credits
 
-The photographs are from [Unsplash](https://unsplash.com/), used under the
-[Unsplash License](https://unsplash.com/license).
+The photographs come from [Unsplash](https://unsplash.com/). The two
+quantum-computer renders are Unsplash+ images, used under the
+[Unsplash+ License](https://unsplash.com/plus/license); the others are used
+under the [Unsplash License](https://unsplash.com/license). The signal
+artwork is the maintainer's own.
 
-| Photograph | Photographer | Used on |
+| Photograph | Author | Used on |
 | :--- | :--- | :--- |
-| [Steel frame of an indoor structure](https://unsplash.com/photos/VWtjV7910Ss) | [Jurica Koletić](https://unsplash.com/@juricakoletic) | Home page |
-| [Fibre-optic cables in a network switch](https://unsplash.com/photos/eVWWr6nmDf8) | [Kirill Sh](https://unsplash.com/@kirill2020) | Features, home page |
-| [Cable network](https://unsplash.com/photos/M5tzZtFCOfs) | [Taylor Vick](https://unsplash.com/@tvick) | Security, home page |
-| [Beehive building](https://unsplash.com/photos/ay7kdns6UuI) | [CHUTTERSNAP](https://unsplash.com/@chuttersnap) | Getting started |
-| [Server cooling fans in a data centre](https://unsplash.com/photos/iZe21DzHnUg) | [Winston Chen](https://unsplash.com/@winstonchen) | Benchmarks, home page |
+| [Quantum computer processor with metallic wiring](https://unsplash.com/photos/V70-ng4FuiA) | Galina Nelyubova for Unsplash+ | Home page |
+| [Quantum computer processor with copper rings](https://unsplash.com/photos/7ej8VWfwFsg) | Galina Nelyubova for Unsplash+ | Getting started |
+| [Silicon wafer](https://unsplash.com/photos/qOx9KsvpqcM) | Laura Ockel | Features |
+| [Glass processor render](https://unsplash.com/photos/IQi4jAlVeOI) | A Chosen Soul | Security, home page |
+| [Desert dune at night](https://unsplash.com/photos/6KQETG8J-zI) | Daniel Olah | Home page |
+| Blue signal waveforms | Sebastien Rousseau | Benchmarks, home page |

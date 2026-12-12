@@ -13,13 +13,19 @@ library's, and the build fails unless `VERSION`, every page's
 ### Changed
 
 - The design follows pain001.com: its remit layout, header, footer,
-  photo hero with an overlapping card, tiles, proof grid, dark install
-  band and type scale, recoloured from the kyberlib logo (accent
+  tiles, proof grid, dark install band and type scale, recoloured from the kyberlib logo (accent
   `#004a99` light, `#8fc5ff` dark) and checked by `scripts/contrast.py`.
   No web fonts. The theme and reduce-motion switches are in the footer,
   and motion follows `prefers-reduced-motion`.
-- Every image is served from cloudcdn.pro: the logo, five Unsplash
-  photographs (AVIF and WebP, `srcset`, width and height, lazy below the
+- The home page opens on a dark product stage: the headline, lead and
+  install command centred, then a quantum computer render that fades
+  into the stage. Sections are spaced 64 to 144 px apart, card photos
+  run edge to edge, the long-form block is one centred column, and the
+  code sample scrolls sideways on a phone instead of wrapping.
+- Every image is served from cloudcdn.pro: the logo, the photographs
+  (two Unsplash+ renders by Galina Nelyubova, Unsplash License photos by
+  Laura Ockel, A Chosen Soul and Daniel Olah, and the maintainer's own
+  signal artwork; AVIF and WebP, `srcset`, width and height, lazy below the
   fold), the 0.0.25 demo recording and one Open Graph card per page,
   `og-<slug>-0.0.25.png`. `scripts/og_images.py` now checks that every
   page names its card there, and renders the cards only on request

@@ -330,7 +330,7 @@
     --space-24: 6rem;
 
     --gap: clamp(1rem, 0.8rem + 1vw, 1.75rem);
-    --section-y: clamp(var(--space-12), 2.25rem + 2.5vw, var(--space-16));
+    --section-y: clamp(var(--space-16), 2rem + 6vw, 9rem);
     --header-h: 3.25rem;
 
     /* One family for every voice, as the institutions this site sells to
@@ -3217,14 +3217,15 @@ html.no-js .segmented { display: none; }
 .fn-ref a { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
 
 /* ---- tiles ---- */
-.tiles { display: grid; gap: var(--space-4); margin-block-start: clamp(var(--space-8), 4vw, var(--space-12)); }
+.tiles { display: grid; gap: clamp(var(--space-4), 1.5vw, var(--space-6)); margin-block-start: clamp(var(--space-8), 4vw, var(--space-12)); }
 .tiles-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .tile {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: clamp(var(--space-6), 3vw, var(--space-12));
+  --tile-pad: clamp(var(--space-6), 2.5vw, var(--space-10, 2.5rem));
+  padding: var(--tile-pad);
   border: 1px solid var(--edge);
   border-radius: 28px;
   background: var(--surface);
@@ -3284,7 +3285,8 @@ html.no-js .segmented { display: none; }
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: clamp(var(--space-6), 3vw, var(--space-12));
+  --tile-pad: clamp(var(--space-6), 2.5vw, var(--space-10, 2.5rem));
+  padding: var(--tile-pad);
   border: 1px solid var(--edge);
   border-radius: 28px;
   background: var(--surface-soft);
@@ -3403,11 +3405,17 @@ html.motion-off [data-settle] .run-panel { transform: none !important; }
   object-fit: cover;
   background: var(--surface-soft);
 }
-.tile-photo { aspect-ratio: 3 / 2; margin: calc(-1 * clamp(var(--space-6), 3vw, var(--space-12))) calc(-1 * clamp(var(--space-6), 3vw, var(--space-12))) var(--space-4); inline-size: calc(100% + 2 * clamp(var(--space-6), 3vw, var(--space-12))); max-inline-size: none; border-radius: 28px 28px 0 0; }
-.tile:has(.tile-photo) { overflow: hidden; }
+/* The photo spans the card edge to edge: the card drops its top padding
+   and the photo cancels the side padding (--tile-pad), so the frame
+   and the image meet with no seam. */
+.tile-photo { aspect-ratio: 3 / 2; margin: 0 calc(-1 * var(--tile-pad)) var(--space-3); inline-size: calc(100% + 2 * var(--tile-pad)); max-inline-size: none; border-radius: 0; }
+.tile:has(.tile-photo) { overflow: hidden; padding-block-start: 0; }
 /* AVIF-first <picture> wrappers take no box of their own, so each image
    still lays out as the grid or flow item it was. */
 picture:has(> .tile-photo, > .feature-photo, > .briefing-photo, > .hero-banner-photo, > .page-photo) { display: contents; }
+/* With the wrapper flattened, the <source> elements would become flex
+   and grid items and take a gap of their own above the photo. */
+picture:has(> .tile-photo, > .feature-photo, > .briefing-photo, > .hero-banner-photo, > .page-photo) > source { display: none; }
 .feature-split { display: grid; gap: var(--space-8); align-items: center; }
 @media (min-width: 64rem) { .feature-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); } }
 .feature-photo { aspect-ratio: 4 / 3; border-radius: 28px; }
@@ -3425,41 +3433,40 @@ picture:has(> .tile-photo, > .feature-photo, > .briefing-photo, > .hero-banner-p
 .briefing-links,
 .briefing-link { border-color: color-mix(in srgb, var(--ink) 14%, transparent); }
 
-/* ---- homepage banner ----
-   A full-bleed photograph with the headline on a solid card over its
-   lower edge. The text never sits on the photo, so every pair stays
-   measurable at 7:1; the photo is decorative (alt=""). */
-.hero-banner { position: relative; background: var(--bg); }
-.hero-banner-photo {
-  display: block;
-  inline-size: min(100% - 2rem, 100rem);
-  block-size: auto;
-  aspect-ratio: 21 / 9;
-  margin: var(--space-6) auto 0;
-  object-fit: cover;
-  border-radius: 28px;
-  background: var(--surface-soft);
-}
-.hero-banner-inner { position: relative; margin-block-start: clamp(-14rem, -12vw, -3rem); padding-block-end: var(--space-12); }
-/* On a phone the card's padding is 1.5rem, and a 3rem overlap left the
-   photo's lower edge running through the eyebrow when it wrapped to two
-   lines. The text still sat on the solid card, but axe could not tell
-   what it was painted on. Here the card overlaps the photo by exactly
-   its padding, so the text starts where the photo ends. */
-@media (max-width: 30rem) {
-  .hero-banner-inner { margin-block-start: calc(-1 * var(--space-6)); }
-}
-.hero-card {
+/* ---- homepage stage ----
+   A dark product stage: the copy centred on a solid background, then
+   the photograph below it, fading into the same background at its
+   edges. Text never sits on the photo, so every pair stays measurable
+   at 7:1. */
+.hero-banner { position: relative; overflow: hidden; background: var(--bg); color: var(--ink); }
+.hero-banner-inner {
   display: grid;
   gap: var(--space-4);
-  justify-items: start;
-  max-inline-size: 46rem;
-  padding: clamp(var(--space-6), 4vw, var(--space-12));
-  border-radius: 28px;
-  background: var(--surface);
-  box-shadow: var(--lift);
+  justify-items: center;
+  padding-block: clamp(var(--space-12), 1rem + 4vw, 6rem) var(--space-6);
+  text-align: center;
 }
-.hero-card h1 { font-size: clamp(2.375rem, 1.6rem + 2.8vw, 4rem); letter-spacing: -0.04em; line-height: 1.03; }
+.hero-banner-inner > .eyebrow { margin: 0; }
+.hero-banner h1 { max-inline-size: 15ch; font-size: clamp(2.75rem, 1.6rem + 3.8vw, 5rem); letter-spacing: -0.045em; line-height: 1.03; text-wrap: balance; }
+.hero-banner .hero-lead { max-inline-size: 38rem; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem); line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+.hero-banner .cta-row { margin-block-start: var(--space-4); }
+.hero-banner .hero-lead { margin-block-start: var(--space-2); }
+.hero-banner .spec-line { max-inline-size: 40rem; }
+.hero-banner-photo {
+  display: block;
+  inline-size: min(100%, 90rem);
+  block-size: auto;
+  aspect-ratio: 2 / 1;
+  margin-inline: auto;
+  object-fit: cover;
+  background: var(--bg);
+  /* Fades the render into the stage on all four sides, so the photo's
+     own black never meets the stage colour at a visible edge. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 70%, transparent), linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 70%, transparent), linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+  mask-composite: intersect;
+}
 /* The hero's install command: one line with the shared copy button. */
 .hero-install {
   position: relative;
@@ -3473,7 +3480,7 @@ picture:has(> .tile-photo, > .feature-photo, > .briefing-photo, > .hero-banner-p
 }
 .hero-install code { background: none; padding: 0; color: var(--code-plain); font-size: 0.9375rem; }
 .hero-install .copy-btn { inset-block-start: 50%; inset-inline-end: var(--space-1); transform: translateY(-50%); }
-.hero-banner + .hero-centred { padding-block-start: var(--space-12); }
+.hero-banner + .hero-centred { padding-block-start: clamp(var(--space-16), 2rem + 6vw, 9rem); }
 .hero-banner + .hero-centred h2 { font-size: var(--t-section); }
 
 /* ---- page hero photo (all other pages) ----
@@ -3553,3 +3560,21 @@ html.no-js .motion-toggle { display: none; }
 
 /* Three columns at most, as the product tiles are written for. */
 @media (min-width: 64rem) { .tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The long-form block under the home page tiles: one centred reading
+   column, so the page keeps a single axis from top to bottom. */
+.detail-stack { display: grid; justify-items: center; gap: var(--space-12); }
+.detail-stack > .prose { inline-size: 100%; max-inline-size: 46rem; }
+.detail-stack > .cta-row { justify-content: center; }
+.content-body h2 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; }
+.content-body table { display: table; inline-size: 100%; }
+@media (max-width: 48rem) { .content-body table { display: block; } }
+
+/* Phones: the stage photo goes taller so the render keeps its presence,
+   and the code sample scrolls sideways instead of breaking statements
+   across lines (the pre is focusable, so the scroll works by keyboard). */
+@media (max-width: 48rem) {
+  .hero-banner-photo { aspect-ratio: 5 / 4; }
+}
+.code-window .code-body { overflow-x: auto; white-space: pre; }
+.code-window .code-body code { white-space: inherit; }
