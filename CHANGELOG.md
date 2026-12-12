@@ -48,6 +48,9 @@ library's, and the build fails unless `VERSION`, every page's
   review table (FIPS 140-3, audit, timing, data handling, supply chain,
   continuity, vulnerabilities), why now (NCSC and EU PQC timelines),
   the maintenance policy and what kyberlib is not.
+- "For banks" in the header opens a panel like Features and Docs: the
+  page, its evidence, risk review, why now and maintenance policy, and
+  the FAQ's answer on when a different library fits better.
 - The copyright line runs from 2023, when kyberlib started on GitHub:
   "© 2023–2026".
 - Structured data: SoftwareSourceCode at version 0.0.25 and a
