@@ -4,6 +4,49 @@
 
 All notable changes to kyberlib.com are documented here.
 
+## [0.0.25] - Unreleased
+
+In lockstep with kyberlib 0.0.25; the site's version now follows the
+library's, and the build fails unless `VERSION`, every page's
+`product_version` and the changelog page agree.
+
+### Changed
+
+- The design follows pain001.com: its remit layout, header, footer,
+  photo hero with an overlapping card, tiles, proof grid, dark install
+  band and type scale, recoloured from the kyberlib logo (accent
+  `#004a99` light, `#8fc5ff` dark) and checked by `scripts/contrast.py`.
+  No web fonts. The theme and reduce-motion switches are in the footer,
+  and motion follows `prefers-reduced-motion`.
+- Every image is served from cloudcdn.pro: the logo, five Unsplash
+  photographs (AVIF and WebP, `srcset`, width and height, lazy below the
+  fold), the 0.0.25 demo recording and one Open Graph card per page,
+  `og-<slug>-0.0.25.png`. `scripts/og_images.py` now checks that every
+  page names its card there, and renders the cards only on request
+  (`make og-cards`). `static/images/screenshot.png` is removed;
+  `make screenshot` writes a versioned file for upload.
+- Content checked against the kyberlib repository at 0.0.25: the
+  hybrid groups cite RFC 10024; the benchmarks page shows the 0.0.25
+  figures, host, regression check against 0.0.24 and dudect results
+  (gate 4.5); the security page's constant-time table uses the labels
+  of kyberlib's SECURITY.md; the audit is tracked in issue #280; SBOMs
+  are listed for the published crates only; the FAQ describes
+  kyberlib-cli as an experimental preview; the home page carries the
+  kyberlib ecosystem table.
+- Structured data: SoftwareSourceCode at version 0.0.25 and a
+  BreadcrumbList on every inner page.
+
+### Fixed
+
+- The Version Check was red: kyberlib 0.0.24 was missing from the
+  changelog page. 0.0.24 and 0.0.25 are described now.
+- The changelog page said the 0.0.19 timing advisory was published; it
+  is not yet, so the claim is removed.
+
+### Added
+
+- Image credits: in the footer of every page and on the colophon page.
+
 ## [0.0.18] - Unreleased
 
 In lockstep with kyberlib 0.0.23.

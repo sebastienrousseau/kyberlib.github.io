@@ -12,6 +12,8 @@
 - Writes llms.txt, and copies robots.txt, .well-known/,
   static/ (site files such as a logo) and 404.html into the output.
 - Fails the build unless ssg's own 10-pillar quality gate passed 10/10.
+- Fails the build unless every version carrier agrees with VERSION: each
+  page's product_version, and a "## VERSION" release on the changelog.
 """
 
 from __future__ import annotations
@@ -141,7 +143,28 @@ def check_fragments() -> list[str]:
     return sorted(set(bad))
 
 
+def check_versions() -> list[str]:
+    version = Path("VERSION").read_text(encoding="utf-8").strip()
+    bad = []
+    for post in sorted(Path("_posts").glob("*.md")):
+        found = re.search(
+            r'^product_version: "([^"]*)"',
+            post.read_text(encoding="utf-8"),
+            re.MULTILINE,
+        )
+        if not found or found.group(1) != version:
+            bad.append(f"{post}: product_version is not {version}")
+    changelog = Path("_posts/changelog.md").read_text(encoding="utf-8")
+    if not re.search(rf"^## {re.escape(version)}\b", changelog, re.MULTILINE):
+        bad.append(f"_posts/changelog.md: no '## {version}' release")
+    return bad
+
+
 def main() -> None:
+    versions = check_versions()
+    if versions:
+        print("version carriers disagree:\n  " + "\n  ".join(versions), file=sys.stderr)
+        sys.exit(1)
     date = last_commit_date()
     entries = []
     for page in sorted(OUT.rglob("*.html")):
