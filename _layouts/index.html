@@ -1,151 +1,148 @@
 {{#extends "base"}}
 {{#block "main"}}
-<section class="hero" aria-labelledby="hero-heading">
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow eyebrow-hero">{{eyebrow}}</p>
-      <h1 id="hero-heading">{{headline}}</h1>
+<!--
+  The home page: a photograph with the headline on a solid card over its
+  lower edge (the text never sits on the photo, so every colour pair
+  stays measurable), then the product's real output, its figures, what
+  it does, and the code. Every word comes from the page front matter.
+-->
+<section class="hero-banner" id="overview" aria-labelledby="hero-heading">
+  {{#if photo}}<picture>
+    <source type="image/avif" srcset="{{photo}}-wide-768.avif 768w, {{photo}}-wide-1280.avif 1280w, {{photo}}-wide-1920.avif 1920w" sizes="(min-width: 100rem) 1600px, 100vw" />
+    <img class="hero-banner-photo" src="{{photo}}-wide-1280.webp" srcset="{{photo}}-wide-768.webp 768w, {{photo}}-wide-1280.webp 1280w, {{photo}}-wide-1920.webp 1920w" sizes="(min-width: 100rem) 1600px, 100vw" width="1920" height="960" alt="{{photo_alt}}" fetchpriority="high" decoding="async" />
+  </picture>{{/if}}
+  <div class="container hero-banner-inner">
+    <div class="hero-card">
+      <p class="eyebrow">{{eyebrow}}</p>
+      <h1 id="hero-heading">{{headline}}{{#if headline_muted}} <span class="h-muted">{{headline_muted}}</span>{{/if}}</h1>
       <p class="lead hero-lead">{{lead}}</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="{{site_path}}getting-started/">Get started</a>
-        <a class="btn btn-hero-secondary" href="{{site_path}}features/">See what it does</a>
+        <a class="btn btn-secondary" href="{{site_path}}features/">See what it does</a>
       </div>
-    </div>
-    <!--
-      Three cards, each a fact about the library, set in the home page
-      front matter (stage_1_*, stage_2_*, stage_3_*). Decorative, so
-      hidden from assistive technology: the same facts belong in the
-      page text below.
-    -->
-    <div class="hero-stage" aria-hidden="true">
-      <div class="hero-glow"></div>
-      <div class="mock mock-treasury">
-        <div class="mock-row">
-          <svg class="mock-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
-        </div>
-        <p class="mock-label">{{stage_1_label}}</p>
-        <strong class="mock-amount">{{stage_1_value}}</strong>
-        <div class="mock-row">
-          <span class="mock-mono">{{stage_1_code}}</span>
-          <span class="mock-pill">{{stage_1_pill}}</span>
-        </div>
-      </div>
-      <div class="mock mock-growth">
-        <p class="mock-label mock-label-clay">{{stage_2_label}}</p>
-        <strong class="mock-amount">{{stage_2_value}} <span class="mock-pill">{{stage_2_pill}}</span></strong>
-        <div class="mock-row">
-          <span class="mock-mono">{{stage_2_code}}</span>
-          {{#if stage_2_note}}<span class="mock-pill">{{stage_2_note}}</span>{{/if}}
-        </div>
-      </div>
-      <div class="mock mock-phone">
-        <span class="mock-notch"></span>
-        <div class="mock-notice">
-          <p class="mock-notice-title">{{stage_3_title}}</p>
-          <strong class="mock-notice-amount">{{stage_3_value}}</strong>
-          <p class="mock-notice-meta">{{stage_3_meta}}</p>
-        </div>
-      </div>
+      {{#if install_1}}<div class="hero-install">
+        <code id="hero-install-cmd">{{install_1}}</code>
+        <button class="copy-btn" type="button" data-copy="hero-install-cmd" aria-label="Copy the install command">Copy</button>
+        <p class="visually-hidden" aria-live="polite" data-copy-status></p>
+      </div>{{/if}}
+      {{#if spec_line}}<p class="spec-line">{{spec_line}}</p>{{/if}}
+      {{#if hero_link}}<a class="text-link" href="{{site_path}}{{hero_link_href}}">{{hero_link}}</a>{{/if}}
     </div>
   </div>
-  <div class="hero-slope" aria-hidden="true"></div>
 </section>
 
-<section class="section section-partners" aria-labelledby="targets-heading">
+{{#if demo_gif}}<section class="hero hero-centred" aria-labelledby="run-heading">
+  <div class="container hero-stack">
+    <p class="eyebrow">{{demo_eyebrow}}</p>
+    <h2 id="run-heading">{{demo_heading}}</h2>
+    <p class="lead hero-lead">{{demo_lead}}</p>
+  </div>
+  <div class="container stage-wide">
+    <figure class="demo-figure">
+      <img class="demo-gif" src="{{demo_gif}}" width="{{demo_width}}" height="{{demo_height}}" alt="{{demo_alt}}" loading="lazy" decoding="async" />
+      <figcaption class="spec-line">{{demo_caption}}</figcaption>
+    </figure>
+  </div>
+</section>{{/if}}
+
+<section class="section proof" id="numbers" aria-labelledby="numbers-heading">
   <div class="container">
-    <h2 class="section-label" id="targets-heading">Platforms and targets</h2>
-    <ul class="partners">
-      <li class="partner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg><span>{{platform_1}}</span></li>
-      <li class="partner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg><span>{{platform_2}}</span></li>
-      <li class="partner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg><span>{{platform_3}}</span></li>
-      <li class="partner"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg><span>{{platform_4}}</span></li>
-      <li class="partner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" /><line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" /></svg><span>{{platform_5}}</span></li>
-    </ul>
+    <div class="section-head section-head-centred">
+      <p class="eyebrow">{{scale_eyebrow}}</p>
+      <h2 id="numbers-heading">{{scale_heading}}</h2>
+      <p class="lead">{{scale_lead}}</p>
+    </div>
+    <dl class="proof-grid">
+      <div class="proof-item"><dt>{{stat_1_label}}</dt><dd>{{stat_1_value}}</dd></div>
+      <div class="proof-item"><dt>{{stat_2_label}}</dt><dd>{{stat_2_value}}</dd></div>
+      <div class="proof-item"><dt>{{stat_3_label}}</dt><dd>{{stat_3_value}}</dd></div>
+      <div class="proof-item"><dt>{{stat_4_label}}</dt><dd>{{stat_4_value}}</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="section" id="features" aria-labelledby="features-heading">
-  <div class="container stack">
-    <div class="section-head">
+<section class="section section-soft" id="features" aria-labelledby="features-heading">
+  <div class="container">
+    <div class="section-head section-head-centred">
       <p class="eyebrow">What it does</p>
-      <h2 id="features-heading">{{features_heading}}</h2>
-      <p class="lead">Each card opens its section on the features page.</p>
+      <h2 id="features-heading">{{features_heading}}{{#if features_heading_muted}} <span class="h-muted">{{features_heading_muted}}</span>{{/if}}</h2>
+      <p class="lead">{{features_lead}}</p>
     </div>
-    <div class="grid grid-3">
-      <article class="card">
+    <div class="tiles tiles-3">
+      <article class="tile" data-reveal>
         <span class="icon-badge badge-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
         <h3>{{feature_1_title}}</h3>
         <p>{{feature_1_text}}</p>
-        <a class="card-link" href="{{site_path}}features/#{{feature_1_anchor}}">{{feature_1_link}}</a>
+        <a class="text-link" href="{{site_path}}features/#{{feature_1_anchor}}">{{feature_1_link}}</a>
       </article>
-      <article class="card">
+      <article class="tile" data-reveal>
         <span class="icon-badge badge-green" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
         <h3>{{feature_2_title}}</h3>
         <p>{{feature_2_text}}</p>
-        <a class="card-link" href="{{site_path}}features/#{{feature_2_anchor}}">{{feature_2_link}}</a>
+        <a class="text-link" href="{{site_path}}features/#{{feature_2_anchor}}">{{feature_2_link}}</a>
       </article>
-      <article class="card">
+      <article class="tile" data-reveal>
         <span class="icon-badge badge-clay" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></span>
         <h3>{{feature_3_title}}</h3>
         <p>{{feature_3_text}}</p>
-        <a class="card-link" href="{{site_path}}features/#{{feature_3_anchor}}">{{feature_3_link}}</a>
+        <a class="text-link" href="{{site_path}}features/#{{feature_3_anchor}}">{{feature_3_link}}</a>
       </article>
-      <article class="card">
+      <article class="tile" data-reveal>
         <span class="icon-badge badge-gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg></span>
         <h3>{{feature_4_title}}</h3>
         <p>{{feature_4_text}}</p>
-        <a class="card-link" href="{{site_path}}features/#{{feature_4_anchor}}">{{feature_4_link}}</a>
+        <a class="text-link" href="{{site_path}}features/#{{feature_4_anchor}}">{{feature_4_link}}</a>
       </article>
-      <article class="card">
+      <article class="tile" data-reveal>
         <span class="icon-badge badge-burgundy" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg></span>
         <h3>{{feature_5_title}}</h3>
         <p>{{feature_5_text}}</p>
-        <a class="card-link" href="{{site_path}}features/#{{feature_5_anchor}}">{{feature_5_link}}</a>
+        <a class="text-link" href="{{site_path}}features/#{{feature_5_anchor}}">{{feature_5_link}}</a>
       </article>
-      <article class="card">
+      <article class="tile" data-reveal>
         <span class="icon-badge badge-navy" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg></span>
         <h3>{{feature_6_title}}</h3>
         <p>{{feature_6_text}}</p>
-        <a class="card-link" href="{{site_path}}features/#{{feature_6_anchor}}">{{feature_6_link}}</a>
+        <a class="text-link" href="{{site_path}}features/#{{feature_6_anchor}}">{{feature_6_link}}</a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section-soft" id="{{highlights_id}}" aria-labelledby="{{highlights_id}}-heading">
-  <div class="container stack">
-    <div class="section-head">
+<section class="section" id="{{highlights_id}}" aria-labelledby="{{highlights_id}}-heading">
+  <div class="container">
+    <div class="section-head section-head-centred">
       <p class="eyebrow">{{highlights_eyebrow}}</p>
       <h2 id="{{highlights_id}}-heading">{{highlights_heading}}</h2>
       <p class="lead">{{highlights_lead}}</p>
     </div>
-    <div class="grid grid-3">
-      <article class="card">
-        <p class="tag tag-green">{{highlight_1_tag}}</p>
+    <div class="tiles tiles-3">
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{highlight_1_tag}}</p>
         <h3>{{highlight_1_title}}</h3>
         <p>{{highlight_1_text}}</p>
-        <a class="card-link" href="{{site_path}}{{highlight_1_href}}">{{highlight_1_link}}</a>
+        <a class="text-link" href="{{site_path}}{{highlight_1_href}}">{{highlight_1_link}}</a>
       </article>
-      <article class="card">
-        <p class="tag tag-blue">{{highlight_2_tag}}</p>
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{highlight_2_tag}}</p>
         <h3>{{highlight_2_title}}</h3>
         <p>{{highlight_2_text}}</p>
-        <a class="card-link" href="{{site_path}}{{highlight_2_href}}">{{highlight_2_link}}</a>
+        <a class="text-link" href="{{site_path}}{{highlight_2_href}}">{{highlight_2_link}}</a>
       </article>
-      <article class="card">
-        <p class="tag tag-clay">{{highlight_3_tag}}</p>
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{highlight_3_tag}}</p>
         <h3>{{highlight_3_title}}</h3>
         <p>{{highlight_3_text}}</p>
-        <a class="card-link" href="{{site_path}}{{highlight_3_href}}">{{highlight_3_link}}</a>
+        <a class="text-link" href="{{site_path}}{{highlight_3_href}}">{{highlight_3_link}}</a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section-dark" id="developers" aria-labelledby="dev-heading">
+<section class="section section-dark theme-dark" id="developers" aria-labelledby="dev-heading">
   <div class="container dev-grid">
-    <div class="dev-copy stack">
-      <p class="eyebrow eyebrow-clay">Install</p>
+    <div class="dev-copy">
+      <p class="eyebrow">Install</p>
       <h2 id="dev-heading">{{install_heading}}</h2>
       <p class="lead dev-lead">{{install_lead}}</p>
       <ul class="pills" aria-label="{{install_label}}">
@@ -153,7 +150,7 @@
         <li class="pill">{{install_2}}</li>
       </ul>
       <div class="cta-row">
-        <a class="btn btn-hero-primary" href="{{site_path}}getting-started/">Read the getting started guide</a>
+        <a class="btn btn-primary" href="{{site_path}}getting-started/">Read the getting started guide</a>
       </div>
     </div>
 
@@ -168,11 +165,50 @@
   </div>
 </section>
 
+<section class="section section-soft" id="pillars" aria-labelledby="pillars-heading">
+  <div class="container">
+    <div class="section-head section-head-centred">
+      <p class="eyebrow">{{pillars_eyebrow}}</p>
+      <h2 id="pillars-heading">{{pillars_heading}}{{#if pillars_heading_muted}} <span class="h-muted">{{pillars_heading_muted}}</span>{{/if}}</h2>
+      <p class="lead">{{pillars_lead}}</p>
+    </div>
+    <div class="tiles tiles-3">
+      <article class="tile" data-reveal>
+        <picture>
+          <source type="image/avif" srcset="{{pillar_1_photo}}-card-480.avif 480w, {{pillar_1_photo}}-card-960.avif 960w" sizes="(min-width: 64rem) 24rem, 100vw" />
+          <img class="tile-photo" src="{{pillar_1_photo}}-card-960.webp" srcset="{{pillar_1_photo}}-card-480.webp 480w, {{pillar_1_photo}}-card-960.webp 960w" sizes="(min-width: 64rem) 24rem, 100vw" width="960" height="640" alt="{{pillar_1_alt}}" loading="lazy" decoding="async" />
+        </picture>
+        <h3>{{pillar_1_title}}</h3>
+        <p>{{pillar_1_text}}</p>
+        <a class="text-link" href="{{site_path}}{{pillar_1_href}}">{{pillar_1_link}}</a>
+      </article>
+      <article class="tile" data-reveal>
+        <picture>
+          <source type="image/avif" srcset="{{pillar_2_photo}}-card-480.avif 480w, {{pillar_2_photo}}-card-960.avif 960w" sizes="(min-width: 64rem) 24rem, 100vw" />
+          <img class="tile-photo" src="{{pillar_2_photo}}-card-960.webp" srcset="{{pillar_2_photo}}-card-480.webp 480w, {{pillar_2_photo}}-card-960.webp 960w" sizes="(min-width: 64rem) 24rem, 100vw" width="960" height="640" alt="{{pillar_2_alt}}" loading="lazy" decoding="async" />
+        </picture>
+        <h3>{{pillar_2_title}}</h3>
+        <p>{{pillar_2_text}}</p>
+        <a class="text-link" href="{{site_path}}{{pillar_2_href}}">{{pillar_2_link}}</a>
+      </article>
+      <article class="tile" data-reveal>
+        <picture>
+          <source type="image/avif" srcset="{{pillar_3_photo}}-card-480.avif 480w, {{pillar_3_photo}}-card-960.avif 960w" sizes="(min-width: 64rem) 24rem, 100vw" />
+          <img class="tile-photo" src="{{pillar_3_photo}}-card-960.webp" srcset="{{pillar_3_photo}}-card-480.webp 480w, {{pillar_3_photo}}-card-960.webp 960w" sizes="(min-width: 64rem) 24rem, 100vw" width="960" height="640" alt="{{pillar_3_alt}}" loading="lazy" decoding="async" />
+        </picture>
+        <h3>{{pillar_3_title}}</h3>
+        <p>{{pillar_3_text}}</p>
+        <a class="text-link" href="{{site_path}}{{pillar_3_href}}">{{pillar_3_link}}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="trust" aria-labelledby="trust-heading">
   <div class="container">
     <div class="card governance-card">
       <div class="stack">
-        <div class="eyebrow eyebrow-green">Security</div>
+        <p class="eyebrow">Security</p>
         <h2 id="trust-heading">{{trust_heading}}</h2>
         <p class="lead">{{trust_lead}}</p>
         <p>{{trust_text}}</p>
@@ -181,73 +217,18 @@
         </div>
       </div>
       <dl class="metrics">
-        <div class="metric">
-          <dt>{{metric_1_label}}</dt>
-          <dd>{{metric_1_value}}</dd>
-        </div>
-        <div class="metric">
-          <dt>{{metric_2_label}}</dt>
-          <dd>{{metric_2_value}}</dd>
-        </div>
-        <div class="metric">
-          <dt>{{metric_3_label}}</dt>
-          <dd>{{metric_3_value}}</dd>
-        </div>
-        <div class="metric">
-          <dt>{{metric_4_label}}</dt>
-          <dd>{{metric_4_value}}</dd>
-        </div>
+        <div class="metric"><dt>{{metric_1_label}}</dt><dd>{{metric_1_value}}</dd></div>
+        <div class="metric"><dt>{{metric_2_label}}</dt><dd>{{metric_2_value}}</dd></div>
+        <div class="metric"><dt>{{metric_3_label}}</dt><dd>{{metric_3_value}}</dd></div>
+        <div class="metric"><dt>{{metric_4_label}}</dt><dd>{{metric_4_value}}</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<section class="section section-soft" id="scale" aria-labelledby="scale-heading">
-  <div class="container stack">
-    <div class="section-head section-head-centred">
-      <p class="eyebrow">In numbers</p>
-      <h2 id="scale-heading">{{scale_heading}}</h2>
-      <p class="lead mx-auto">{{scale_lead}}</p>
-    </div>
-    <dl class="grid grid-4 stats">
-      <div class="stat">
-        <dt>{{stat_1_label}}</dt>
-        <dd>{{stat_1_value}}</dd>
-      </div>
-      <div class="stat">
-        <dt>{{stat_2_label}}</dt>
-        <dd>{{stat_2_value}}</dd>
-      </div>
-      <div class="stat">
-        <dt>{{stat_3_label}}</dt>
-        <dd>{{stat_3_value}}</dd>
-      </div>
-      <div class="stat">
-        <dt>{{stat_4_label}}</dt>
-        <dd>{{stat_4_value}}</dd>
-      </div>
-    </dl>
-    <!-- Up to twelve pills, stream_1 to stream_12; unset ones are skipped. -->
-    <ul class="stream" aria-label="{{stream_label}}">
-      {{#if stream_1}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_1}}</li>{{/if}}
-      {{#if stream_2}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_2}}</li>{{/if}}
-      {{#if stream_3}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_3}}</li>{{/if}}
-      {{#if stream_4}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_4}}</li>{{/if}}
-      {{#if stream_5}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_5}}</li>{{/if}}
-      {{#if stream_6}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_6}}</li>{{/if}}
-      {{#if stream_7}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_7}}</li>{{/if}}
-      {{#if stream_8}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_8}}</li>{{/if}}
-      {{#if stream_9}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_9}}</li>{{/if}}
-      {{#if stream_10}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_10}}</li>{{/if}}
-      {{#if stream_11}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_11}}</li>{{/if}}
-      {{#if stream_12}}<li class="stream-pill"><span class="status-dot" aria-hidden="true"></span>{{stream_12}}</li>{{/if}}
-    </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container stack">
-    <div class="prose">{{!content}}</div>
+<section class="section section-soft" aria-label="{{brand_name}} in detail">
+  <div class="container">
+    <article class="prose content-body">{{!content}}</article>
     <div class="cta-row">
       <a class="btn btn-primary" href="{{site_path}}getting-started/">Get started</a>
       {{#if repo_url}}<a class="btn btn-secondary" href="{{repo_url}}">{{repo_label}}</a>{{/if}}
