@@ -51,6 +51,14 @@ library's, and the build fails unless `VERSION`, every page's
 - "For banks" in the header opens a panel like Features and Docs: the
   page, its evidence, risk review, why now and maintenance policy, and
   the FAQ's answer on when a different library fits better.
+- New "Why kyberlib?" page (`/why/`), first in the For banks menu and
+  in the footer: the quantum risk, why act now, what kyberlib does, what
+  it costs, how safe it is today, who is behind it, and further reading.
+- The maintainer's post-quantum work is linked where reviewers look: his
+  membership of the EPAA Quantum-Safe Working Group and its two papers
+  (on the Why, For banks and About pages and a new "Research behind the
+  code" section on the home page), and his articles on
+  sebastienrousseau.com and in Banking On Quantum.
 - The copyright line runs from 2023, when kyberlib started on GitHub:
   "© 2023–2026".
 - Structured data: SoftwareSourceCode at version 0.0.25 and a

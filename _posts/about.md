@@ -80,6 +80,28 @@ sebastienrousseau. The first commit was made in November 2023, and version
 0.0.7 in May 2026 moved the library from CRYSTALS-Kyber Round 3 to FIPS 203
 ML-KEM.
 
+## Post-quantum work beyond the code
+
+kyberlib's maintainer, [Sebastien Rousseau](https://sebastienrousseau.com/), is a member of the
+[Emerging Payments Association Asia](https://emergingpaymentsasia.org/)
+(EPAA) Quantum-Safe Working Group. The EPAA's white paper
+[Quantum-Safe Payments: Why the Payments Industry Must Act Now](https://emergingpaymentsasia.org/wp-content/uploads/2026/11/Quantum-Safe-Payments-Why-the-Payments-Industry-Must-Act-Now-updated.pdf)
+(September 2025, PDF) sets out the structural threat to payment rails, and
+its follow-up
+[From Awareness to Action: What Quantum-Safe Readiness Requires Now](https://emergingpaymentsasia.org/wp-content/uploads/2026/11/From-Awareness-to-Action-What-Quantum-Safe-Readiness-Requires-Now.pdf)
+(November 2026, PDF) sets out what readiness requires: an accountable
+executive, a limited first assessment and one payment flow traced end to
+end. Summaries of both are on his site:
+[the white paper](https://sebastienrousseau.com/2025-09-01-quantum-safe-payments-epaa/) and
+[From Awareness to Action](https://sebastienrousseau.com/2026-11-16-quantum-safe-readiness-epaa/).
+
+He writes about post-quantum cryptography for banks on
+[sebastienrousseau.com](https://sebastienrousseau.com/articles/) and in the
+[Banking On Quantum](https://news.bankingonquantum.com/) publication; the
+[Why kyberlib](/why/#further-reading) page lists the main articles, from the
+[2023 launch post](https://sebastienrousseau.com/2023-11-28-kyberlib-a-rust-powered-shield-against-quantum-threats/)
+to [KyberLib and the Post-Quantum Banking Migration in 2026](https://sebastienrousseau.com/2026-06-12-kyberlib-post-quantum-banking-migration-standards-code-2026/).
+
 ## Project facts
 
 | | |

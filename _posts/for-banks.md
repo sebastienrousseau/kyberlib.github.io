@@ -205,6 +205,27 @@ vulnerability reporting. Ask everything else in
 [GitHub issues](https://github.com/sebastienrousseau/kyberlib/issues) or
 through the [contact page](/contact/).
 
+## Further reading for your team
+
+kyberlib's maintainer, [Sebastien Rousseau](https://sebastienrousseau.com/), is a member of the
+[Emerging Payments Association Asia](https://emergingpaymentsasia.org/)
+(EPAA) Quantum-Safe Working Group. The EPAA's white paper
+[Quantum-Safe Payments: Why the Payments Industry Must Act Now](https://emergingpaymentsasia.org/wp-content/uploads/2026/11/Quantum-Safe-Payments-Why-the-Payments-Industry-Must-Act-Now-updated.pdf)
+(September 2025, PDF) sets out the structural threat to payment rails, and
+its follow-up
+[From Awareness to Action: What Quantum-Safe Readiness Requires Now](https://emergingpaymentsasia.org/wp-content/uploads/2026/11/From-Awareness-to-Action-What-Quantum-Safe-Readiness-Requires-Now.pdf)
+(November 2026, PDF) sets out what readiness requires: an accountable
+executive, a limited first assessment and one payment flow traced end to
+end. Summaries of both are on his site:
+[the white paper](https://sebastienrousseau.com/2025-09-01-quantum-safe-payments-epaa/) and
+[From Awareness to Action](https://sebastienrousseau.com/2026-11-16-quantum-safe-readiness-epaa/).
+
+For the inventory step, the cryptography bill of materials attached to
+every kyberlib release follows the approach in
+[You Cannot Migrate What You Cannot Enumerate](https://sebastienrousseau.com/2026-07-28-cryptographic-bill-of-materials-cbom-discovery-banks-2026/).
+More analysis is on the [Why kyberlib](/why/#further-reading) page and in
+[Banking On Quantum](https://news.bankingonquantum.com/).
+
 ## Questions a review asks
 
 **Will this be maintained in three years?**

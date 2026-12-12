@@ -203,7 +203,37 @@
   </div>
 </section>
 
-<section class="section" id="trust" aria-labelledby="trust-heading">
+{{#if research_heading}}<section class="section" id="research" aria-labelledby="research-heading">
+  <div class="container">
+    <div class="section-head section-head-centred">
+      <p class="eyebrow">{{research_eyebrow}}</p>
+      <h2 id="research-heading">{{research_heading}}</h2>
+      <p class="lead">{{research_lead}}</p>
+    </div>
+    <div class="tiles tiles-3">
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{research_1_tag}}</p>
+        <h3>{{research_1_title}}</h3>
+        <p>{{research_1_text}}</p>
+        <a class="text-link" href="{{research_1_href}}">{{research_1_link}}</a>
+      </article>
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{research_2_tag}}</p>
+        <h3>{{research_2_title}}</h3>
+        <p>{{research_2_text}}</p>
+        <a class="text-link" href="{{research_2_href}}">{{research_2_link}}</a>
+      </article>
+      <article class="tile" data-reveal>
+        <p class="tile-eyebrow">{{research_3_tag}}</p>
+        <h3>{{research_3_title}}</h3>
+        <p>{{research_3_text}}</p>
+        <a class="text-link" href="{{research_3_href}}">{{research_3_link}}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+{{/if}}<section class="section" id="trust" aria-labelledby="trust-heading">
   <div class="container">
     <div class="card governance-card">
       <div class="stack">
