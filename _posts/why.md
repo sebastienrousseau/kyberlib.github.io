@@ -7,13 +7,13 @@ keywords: "why kyberlib, post-quantum key exchange, harvest now decrypt later, M
 author: "Sebastien Rousseau"
 date: "2026-12-12"
 news_publication_date: "2026-12-12"
-layout: "page"
+layout: "why"
 language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Why kyberlib"
 headline: "Why kyberlib?"
-lead: "The questions a decision-maker asks about post-quantum key exchange, answered in plain English with every claim linked to its evidence."
+lead: "Quantum computers will break the key exchange that protects today’s traffic, and data recorded now can be read then. kyberlib is the standard fix, free, in Rust, with every claim checkable."
 nav_banks: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
@@ -68,119 +68,102 @@ nav_performance_desc: "Measured timings and the constant-time check."
 form_origin: "https://formspree.io"
 product_version: "0.0.25"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-photo_credits: "Photographs: quantum-computer renders by <a href=\"https://unsplash.com/photos/V70-ng4FuiA\">Galina Nelyubova</a> (Unsplash+ License); silicon wafer by <a href=\"https://unsplash.com/photos/qOx9KsvpqcM\">Laura Ockel</a>, glass chip by <a href=\"https://unsplash.com/photos/IQi4jAlVeOI\">A Chosen Soul</a> and desert dune by <a href=\"https://unsplash.com/photos/6KQETG8J-zI\">Daniel Olah</a> (Unsplash License); signal artwork by Sebastien Rousseau. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
+photo_credits: "Photographs: silicon wafer by <a href=\"https://unsplash.com/photos/qOx9KsvpqcM\">Laura Ockel</a> (Unsplash License); quantum computer room, circuit board, London and the Commercialising Quantum Global stage by Sebastien Rousseau. <a href=\"/made-with-ssg/#image-credits\">Image credits</a>."
 og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-why-0.0.25.png"
 breadcrumb_name: "Why kyberlib"
+photo: "https://cloudcdn.pro/kyberlib/v1/images/quantum-room-rousseau"
+photo_alt: "A quantum computer’s gold dilution refrigerator suspended in a dark, mirrored room"
+stat_1_value: "180 / 180"
+stat_1_label: "NIST ACVP test vectors pass"
+stat_2_value: "2031"
+stat_2_label: "UK target for the highest-priority migrations"
+stat_3_value: "3"
+stat_3_label: "ML-KEM parameter sets behind one API"
+stat_4_value: "Free"
+stat_4_label: "Apache-2.0 or MIT, no account, no telemetry"
+row_1_photo: "https://cloudcdn.pro/kyberlib/v1/images/circuit-rousseau"
+row_1_alt: "A processor on a circuit board, lit amber, with points of light scattered across the board like a city at night"
+row_1_eyebrow: "The risk"
+row_1_heading: "Harvest now, decrypt later."
+row_1_body: "<p>Most encrypted traffic agrees its keys with RSA or elliptic-curve key exchange. A large enough quantum computer would break both. None exists yet, but an attacker can record traffic today and decrypt it once one does.</p><p>So data that must stay confidential for years, such as payment records, contracts and customer data, is already at risk. Regulators now treat this as a present risk, not a future one.</p>"
+row_2_photo: "https://cloudcdn.pro/kyberlib/v1/images/london-rousseau"
+row_2_alt: "An aerial view of London at sunset, the Thames winding past Westminster"
+row_2_eyebrow: "Why now"
+row_2_heading: "The deadlines are set."
+row_2_body: "<p>NIST published ML-KEM as <a href=\"https://csrc.nist.gov/pubs/fips/203/final\">FIPS 203</a> in August 2024. Governments have since set dates.</p><ul class=\"date-list\"><li><strong>2028</strong><span>UK: discovery and a migration plan (<a href=\"https://www.ncsc.gov.uk/guidance/pqc-migration-timelines\">NCSC</a>)</span></li><li><strong>2030</strong><span>EU: critical infrastructure moved (<a href=\"https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography\">EU roadmap</a>)</span></li><li><strong>2031</strong><span>UK: highest-priority migrations done</span></li><li><strong>2035</strong><span>UK: migration complete</span></li></ul><p>Migrations of this size take years, which is why the plans start now.</p>"
+row_3_photo: "https://cloudcdn.pro/kyberlib/v1/images/wafer-ockel"
+row_3_alt: "A silicon wafer of identical chips reflecting violet and blue light"
+row_3_eyebrow: "What kyberlib does"
+row_3_heading: "Standard ML-KEM, built to be checked."
+row_3_body: "<p>kyberlib lets a Rust program agree a shared secret that a quantum computer cannot recover.</p><ul class=\"check-list\"><li>ML-KEM-512, -768 and -1024 behind one <a href=\"/guide/\">typed API</a></li><li>All 180 NIST ACVP vectors pass on <a href=\"/features/#nist-acvp-conformance\">every change</a></li><li>No unsafe code in the core and <a href=\"/security/#which-functions-are-constant-time\">no division on secrets</a></li><li>Servers, embedded targets without <code>std</code>, and browsers through <code>kyberlib-wasm</code></li><li>A <code>fips</code> feature that runs ML-KEM inside the AWS-LC FIPS module</li><li>RFC 10024 hybrid TLS groups in <code>kyberlib-hybrid</code>, unpublished until the audit</li></ul>"
+safe_eyebrow: "Is it safe?"
+safe_heading: "Judge the evidence, not the claim."
+safe_lead: "Where kyberlib stands today, including what it does not have yet."
+people_photo: "https://cloudcdn.pro/kyberlib/v1/images/summit-rousseau"
+people_alt: "A conference stage lit in blue and violet, with rows of chairs before a session"
+people_caption: "Economist Impact’s Commercialising Quantum Global 2026, London. Photograph: Sebastien Rousseau."
+people_eyebrow: "Who is behind it"
+people_heading: "Built by someone working on the payments migration."
+people_body: "<p>kyberlib’s maintainer, <a href=\"https://sebastienrousseau.com/\">Sebastien Rousseau</a>, is a member of the <a href=\"https://emergingpaymentsasia.org/\">Emerging Payments Association Asia</a> (EPAA) Quantum-Safe Working Group. Its papers set out the threat to payment rails and what readiness requires now: an accountable executive, a limited first assessment and one payment flow traced end to end.</p><p>kyberlib is where that work becomes code: the key-establishment primitive a payments migration needs.</p>"
+paper_1_href: "https://emergingpaymentsasia.org/wp-content/uploads/2026/11/Quantum-Safe-Payments-Why-the-Payments-Industry-Must-Act-Now-updated.pdf"
+paper_1_tag: "EPAA white paper · September 2025 · PDF"
+paper_1_title: "Quantum-Safe Payments: Why the Payments Industry Must Act Now"
+paper_2_href: "https://emergingpaymentsasia.org/wp-content/uploads/2026/11/From-Awareness-to-Action-What-Quantum-Safe-Readiness-Requires-Now.pdf"
+paper_2_tag: "EPAA · November 2026 · PDF"
+paper_2_title: "From Awareness to Action: What Quantum-Safe Readiness Requires Now"
+reading_eyebrow: "Further reading"
+reading_heading: "Research behind the code."
+reading_lead: "Post-quantum analysis for banks and payment teams by kyberlib’s maintainer."
+reading_more: "Every article is on <a href=\"https://sebastienrousseau.com/articles/\">sebastienrousseau.com</a>, and the post-quantum ones are collected in <a href=\"https://news.bankingonquantum.com/\">Banking On Quantum</a>."
+next_heading: "Start with one key exchange."
+next_lead: "Ten lines of Rust, or the evidence pack for your review team."
+reading_1_tag: "Regulation"
+reading_1_title: "Quantum Risk Is a Programme, Not an Algorithm Swap, Say UK Regulators"
+reading_1_date: "November 2026"
+reading_1_href: "https://sebastienrousseau.com/2026-11-27-uk-regulators-quantum-risk-programme/"
+reading_2_tag: "Standards"
+reading_2_title: "Moving Off Quantum-Vulnerable Signatures: What NIST IR 8547 Says"
+reading_2_date: "November 2026"
+reading_2_href: "https://sebastienrousseau.com/2026-11-19-nist-ir-8547-quantum-vulnerable-signatures/"
+reading_3_tag: "The threat"
+reading_3_title: "Shor on Cat Qubits: RSA-2048 in 1.25 Hours on 611,000 Qubits"
+reading_3_date: "November 2026"
+reading_3_href: "https://sebastienrousseau.com/2026-11-25-shor-rsa-2048-cat-qubits/"
+reading_4_tag: "Standards"
+reading_4_title: "Composite ML-DSA: A Post-Quantum Hybrid as One Atomic Algorithm"
+reading_4_date: "November 2026"
+reading_4_href: "https://sebastienrousseau.com/2026-11-23-composite-ml-dsa-rfc-10073/"
+reading_5_tag: "EPAA"
+reading_5_title: "From Awareness to Action: What Quantum-Safe Readiness Requires Now"
+reading_5_date: "November 2026"
+reading_5_href: "https://sebastienrousseau.com/2026-11-16-quantum-safe-readiness-epaa/"
+reading_6_tag: "Banks"
+reading_6_title: "You Cannot Migrate What You Cannot Enumerate: The Cryptographic Bill of Materials"
+reading_6_date: "July 2026"
+reading_6_href: "https://sebastienrousseau.com/2026-07-28-cryptographic-bill-of-materials-cbom-discovery-banks-2026/"
+reading_7_tag: "kyberlib"
+reading_7_title: "KyberLib and the Post-Quantum Banking Migration in 2026: From Standards to Code"
+reading_7_date: "June 2026"
+reading_7_href: "https://sebastienrousseau.com/2026-06-12-kyberlib-post-quantum-banking-migration-standards-code-2026/"
+reading_8_tag: "kyberlib"
+reading_8_title: "Quantum Dawn for CIB: From KyberLib to a Quantum-Resilient Payments Stack"
+reading_8_date: "June 2026"
+reading_8_href: "https://sebastienrousseau.com/2026-06-25-quantum-dawn-cib-kyberlib-quantum-resilient-payments-stack-2026/"
+reading_9_tag: "The threat"
+reading_9_title: "Quantum Thresholds Are Moving: 10,000-Qubit Shor Risk"
+reading_9_date: "April 2026"
+reading_9_href: "https://sebastienrousseau.com/2026-04-11-quantum-thresholds-are-moving-again/"
 ---
 
-## What is the risk?
-
-Most encrypted traffic today agrees its keys with RSA or elliptic-curve
-key exchange. A large enough quantum computer would break both. Nobody has
-built one yet, but an attacker can record encrypted traffic now and decrypt
-it later, so data that must stay confidential for years is already at risk.
-This is called "harvest now, decrypt later".
-
-## Why act now?
-
-NIST published ML-KEM, the post-quantum key-encapsulation standard, as
-[FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) in August 2024.
-Governments have since set dates: the UK NCSC's
-[migration timelines](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines)
-run to 2028 for discovery and planning, 2031 for the highest-priority
-migrations and 2035 for the rest, and the EU's
-[coordinated roadmap](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography)
-asks for critical infrastructure to move by the end of 2030. Migrations of
-this size take years, which is why the plans start now.
-
-## What does kyberlib do about it?
-
-kyberlib implements ML-KEM in Rust, so a Rust program can agree a shared
-secret that a quantum computer cannot recover.
-
-- All three parameter sets, ML-KEM-512, -768 and -1024, behind one
-  [typed API](/guide/).
-- All 180 NIST ACVP test vectors pass, in CI on every change
-  ([features](/features/#nist-acvp-conformance)).
-- No unsafe code in the core crate, and no division on secret values
-  ([security](/security/#which-functions-are-constant-time)).
-- Runs on servers, embedded targets without the standard library, and in
-  browsers through `kyberlib-wasm`.
-- A `fips` feature keeps the same API and runs ML-KEM inside the AWS-LC
-  FIPS module, for workloads that must use a validated module.
-- Hybrid TLS groups from RFC 10024, such as X25519MLKEM768, in the
-  `kyberlib-hybrid` crate, unpublished until the third-party audit.
-
-## What does it cost?
-
-Nothing. kyberlib is free and open source under the Apache License 2.0 or
-the MIT licence, at your option. There is no paid tier, no account and no
-telemetry; it runs inside your own process.
-
-## Is it safe?
-
-Read the evidence and judge for yourself; here is where it stands.
-
-- kyberlib is pre-1.0 and **has not had a third-party audit**. Version 1.0
-  will not be tagged until one is complete and its findings are fixed.
-- It is **not FIPS 140-3 validated**; a pure-Rust crate cannot be on its
-  own. The `fips` feature is the route where validation is required.
-- Every release is signed, with build provenance and bills of materials you
-  can [verify yourself](/for-banks/#evidence).
-- Security problems are fixed in the open:
-  [published advisories](https://github.com/sebastienrousseau/kyberlib/security/advisories)
+- **No third-party audit yet.** kyberlib is pre-1.0, and 1.0 will not be
+  tagged until an audit is complete and its findings are fixed.
+- **Not FIPS 140-3 validated.** A pure-Rust crate cannot be on its own; the
+  `fips` feature is the route where a validated module is required.
+- **Signed, traceable releases.** Every release carries a signature, build
+  provenance and bills of materials that you can
+  [verify yourself](/for-banks/#evidence).
+- **Problems fixed in the open.**
+  [Published advisories](https://github.com/sebastienrousseau/kyberlib/security/advisories)
   record what was found and which release fixed it. Run 0.0.19 or later.
-
-## Who is behind it?
-
-kyberlib's maintainer, [Sebastien Rousseau](https://sebastienrousseau.com/), is a member of the
-[Emerging Payments Association Asia](https://emergingpaymentsasia.org/)
-(EPAA) Quantum-Safe Working Group. The EPAA's white paper
-[Quantum-Safe Payments: Why the Payments Industry Must Act Now](https://emergingpaymentsasia.org/wp-content/uploads/2026/11/Quantum-Safe-Payments-Why-the-Payments-Industry-Must-Act-Now-updated.pdf)
-(September 2025, PDF) sets out the structural threat to payment rails, and
-its follow-up
-[From Awareness to Action: What Quantum-Safe Readiness Requires Now](https://emergingpaymentsasia.org/wp-content/uploads/2026/11/From-Awareness-to-Action-What-Quantum-Safe-Readiness-Requires-Now.pdf)
-(November 2026, PDF) sets out what readiness requires: an accountable
-executive, a limited first assessment and one payment flow traced end to
-end. Summaries of both are on his site:
-[the white paper](https://sebastienrousseau.com/2025-09-01-quantum-safe-payments-epaa/) and
-[From Awareness to Action](https://sebastienrousseau.com/2026-11-16-quantum-safe-readiness-epaa/).
-
-kyberlib is where that work becomes code: the key-establishment primitive a
-payments migration needs, built to be checked rather than trusted.
-
-## What is the next step?
-
-- Developers: [add the crate and run a first key exchange](/getting-started/).
-- Security, risk and procurement teams: [the evidence for a review](/for-banks/).
-- Everyone: the [FAQ](/faqs/), including
-  [when a different library fits better](/faqs/#when-should-i-use-a-different-library).
-
-## Further reading
-
-Post-quantum research and analysis by kyberlib's maintainer.
-
-**Payments and regulation**
-
-- [Quantum Risk Is a Programme, Not an Algorithm Swap, Say UK Regulators](https://sebastienrousseau.com/2026-11-27-uk-regulators-quantum-risk-programme/) (November 2026)
-- [You Cannot Migrate What You Cannot Enumerate: the cryptographic bill of materials banks need](https://sebastienrousseau.com/2026-07-28-cryptographic-bill-of-materials-cbom-discovery-banks-2026/) (July 2026)
-- [Quantum-Safe Payments: Why the Industry Must Act Now](https://sebastienrousseau.com/2025-09-01-quantum-safe-payments-epaa/) (EPAA, September 2025)
-- [From Awareness to Action: What Quantum-Safe Readiness Requires Now](https://sebastienrousseau.com/2026-11-16-quantum-safe-readiness-epaa/) (EPAA, November 2026)
-
-**Standards and the quantum threat**
-
-- [Moving Off Quantum-Vulnerable Signatures: What NIST IR 8547 Says](https://sebastienrousseau.com/2026-11-19-nist-ir-8547-quantum-vulnerable-signatures/) (November 2026)
-- [Composite ML-DSA: A Post-Quantum Hybrid as One Atomic Algorithm](https://sebastienrousseau.com/2026-11-23-composite-ml-dsa-rfc-10073/) (November 2026)
-- [Shor on Cat Qubits: RSA-2048 in 1.25 Hours on 611,000 Qubits](https://sebastienrousseau.com/2026-11-25-shor-rsa-2048-cat-qubits/) (November 2026)
-- [Quantum Thresholds Are Moving: 10,000-Qubit Shor Risk](https://sebastienrousseau.com/2026-04-11-quantum-thresholds-are-moving-again/) (April 2026)
-- [Quantum Lattice Crypto: Bug in Chen's LWE Attack](https://sebastienrousseau.com/2024-04-22-bug-discovered-in-quantum-algorithm-for-lattice-based-crypto/) (April 2024), on the claimed quantum attack on the lattice problems ML-KEM rests on
-
-**About kyberlib**
-
-- [KyberLib and the Post-Quantum Banking Migration in 2026: From Standards to Code](https://sebastienrousseau.com/2026-06-12-kyberlib-post-quantum-banking-migration-standards-code-2026/) (June 2026)
-- [Quantum Dawn for CIB: From KyberLib to a Quantum-Resilient Payments Stack](https://sebastienrousseau.com/2026-06-25-quantum-dawn-cib-kyberlib-quantum-resilient-payments-stack-2026/) (June 2026)
-- [KyberLib: Rust CRYSTALS-Kyber for Post-Quantum](https://sebastienrousseau.com/2023-11-28-kyberlib-a-rust-powered-shield-against-quantum-threats/) (November 2023, the launch post, written for CRYSTALS-Kyber Round 3 before the move to FIPS 203)
-
-Every article is on [sebastienrousseau.com/articles](https://sebastienrousseau.com/articles/), and the
-post-quantum ones are also collected in the
-[Banking On Quantum](https://news.bankingonquantum.com/) publication.
+- **Free, with nothing to sign up for.** Apache-2.0 or MIT, at your option;
+  it runs inside your own process and sends nothing anywhere.

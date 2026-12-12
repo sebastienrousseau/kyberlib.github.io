@@ -54,6 +54,10 @@ library's, and the build fails unless `VERSION`, every page's
 - New "Why kyberlib?" page (`/why/`), first in the For banks menu and
   in the footer: the quantum risk, why act now, what kyberlib does, what
   it costs, how safe it is today, who is behind it, and further reading.
+- The Why page has its own layout: a dark hero with a quantum-computer
+  photograph, a four-figure stat band, photo-and-text rows for the risk,
+  the deadlines and what kyberlib does, safety cards, a "who is behind
+  it" band with the EPAA papers, and nine article cards.
 - The maintainer's post-quantum work is linked where reviewers look: his
   membership of the EPAA Quantum-Safe Working Group and its two papers
   (on the Why, For banks and About pages and a new "Research behind the

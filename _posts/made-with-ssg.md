@@ -102,13 +102,18 @@ The photographs come from [Unsplash](https://unsplash.com/). The two
 quantum-computer renders are Unsplash+ images, used under the
 [Unsplash+ License](https://unsplash.com/plus/license); the others are used
 under the [Unsplash License](https://unsplash.com/license). The signal
-artwork is the maintainer's own.
+artwork, the images on the Why page and the photograph of the
+Commercialising Quantum Global stage are the maintainer's own.
 
 | Photograph | Author | Used on |
 | :--- | :--- | :--- |
 | [Quantum computer processor with metallic wiring](https://unsplash.com/photos/V70-ng4FuiA) | Galina Nelyubova for Unsplash+ | Home page |
 | [Quantum computer processor with copper rings](https://unsplash.com/photos/7ej8VWfwFsg) | Galina Nelyubova for Unsplash+ | Getting started |
-| [Silicon wafer](https://unsplash.com/photos/qOx9KsvpqcM) | Laura Ockel | Features |
+| [Silicon wafer](https://unsplash.com/photos/qOx9KsvpqcM) | Laura Ockel | Features, Why kyberlib |
 | [Glass processor render](https://unsplash.com/photos/IQi4jAlVeOI) | A Chosen Soul | Security, home page |
 | [Desert dune at night](https://unsplash.com/photos/6KQETG8J-zI) | Daniel Olah | Home page |
 | Blue signal waveforms | Sebastien Rousseau | Benchmarks, home page |
+| Quantum computer room | Sebastien Rousseau | Why kyberlib |
+| Circuit board at night | Sebastien Rousseau | Why kyberlib |
+| Aerial view of London | Sebastien Rousseau | Why kyberlib |
+| Commercialising Quantum Global 2026 stage, London | Sebastien Rousseau | Why kyberlib |
