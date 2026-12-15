@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Changelog: kyberlib releases up to 0.0.23 | kyberlib"
-description: "What changed in kyberlib's recent releases, from the move to FIPS 203 ML-KEM in 0.0.7 to 0.0.23, with links to the full changelog."
+title: "kyberlib changelog: every release from 0.0.6 to 0.0.25"
+description: "What changed in each kyberlib release, from CRYSTALS-Kyber Round 3 in 0.0.6 to FIPS 203 ML-KEM and the strict FIPS decapsulation of 0.0.25."
 keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.23, kyberlib 0.0.22, kyberlib 0.0.7"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -12,11 +12,12 @@ language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Changelog"
-headline: "kyberlib releases up to 7 December 2026"
+headline: "kyberlib releases, 0.0.6 to 0.0.25"
 lead: "The releases since 0.0.6, summarised from the project's CHANGELOG.md. 0.0.8 has no recorded changes, and 0.0.12 to 0.0.16 were not published to crates.io: 0.0.17 ships their changes. Every version has a GitHub release."
+banks_menu: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -27,7 +28,7 @@ api_docs_url: "https://docs.rs/kyberlib"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
 author_url: "https://sebastienrousseau.com/"
-author_same_as: "[\"https://github.com/sebastienrousseau\"]"
+author_same_as: "[\"https://github.com/sebastienrousseau\", \"https://orcid.org/0009-0005-1434-284X\", \"https://www.linkedin.com/in/sebastienrousseau/\", \"https://medium.com/@BankingOnQuantum\", \"https://x.com/wwdseb\"]"
 footer_feature_1_anchor: "fips-203-ml-kem"
 footer_feature_1_label: "FIPS 203 ML-KEM"
 footer_feature_2_anchor: "nist-acvp-conformance"
@@ -43,7 +44,7 @@ footer_feature_6_label: "Signed releases"
 api_docs_label: "API reference on docs.rs"
 package_label: "kyberlib on crates.io"
 repo_label: "Source on GitHub"
-copyright_year: "2026"
+copyright_year: "2023–2026"
 copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "kyberlib is free software under the Apache License 2.0 or the MIT licence, at your option."
@@ -64,16 +65,88 @@ nav_start_desc: "Add the crate and run a first key exchange."
 nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
+nav_security_1_anchor: "how-do-i-report-a-vulnerability"
+nav_security_1_title: "Report a vulnerability"
+nav_security_1_desc: "Privately, through GitHub's Security tab."
+nav_security_2_anchor: "what-does-kyberlib-defend-against"
+nav_security_2_title: "Threat model"
+nav_security_2_desc: "What the library defends against, and what it leaves to you."
+nav_security_3_anchor: "which-functions-are-constant-time"
+nav_security_3_title: "Constant-time claims"
+nav_security_3_desc: "Each claim labelled as measured or reviewed."
+nav_security_4_anchor: "verifying-a-release"
+nav_security_4_title: "Verify a release"
+nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
+nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
+nav_benchmarks_1_title: "ML-KEM-768 timings"
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_2_anchor: "what-machine-was-that"
+nav_benchmarks_2_title: "Test machine"
+nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
+nav_benchmarks_3_anchor: "is-decapsulation-constant-time"
+nav_benchmarks_3_title: "Constant-time check"
+nav_benchmarks_3_desc: "dudect timing tests and the release gate."
+nav_benchmarks_4_anchor: "how-do-i-reproduce-them"
+nav_benchmarks_4_title: "Reproduce the numbers"
+nav_benchmarks_4_desc: "The commands to run from a clone."
+nav_faq_1_anchor: "which-parameter-set-should-i-use"
+nav_faq_1_title: "Which parameter set?"
+nav_faq_1_desc: "ML-KEM-768 for most uses, and when to pick 512 or 1024."
+nav_faq_2_anchor: "is-kyberlib-fips-140-3-validated"
+nav_faq_2_title: "FIPS 140-3 status"
+nav_faq_2_desc: "What ACVP conformance does and does not mean."
+nav_faq_3_anchor: "does-it-support-hybrid-key-exchange-for-tls"
+nav_faq_3_title: "Hybrid TLS"
+nav_faq_3_desc: "X25519MLKEM768 and the other RFC 10024 groups."
+nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
+nav_faq_4_title: "Cost and licence"
+nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-changelog-0.0.25.png"
+breadcrumb_name: "Changelog"
 ---
+## 0.0.25, 12 December 2026
+
+- **Strict FIPS decapsulation.** `try_decapsulate` on `MlKem512DecapKey`,
+  `MlKem768DecapKey` and `MlKem1024DecapKey`, and
+  `kyberlib::fips::try_decapsulate::<P>` on raw bytes, never fall back to
+  the pure-Rust code. With the `fips` feature, a key the AWS-LC module
+  rejects or a failure inside it is returned as `InvalidKey`,
+  `Decapsulation` or `InvalidLength`; a tampered ciphertext of the right
+  size still gets FIPS 203 implicit rejection. Without `fips`,
+  `try_decapsulate` always returns `Ok`. The infallible `decapsulate` keeps
+  its fallback.
+- **kyberlib-hybrid follows RFC 10024.** The X25519MLKEM768,
+  SecP256r1MLKEM768 and SecP384r1MLKEM1024 clients decapsulate through the
+  strict path, and a client-side ML-KEM failure is always
+  `KyberLibError::Decapsulation` (`internal_error`), never the `InvalidKey`
+  a bad peer share returns (`illegal_parameter`). The crate stays
+  unpublished until the audit.
+- **The release CBOM is valid CycloneDX 1.6**, with one cryptographic asset
+  per parameter set, and the release workflow validates it.
+- A full dudect run on this release passes (largest |t| 2.70 against the
+  4.5 gate), and every benchmarked operation is within 1.5% of 0.0.24.
+- Dependencies: 45 lockfile updates covered by imported cargo-vet audits,
+  among them aws-lc-rs 1.20.0 and serde 1.0.230 in place of the yanked
+  1.0.229; criterion 0.8.2 for the benchmarks.
+
+## 0.0.24, 8 December 2026
+
+No change to the library: `crates/kyberlib/src` is the same as in 0.0.23.
+
+- Releases attach CycloneDX SBOMs for the crates on crates.io only,
+  `kyberlib` and `kyberlib-wasm`, and fail if either is missing.
+- The full Miri sweep, big-endian included, passed on the 0.0.23 release
+  commit.
+
 ## 0.0.23, 7 December 2026
 
 - Security: `kyberlib-hybrid` moves to x25519-dalek 3.0 with a
   curve25519-dalek floor of 5.1.0 (RUSTSEC-2026-0620), and the
   workspace's serde_json floor is 1.0.157 (RUSTSEC-2026-0649 and
-  RUSTSEC-2026-0650; a dev-dependency only). The advisory for the
-  secret-dependent branches fixed in 0.0.19 is published as
-  GHSA-h7mh-pvcw-w44r.
+  RUSTSEC-2026-0650; a dev-dependency only).
 - A Valgrind memcheck job tracks secret RNG output through key
   generation, encapsulation and decapsulation at every optimisation
   level.
@@ -125,7 +198,9 @@ form_origin: "https://formspree.io"
 - `SharedSecret` compares in constant time, through the same `verify`
   routine decapsulation uses, instead of a slice comparison that can stop
   at the first differing byte.
-- The secret masks in `poly_frommsg`, `cmov` and `verify` pass through a
+- **Security:** in 0.0.18 and earlier, the compiler could turn the secret
+  masks in `poly_frommsg`, `cmov` and `verify` into secret-dependent branches
+  or memory accesses at some optimisation levels. They now pass through a
   `core::hint::black_box` value barrier (the Clangover class of compiler
   issue, CVE-2024-37880), and CI counts the branches in their release
   assembly on x86-64 and AArch64.

@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Privacy: what kyberlib.com collects | kyberlib"
-description: "What happens to your data on kyberlib.com: hosting on GitHub Pages, the contact form, and the theme preference stored in your browser."
+title: "Privacy on kyberlib.com: no cookies, no analytics, one form"
+description: "What the kyberlib.com website stores and who processes it: no cookies or analytics, theme and motion choices kept in your browser, and the contact form."
 keywords: "kyberlib privacy, kyberlib.com privacy policy"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -14,9 +14,10 @@ changefreq: "monthly"
 eyebrow: "Privacy"
 headline: "What this site collects"
 lead: "Very little, and nothing that identifies you unless you send a message."
+banks_menu: "true"
 brand_name: "kyberlib"
 brand_id: "kyberlib"
-logo_url: "/logo.svg"
+logo_url: "https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg"
 product_description: "Pure-Rust implementation of FIPS 203 ML-KEM (ML-KEM-512, ML-KEM-768 and ML-KEM-1024), the post-quantum key-encapsulation mechanism standardised from CRYSTALS-Kyber."
 product_os: "Linux, macOS, Windows"
 product_language: "Rust"
@@ -27,7 +28,7 @@ api_docs_url: "https://docs.rs/kyberlib"
 author_type: "Person"
 author_name: "Sebastien Rousseau"
 author_url: "https://sebastienrousseau.com/"
-author_same_as: "[\"https://github.com/sebastienrousseau\"]"
+author_same_as: "[\"https://github.com/sebastienrousseau\", \"https://orcid.org/0009-0005-1434-284X\", \"https://www.linkedin.com/in/sebastienrousseau/\", \"https://medium.com/@BankingOnQuantum\", \"https://x.com/wwdseb\"]"
 footer_feature_1_anchor: "fips-203-ml-kem"
 footer_feature_1_label: "FIPS 203 ML-KEM"
 footer_feature_2_anchor: "nist-acvp-conformance"
@@ -43,7 +44,7 @@ footer_feature_6_label: "Signed releases"
 api_docs_label: "API reference on docs.rs"
 package_label: "kyberlib on crates.io"
 repo_label: "Source on GitHub"
-copyright_year: "2026"
+copyright_year: "2023–2026"
 copyright_url: "https://sebastienrousseau.com/"
 copyright_holder: "Sebastien Rousseau"
 licence_note: "kyberlib is free software under the Apache License 2.0 or the MIT licence, at your option."
@@ -64,19 +65,59 @@ nav_start_desc: "Add the crate and run a first key exchange."
 nav_guide_desc: "Types, parameter sets and Cargo features."
 nav_migration_desc: "From kyberlib 0.0.6 and other ML-KEM crates."
 nav_performance_desc: "Measured timings and the constant-time check."
+nav_security_1_anchor: "how-do-i-report-a-vulnerability"
+nav_security_1_title: "Report a vulnerability"
+nav_security_1_desc: "Privately, through GitHub's Security tab."
+nav_security_2_anchor: "what-does-kyberlib-defend-against"
+nav_security_2_title: "Threat model"
+nav_security_2_desc: "What the library defends against, and what it leaves to you."
+nav_security_3_anchor: "which-functions-are-constant-time"
+nav_security_3_title: "Constant-time claims"
+nav_security_3_desc: "Each claim labelled as measured or reviewed."
+nav_security_4_anchor: "verifying-a-release"
+nav_security_4_title: "Verify a release"
+nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
+nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
+nav_benchmarks_1_title: "ML-KEM-768 timings"
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_2_anchor: "what-machine-was-that"
+nav_benchmarks_2_title: "Test machine"
+nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
+nav_benchmarks_3_anchor: "is-decapsulation-constant-time"
+nav_benchmarks_3_title: "Constant-time check"
+nav_benchmarks_3_desc: "dudect timing tests and the release gate."
+nav_benchmarks_4_anchor: "how-do-i-reproduce-them"
+nav_benchmarks_4_title: "Reproduce the numbers"
+nav_benchmarks_4_desc: "The commands to run from a clone."
+nav_faq_1_anchor: "which-parameter-set-should-i-use"
+nav_faq_1_title: "Which parameter set?"
+nav_faq_1_desc: "ML-KEM-768 for most uses, and when to pick 512 or 1024."
+nav_faq_2_anchor: "is-kyberlib-fips-140-3-validated"
+nav_faq_2_title: "FIPS 140-3 status"
+nav_faq_2_desc: "What ACVP conformance does and does not mean."
+nav_faq_3_anchor: "does-it-support-hybrid-key-exchange-for-tls"
+nav_faq_3_title: "Hybrid TLS"
+nav_faq_3_desc: "X25519MLKEM768 and the other RFC 10024 groups."
+nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
+nav_faq_4_title: "Cost and licence"
+nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
+product_version: "0.0.25"
+footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-privacy-0.0.25.png"
+breadcrumb_name: "Privacy"
 ---
 ## What does the site itself store?
 
-Only your choice of light, dark or system theme, saved in your browser's
-local storage so the next page uses it. The site sets no cookies and runs no
-analytics.
+Two choices you make, saved in your browser's local storage so the next page
+uses them: light, dark or system theme, and whether to reduce motion. The
+site sets no cookies and runs no analytics.
 
 ## Who hosts it?
 
-The site is served by GitHub Pages, which processes the technical data any
-web request carries, such as your IP address, under GitHub's own privacy
-policy.
+The pages are served by Cloudflare Workers, and the images by cloudcdn.pro,
+also on Cloudflare. Cloudflare processes the technical data any web request
+carries, such as your IP address, under its own privacy policy.
 
 ## What happens to a message I send?
 

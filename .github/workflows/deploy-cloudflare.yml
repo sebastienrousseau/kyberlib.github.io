@@ -80,3 +80,19 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: ${{ env.WRANGLER_VERSION }}
           command: deploy --env=production
+
+      # IndexNow tells Bing (and through it ChatGPT search and Copilot),
+      # Yandex, Seznam and Naver which pages changed, so they recrawl in
+      # minutes. The key is public by design: it is served at /fba7225ed7ec43c6045af5854098fb94.txt.
+      # A failed ping never fails the deploy.
+      - name: Ping IndexNow
+        if: github.ref == 'refs/heads/main'
+        env:
+          INDEXNOW_KEY: "fba7225ed7ec43c6045af5854098fb94"
+        run: |
+          urls=$(grep -o '<loc>[^<]*</loc>' public/sitemap.xml | sed 's#</\?loc>##g' | jq -R . | jq -s -c .)
+          body=$(jq -n -c --arg key "$INDEXNOW_KEY" --argjson urls "$urls" \
+            '{host: "kyberlib.com", key: $key, keyLocation: ("https://kyberlib.com/" + $key + ".txt"), urlList: $urls}')
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body") || code=000
+          echo "IndexNow answered HTTP $code for $(echo "$urls" | jq length) URLs"
