@@ -181,7 +181,9 @@ The full list, release by release, is in
 
 ## From another Rust ML-KEM crate
 
-The repository's migration guide keeps side-by-side snippets for
+Not sure kyberlib is the right destination? The [crate comparison](/compare/)
+says when each one wins. The repository's migration guide keeps side-by-side
+snippets for
 `RustCrypto/ml-kem`, `libcrux-ml-kem`, `pqcrypto-kyber` and `oqs`. The
 kyberlib side is the same in every case:
 
@@ -210,4 +212,5 @@ Points to check when you switch:
 For the exact lines to replace in each library, read
 [docs/MIGRATION.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/MIGRATION.md)
 in the repository, and check the other crate's documentation for its current
-API.
+API. The [API guide](/guide/) lists every type and its size, and
+[getting started](/getting-started/) has a complete program to test against.

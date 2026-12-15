@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "kyberlib for banks: what a post-quantum review needs"
-description: "Free, open source and run inside your own process. The evidence your security, risk and procurement teams ask for about kyberlib, published with every release and checkable without a call."
+description: "Free, open source, run in your own process: the evidence security, risk and procurement teams ask for, published with each release."
 keywords: "kyberlib for banks, post-quantum cryptography banks, ML-KEM risk review, PQC migration, DORA ICT third-party risk, FIPS 203 evidence"
 author: "Sebastien Rousseau"
 date: "2026-12-12"
