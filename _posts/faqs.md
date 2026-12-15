@@ -148,7 +148,7 @@ Only as an experimental preview. [kyberlib-cli](https://github.com/sebastienrous
 
 ## When should I use a different library?
 
-When you need an audited library today (none of the pure-Rust ML-KEM crates has a published third-party audit), a FIPS 140-3 certificate you cannot check coverage for yourself, SIMD speed today (`aws-lc-rs` and `libcrux-ml-kem` have AVX2 and NEON paths), or the hybrid and key-file crates from crates.io. The repository's [comparison](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/COMPARISON.md) says which crate fits each case.
+When you need an audited library today (none of the pure-Rust ML-KEM crates has a published third-party audit), a FIPS 140-3 certificate you cannot check coverage for yourself, SIMD speed today (`aws-lc-rs` and `libcrux-ml-kem` have AVX2 and NEON paths), or the hybrid and key-file crates from crates.io. The [crate comparison](/compare/) says which crate fits each case.
 
 ## What does it cost, and under which licence?
 
