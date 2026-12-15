@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-.PHONY: all build serve screenshot og-cards theme-sync clean help
+.PHONY: all build check-facts serve screenshot og-cards theme-sync clean help
 
 all: build
 
 help:
 	@echo "make build  - build the site into public/ and run every check"
+	@echo "make check-facts - compare VERSION, changelog and MSRV with the latest kyberlib release"
 	@echo "make serve  - build, then serve public/ on http://127.0.0.1:8000"
 	@echo "make screenshot - render build/kyberlib-com-<VERSION>.png for cloudcdn.pro"
 	@echo "make og-cards - render each page's Open Graph card into build/og for cloudcdn.pro"
@@ -24,6 +25,9 @@ build:
 	python3 scripts/prune-output.py public
 	ssg audit -o public -f ssg.toml --skip-network
 	python3 scripts/check-seo.py public https://kyberlib.com
+
+check-facts:
+	python3 scripts/check-facts.py
 
 serve: build
 	python3 -m http.server 8000 --bind 127.0.0.1 --directory public

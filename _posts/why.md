@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Why kyberlib: the quantum risk, why act now, and what it costs"
-description: "Why post-quantum key exchange matters now, what kyberlib does about it, what it costs (nothing) and how safe it is today, in plain English with every claim linked to its evidence."
+title: "Why kyberlib: the quantum risk, why now, and what it costs"
+description: "Why post-quantum key exchange matters now, what kyberlib does, what it costs (nothing) and how safe it is today, each claim linked to evidence."
 keywords: "why kyberlib, post-quantum key exchange, harvest now decrypt later, ML-KEM, FIPS 203, PQC migration"
 author: "Sebastien Rousseau"
 date: "2026-12-12"

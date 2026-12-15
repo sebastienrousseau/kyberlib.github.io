@@ -210,4 +210,5 @@ Points to check when you switch:
 For the exact lines to replace in each library, read
 [docs/MIGRATION.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/MIGRATION.md)
 in the repository, and check the other crate's documentation for its current
-API.
+API. The [API guide](/guide/) lists every type and its size, and
+[getting started](/getting-started/) has a complete program to test against.

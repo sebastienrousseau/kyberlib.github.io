@@ -186,7 +186,9 @@ The 0.0.25 run, 200,000 samples per class on a pinned core:
 The run used a laptop core with boost on, not an isolated host; a rerun on an
 isolated core with boost off is still required before version 1.0. A passing
 dudect run is evidence, not a proof. CI runners are too noisy for this test,
-so it runs on the reference host before each release.
+so it runs on the reference host before each release. The
+[security page](/security/) sets this result beside the other constant-time
+evidence and says what each piece covers.
 
 ## How do I reproduce them?
 
@@ -197,3 +199,6 @@ make bench                # Criterion benchmarks, with an HTML report
 cargo xtask dudect quick  # the constant-time check, 5,000 samples per class
 cargo xtask dudect full   # the release gate, 200,000 samples per class
 ```
+
+New to kyberlib? [Getting started](/getting-started/) runs your first key
+exchange, and the [features page](/features/) says how each claim is tested.
