@@ -1,9 +1,9 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "kyberlib changelog: every release from 0.0.6 to 0.0.26"
+title: "kyberlib changelog: every release from 0.0.6 to 0.0.27"
 description: "What changed in each kyberlib release, from CRYSTALS-Kyber Round 3 in 0.0.6 to FIPS 203 ML-KEM and the SIMD kernels of 0.0.26."
-keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.26, kyberlib 0.0.25, ML-KEM release notes"
+keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.27, kyberlib 0.0.26, ML-KEM release notes"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -12,7 +12,7 @@ language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Changelog"
-headline: "kyberlib releases, 0.0.6 to 0.0.26"
+headline: "kyberlib releases, 0.0.6 to 0.0.27"
 lead: "The releases since 0.0.6, summarised from the project's CHANGELOG.md. 0.0.8 has no recorded changes, and 0.0.12 to 0.0.16 were not published to crates.io: 0.0.17 ships their changes. Every version has a GitHub release."
 banks_menu: "true"
 brand_name: "kyberlib"
@@ -102,11 +102,26 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.26"
+product_version: "0.0.27"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-changelog-0.0.26.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-changelog-0.0.27.png"
 breadcrumb_name: "Changelog"
 ---
+## 0.0.27, 17 December 2026
+
+- **Documentation matches the SIMD release.** The README, the benchmarks
+  notes, the architecture notes, the crate README, the `unsafe` comment
+  in the code and the contribution guide still described 0.0.25: pure
+  Rust, SIMD left to another backend, test vectors not yet on NIST ACVP.
+  They now say where the `kyberlib-simd` kernels are and how the ACVP
+  vectors run. No library code changed.
+- The release regression check compares against 0.0.26, for all
+  seventeen benchmarks.
+- The full dudect run passes on all three tests (largest |t| 2.11
+  against 4.5).
+- `kyberlib-c`, `kyberlib-cli` and the Python and TypeScript SDKs are
+  released at 0.0.27 and build on this release.
+
 ## 0.0.26, 16 December 2026
 
 - **SIMD kernels in `kyberlib-simd`.** A new crate holds all of the

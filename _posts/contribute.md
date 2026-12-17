@@ -102,9 +102,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.26"
+product_version: "0.0.27"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-contribute-0.0.26.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-contribute-0.0.27.png"
 breadcrumb_name: "Contributing"
 ---
 ## Before you write code

@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "kyberlib benchmarks: ML-KEM-768 timings and dudect results"
-description: "Measured ML-KEM-768 timings for kyberlib 0.0.26 on one pinned core, the release regression check, and the dudect constant-time test results."
+description: "Measured ML-KEM-768 timings for kyberlib 0.0.26 and 0.0.27 on one pinned core, the release regression check, and the dudect constant-time test results."
 keywords: "kyberlib benchmark, ML-KEM-768 performance, Rust ML-KEM speed, dudect"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -13,7 +13,7 @@ schema: "page"
 changefreq: "monthly"
 eyebrow: "Performance"
 headline: "ML-KEM-768 timings for kyberlib 0.0.26"
-lead: "Measured on one pinned laptop core for the 0.0.26 release, with the regression check against 0.0.25 and the dudect timing test."
+lead: "Measured on one pinned laptop core for the 0.0.26 release, with the 0.0.27 regression check against 0.0.26 and the dudect timing test."
 nav_docs: "true"
 banks_menu: "true"
 brand_name: "kyberlib"
@@ -103,9 +103,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.26"
+product_version: "0.0.27"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-benchmarks-0.0.26.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-benchmarks-0.0.27.png"
 breadcrumb_name: "Benchmarks"
 photo: "https://cloudcdn.pro/kyberlib/v1/images/chip-corbeel"
 photo_alt: "A processor on a circuit board, tilted inside a glowing orange ring among copper spheres"
@@ -119,6 +119,8 @@ measured for kyberlib 0.0.26 on 16 December 2026 with full Criterion windows
 (100 samples), with the default features: the `kyberlib-simd` AVX2 and
 AVX-512 kernels and the typed keys' cache. Each is the Criterion mean time
 per operation, the centre of the 95% confidence interval; lower is better.
+0.0.27 changed no library code, and its regression check below finds the
+same times within 2%.
 
 | Operation | Typed `KemCore` API | Legacy free functions |
 | :--- | ---: | ---: |
@@ -160,26 +162,18 @@ generation, encapsulation and decapsulation in all three parameter sets. On
 an Apple M1 Pro, with the NEON and SHA-3 kernels and no core pinning, the
 ratio was 0.81 to 1.00. No other crate has been timed on these machines.
 
-## Did 0.0.26 get slower?
+## Did 0.0.27 get slower?
 
 No. Before each release, the previous tag is benchmarked as a baseline on the
 same core, and the release fails if any operation is more than 5% slower with
-its whole 95% confidence interval on the slow side. For 0.0.26 against
-0.0.25 all eight shared benchmarks were faster:
+its whole 95% confidence interval on the slow side. For 0.0.27 against
+0.0.26, all seventeen benchmarks were within the gate, every mean change
+between -1.36% and +1.98%. 0.0.27 changed no library code, so these are
+run-to-run noise, not a speed-up or a slowdown. The full table is in
+[docs/BENCHMARKS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/BENCHMARKS.md).
 
-| Benchmark | Change from 0.0.25 |
-| :--- | ---: |
-| `legacy/keypair` | -28.67% |
-| `legacy/encapsulate` | -49.99% |
-| `legacy/decapsulate/valid` | -53.79% |
-| `legacy/decapsulate/invalid` | -54.03% |
-| `typed/MlKem768::generate` | -70.16% |
-| `typed/EncapKey::encapsulate` | -91.35% |
-| `typed/DecapKey::decapsulate` | -81.38% |
-| `handshake/MlKem768/full` | -82.00% |
-
-The nine per-parameter-set benchmarks new in 0.0.26 had no 0.0.25 baseline;
-0.0.27 is compared against all seventeen.
+For 0.0.26, the release that brought the SIMD kernels, all eight benchmarks
+shared with 0.0.25 were faster, by 28.67% to 91.35%.
 
 ## Is decapsulation constant time?
 
@@ -188,15 +182,15 @@ distributions (Reparaz, Balasch and Verbauwhede, eprint 2016/1123). The
 release gate fails when the largest |t| reaches 4.5, and each release's full
 run is committed under
 [docs/audits/dudect](https://github.com/sebastienrousseau/kyberlib/tree/main/docs/audits/dudect).
-The 0.0.26 run, at least 200,000 samples per class on a pinned core:
+The 0.0.27 run, at least 200,000 samples per class on a pinned core:
 
 | Test | Largest \|t\| | Result |
 | :--- | ---: | :--- |
-| Decapsulation with real key pairs | 1.48 | Pass |
-| Valid against invalid ciphertexts | 2.59 | Pass |
-| Valid against invalid ciphertexts, typed keys (cache and SIMD) | 1.87 | Pass |
+| Decapsulation with real key pairs | 1.44 | Pass |
+| Valid against invalid ciphertexts | 1.70 | Pass |
+| Valid against invalid ciphertexts, typed keys (cache and SIMD) | 2.11 | Pass |
 
-The third test is new in 0.0.26: it measures the path most callers now take.
+The third test, added in 0.0.26, measures the path most callers now take.
 A separate full run of the aarch64 kernels on an Apple M1 Pro also passes
 (largest |t| 2.52, not pinned). The runs used a laptop core with boost on,
 not an isolated host; a rerun on an isolated core with boost off is still
