@@ -80,7 +80,7 @@ nav_security_4_title: "Verify a release"
 nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
 nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
 nav_benchmarks_1_title: "ML-KEM-768 timings"
-nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.26."
 nav_benchmarks_2_anchor: "what-machine-was-that"
 nav_benchmarks_2_title: "Test machine"
 nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
@@ -103,9 +103,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.25"
+product_version: "0.0.26"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-security-0.0.25.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-security-0.0.26.png"
 breadcrumb_name: "Security"
 photo: "https://cloudcdn.pro/kyberlib/v1/images/chip-chosen-soul"
 photo_alt: "A glass processor glowing blue on a dark grid of circuitry, rendered in 3D"
@@ -158,7 +158,7 @@ is a proof.
 
 | Claim | Evidence | Label |
 | :--- | :--- | :--- |
-| `decapsulate`: implicit rejection, in the secret key and the ciphertext | The 0.0.25 dudect run (200,000 samples per class, largest \|t\| 2.70 against a 4.5 gate, on a pinned laptop core, not an isolated host) and the CT assembly check | Measured |
+| `decapsulate`: implicit rejection, in the secret key and the ciphertext | The 0.0.26 dudect run (at least 200,000 samples per class, largest \|t\| 2.59 against a 4.5 gate, on a pinned laptop core, not an isolated host) and the CT assembly check | Measured |
 | `encapsulate`, in the public key | The KyberSlash source review ([ADR 0003](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0003-kyberslash-audit.md)) and `scripts/kyberslash-guard.sh` in CI | Reviewed |
 | `verify`, `cmov`, `poly_frommsg`: no secret-dependent branches | A CI branch count in their x86-64 and AArch64 release assembly, and a Valgrind memcheck job over key generation, encapsulation and decapsulation at opt-levels 0, 1, 2, 3, s and z | Reviewed |
 | Equality on every secret type | `ct_eq` through `verify`; CI fails if a secret type derives or hand-writes `PartialEq` | Reviewed |
@@ -172,7 +172,7 @@ earlier, the compiler could turn the masks in `poly_frommsg`, `cmov` and
 `verify` into secret-dependent branches or memory accesses at some
 optimisation levels. 0.0.19 fixed it with value barriers, and the assembly
 and Valgrind checks above keep it fixed. Run 0.0.19 or later; only the latest
-release, 0.0.25, receives security fixes.
+release, 0.0.26, receives security fixes.
 
 The dudect method and the per-release results are on the
 [benchmarks page](/benchmarks/#is-decapsulation-constant-time).
@@ -219,22 +219,22 @@ coverage for your environment, is in
 The release workflow records SLSA build provenance for each `.crate` file it
 publishes, signed through GitHub's artifact attestations, and attaches the
 crate, its provenance bundle, a keyless cosign bundle, SHA-256 and SHA-512
-sums, CycloneDX SBOMs for the two published crates (`kyberlib` and
-`kyberlib-wasm`) and a CycloneDX 1.6 cryptography bill of materials to each
+sums, CycloneDX SBOMs for the three published crates (`kyberlib`,
+`kyberlib-simd` and `kyberlib-wasm`) and a CycloneDX 1.6 cryptography bill of materials to each
 [GitHub release](https://github.com/sebastienrousseau/kyberlib/releases).
-To check the 0.0.25 release:
+To check the 0.0.26 release:
 
 ```bash
-gh release download v0.0.25 -R sebastienrousseau/kyberlib \
-  --pattern 'kyberlib-0.0.25.crate*' --pattern SHA256SUMS
+gh release download v0.0.26 -R sebastienrousseau/kyberlib \
+  --pattern 'kyberlib-0.0.26.crate*' --pattern SHA256SUMS
 gh attestation verify --owner sebastienrousseau \
-  --bundle kyberlib-0.0.25.crate.intoto.jsonl kyberlib-0.0.25.crate
+  --bundle kyberlib-0.0.26.crate.intoto.jsonl kyberlib-0.0.26.crate
 cosign verify-blob \
   --certificate-identity-regexp '^https://github\.com/sebastienrousseau/kyberlib/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --bundle kyberlib-0.0.25.crate.sigstore.json kyberlib-0.0.25.crate
+  --bundle kyberlib-0.0.26.crate.sigstore.json kyberlib-0.0.26.crate
 shasum -a 256 --ignore-missing -c SHA256SUMS
 ```
 
-The attestation names `.github/workflows/release.yml` at the `v0.0.25` tag as
+The attestation names `.github/workflows/release.yml` at the `v0.0.26` tag as
 the build that produced the file.

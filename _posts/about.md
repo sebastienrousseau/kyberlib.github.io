@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "About kyberlib: the post-quantum Rust library and its author"
-description: "Who builds kyberlib, the pure-Rust FIPS 203 ML-KEM library: project facts, the 0.0.25 release, the minimum Rust version, licences and how versions work."
+description: "Who builds kyberlib, the pure-Rust FIPS 203 ML-KEM library: project facts, the 0.0.26 release, the minimum Rust version, licences and how versions work."
 keywords: "kyberlib author, sebastien rousseau, kyberlib licence, kyberlib versions"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -79,7 +79,7 @@ nav_security_4_title: "Verify a release"
 nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
 nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
 nav_benchmarks_1_title: "ML-KEM-768 timings"
-nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.26."
 nav_benchmarks_2_anchor: "what-machine-was-that"
 nav_benchmarks_2_title: "Test machine"
 nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
@@ -102,9 +102,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.25"
+product_version: "0.0.26"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-about-0.0.25.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-about-0.0.26.png"
 breadcrumb_name: "About"
 ---
 ## Who builds kyberlib?
@@ -142,12 +142,12 @@ to [KyberLib and the Post-Quantum Banking Migration in 2026](https://sebastienro
 
 | | |
 | :--- | :--- |
-| **Crates** | `kyberlib` and `kyberlib-wasm` on crates.io; `kyberlib-hybrid` and `kyberlib-pkcs8` in the repository, unpublished until the audit |
+| **Crates** | `kyberlib`, `kyberlib-simd` and `kyberlib-wasm` on crates.io; `kyberlib-hybrid` and `kyberlib-pkcs8` in the repository, unpublished until the audit |
 | **Language** | Rust, 2021 edition |
 | **Minimum Rust version** | 1.89 |
 | **Licence** | Apache-2.0 or MIT, at your option |
 | **Standard** | FIPS 203 ML-KEM: ML-KEM-512, ML-KEM-768, ML-KEM-1024 |
-| **Latest release** | [0.0.25](/changelog/#0-0-25-12-december-2026), 12 December 2026 |
+| **Latest release** | [0.0.26](/changelog/#0-0-26-16-december-2026), 16 December 2026 |
 | **Source** | [github.com/sebastienrousseau/kyberlib](https://github.com/sebastienrousseau/kyberlib) |
 | **API reference** | [docs.rs/kyberlib](https://docs.rs/kyberlib) and [docs.kyberlib.com](https://docs.kyberlib.com/kyberlib/index.html) |
 | **Security policy** | [SECURITY.md](https://github.com/sebastienrousseau/kyberlib/security/policy) |

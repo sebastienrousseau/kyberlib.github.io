@@ -79,7 +79,7 @@ nav_security_4_title: "Verify a release"
 nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
 nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
 nav_benchmarks_1_title: "ML-KEM-768 timings"
-nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.26."
 nav_benchmarks_2_anchor: "what-machine-was-that"
 nav_benchmarks_2_title: "Test machine"
 nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
@@ -102,9 +102,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.25"
+product_version: "0.0.26"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-contribute-0.0.25.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-contribute-0.0.26.png"
 breadcrumb_name: "Contributing"
 ---
 ## Before you write code
@@ -140,8 +140,9 @@ These override the general Rust style guide where the two disagree:
    `alloc`.
 4. Public types that hold secrets are not `Copy`, are `ZeroizeOnDrop`, and
    redact their `Debug` output.
-5. No `unsafe`: the core crate is `#![forbid(unsafe_code)]` in every build,
-   and SIMD will come from the libcrux backend, not hand-written intrinsics.
+5. No `unsafe` in the core: `kyberlib` is `#![forbid(unsafe_code)]` in every
+   build. SIMD kernels go in `kyberlib-simd`, behind a safe API, each tested
+   against the pure-Rust code (ADR 0011).
 
 Changes to the cryptographic paths also need the NIST ACVP vectors, a Miri
 pass and a fuzzing run; the commands are in the

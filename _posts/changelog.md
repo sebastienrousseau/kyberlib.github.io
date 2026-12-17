@@ -1,9 +1,9 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "kyberlib changelog: every release from 0.0.6 to 0.0.25"
-description: "What changed in each kyberlib release, from CRYSTALS-Kyber Round 3 in 0.0.6 to FIPS 203 ML-KEM and the strict FIPS decapsulation of 0.0.25."
-keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.25, kyberlib 0.0.24, ML-KEM release notes"
+title: "kyberlib changelog: every release from 0.0.6 to 0.0.26"
+description: "What changed in each kyberlib release, from CRYSTALS-Kyber Round 3 in 0.0.6 to FIPS 203 ML-KEM and the SIMD kernels of 0.0.26."
+keywords: "kyberlib changelog, kyberlib releases, kyberlib 0.0.26, kyberlib 0.0.25, ML-KEM release notes"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -12,7 +12,7 @@ language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Changelog"
-headline: "kyberlib releases, 0.0.6 to 0.0.25"
+headline: "kyberlib releases, 0.0.6 to 0.0.26"
 lead: "The releases since 0.0.6, summarised from the project's CHANGELOG.md. 0.0.8 has no recorded changes, and 0.0.12 to 0.0.16 were not published to crates.io: 0.0.17 ships their changes. Every version has a GitHub release."
 banks_menu: "true"
 brand_name: "kyberlib"
@@ -79,7 +79,7 @@ nav_security_4_title: "Verify a release"
 nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
 nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
 nav_benchmarks_1_title: "ML-KEM-768 timings"
-nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.26."
 nav_benchmarks_2_anchor: "what-machine-was-that"
 nav_benchmarks_2_title: "Test machine"
 nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
@@ -102,11 +102,41 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.25"
+product_version: "0.0.26"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-changelog-0.0.25.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-changelog-0.0.26.png"
 breadcrumb_name: "Changelog"
 ---
+## 0.0.26, 16 December 2026
+
+- **SIMD kernels in `kyberlib-simd`.** A new crate holds all of the
+  project's `unsafe` code behind a safe API: Keccak, the NTT and its
+  inverse, basemul, matrix sampling, the binomial samplers and
+  compression, in AVX2 and AVX-512 on x86_64 and NEON and SHA-3 on
+  aarch64. Each kernel checks the CPU first and is tested against the
+  pure-Rust code, which runs when no kernel can. The core keeps
+  `#![forbid(unsafe_code)]`; the default `simd` feature can be turned
+  off, and `KYBERLIB_SIMD=off` caps the kernels at run time.
+- **Typed keys cache their matrix.** The default `key-cache` feature
+  keeps the expanded matrix and the hash of the encapsulation key in
+  each typed key, so encapsulation and decapsulation skip that work.
+  Each key grows by 6, 12 or 20 KiB.
+- **Faster than `ml-kem` 0.3.8** at every timed operation on a Zen 5
+  core. On the reference core each operation takes 28% to 91% less time
+  than in 0.0.25, and a full ML-KEM-768 handshake 21.07 µs. See [benchmarks](/benchmarks/).
+- `encapsulate_from_seed` on the typed encapsulation keys, so an RNG
+  from any `rand` version can drive every operation.
+- `make acvp` also runs NIST's 60 key-check vectors, 240 in all, and a
+  differential test agrees with `ml-kem` byte for byte on 256 seeds per
+  parameter set.
+- Checks: KyberSlash in the compiled assembly for five targets, a
+  repaired source guard that had matched nothing since 0.0.7, a
+  Valgrind canary, and a third dudect bench on the typed keys. The
+  x86_64 run passes (largest |t| 2.59 against 4.5), and so does a run
+  of the aarch64 kernels on an Apple M1 Pro (2.52).
+- Fixed: `barrett_reduce` overflowed `i16` for 2,285 inputs no caller
+  reaches (a panic with overflow checks), found by the new Lean model.
+
 ## 0.0.25, 12 December 2026
 
 - **Strict FIPS decapsulation.** `try_decapsulate` on `MlKem512DecapKey`,

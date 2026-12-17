@@ -4,6 +4,31 @@
 
 All notable changes to kyberlib.com are documented here.
 
+## [0.0.26] - 2026-12-17
+
+In lockstep with kyberlib 0.0.26.
+
+### Changed
+
+- Release facts follow kyberlib 0.0.26: `VERSION`, every page's
+  `product_version` and Open Graph card name, the install snippets, the
+  changelog page, the about page and the release verification steps,
+  rerun against `v0.0.26` on 2026-12-17.
+- The benchmarks page shows the 0.0.26 timings with the `kyberlib-simd`
+  kernels and the typed keys' cache, the regression check against
+  0.0.25, the white paper's comparison with `ml-kem` 0.3.8 and the three
+  0.0.26 dudect tests.
+- The crate comparison is refreshed from the crates.io API on
+  2026-12-17, and no longer lists SIMD as a gap.
+
+### Fixed
+
+- The features, home, contribute, FAQ and why pages said kyberlib has
+  no `unsafe` code and no SIMD path, and that SIMD would come from the
+  libcrux backend. From 0.0.26 the SIMD kernels and all of the
+  project's `unsafe` code live in `kyberlib-simd`, behind the default
+  `simd` feature; the core still forbids `unsafe`.
+
 ## [0.0.25] - Unreleased
 
 In lockstep with kyberlib 0.0.25; the site's version now follows the
