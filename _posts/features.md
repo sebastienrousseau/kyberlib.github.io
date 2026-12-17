@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "kyberlib features: ML-KEM, ACVP checks and side channels"
-description: "What kyberlib does: FIPS 203 ML-KEM in pure Rust with no unsafe code, 180/180 NIST ACVP vectors, timing-leak guards, zeroised keys, no_std and WebAssembly."
+description: "What kyberlib does: FIPS 203 ML-KEM in pure Rust with no unsafe code in the core, 180/180 NIST ACVP vectors, timing-leak guards, zeroised keys, no_std and WebAssembly."
 keywords: "kyberlib features, ML-KEM-768, ML-KEM-1024, ACVP, KyberSlash, zeroize, no_std, wasm"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -80,7 +80,7 @@ nav_security_4_title: "Verify a release"
 nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
 nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
 nav_benchmarks_1_title: "ML-KEM-768 timings"
-nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.26."
 nav_benchmarks_2_anchor: "what-machine-was-that"
 nav_benchmarks_2_title: "Test machine"
 nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
@@ -103,9 +103,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.25"
+product_version: "0.0.26"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-features-0.0.25.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-features-0.0.26.png"
 breadcrumb_name: "Features"
 photo: "https://cloudcdn.pro/kyberlib/v1/images/wafer-ockel"
 photo_alt: "Close-up of a silicon wafer, its chips catching the light in iridescent colours"
@@ -157,14 +157,18 @@ Passing ACVP vectors shows the output matches the standard byte for byte. It
 is not a FIPS 140-3 validation, which a pure-Rust crate cannot obtain on its
 own; see the [security page](/security/#fips-140-3).
 
-## No unsafe code
+## No unsafe code in the core
 
 **The core crate compiles with `#![forbid(unsafe_code)]` in every build.**
 The compiler rejects any `unsafe` block, and no inner attribute can lift the
-ban. The in-tree AVX2 backend, which never compiled, was removed in 0.0.16
-([ADR 0009](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0009-remove-avx2-backend.md));
-SIMD speed is planned through the libcrux backend
-([issue #171](https://github.com/sebastienrousseau/kyberlib/issues/171)).
+ban. SIMD intrinsics need `unsafe`, so from 0.0.26 the AVX2, AVX-512, NEON and
+SHA-3 kernels live in a separate crate, `kyberlib-simd`, which holds all of
+the project's `unsafe` code behind a safe API. Each kernel checks the CPU
+before it runs and leaves the work to the pure-Rust code when it cannot,
+and each is tested against that code. The core calls it through the default
+`simd` feature; build with `default-features = false` and without `simd` to
+leave it out
+([ADR 0011](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/adr/0011-kyberlib-simd.md)).
 
 ## KyberSlash-clean arithmetic
 
@@ -199,7 +203,7 @@ features:
 
 ```toml
 [dependencies]
-kyberlib = { version = "0.0.25", default-features = false }
+kyberlib = { version = "0.0.26", default-features = false }
 ```
 
 It still needs `alloc`. kyberlib never looks for randomness itself: every

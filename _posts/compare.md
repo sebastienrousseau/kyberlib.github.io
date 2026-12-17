@@ -79,7 +79,7 @@ nav_security_4_title: "Verify a release"
 nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
 nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
 nav_benchmarks_1_title: "ML-KEM-768 timings"
-nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.26."
 nav_benchmarks_2_anchor: "what-machine-was-that"
 nav_benchmarks_2_title: "Test machine"
 nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
@@ -102,9 +102,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.25"
+product_version: "0.0.26"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-compare-0.0.25.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-compare-0.0.26.png"
 breadcrumb_name: "Compare"
 ---
 ## Which crate should I pick?
@@ -116,7 +116,6 @@ Start from what your review will ask for, not from a feature list.
 | A FIPS 140-3 validated module | `aws-lc-rs`, or kyberlib's `fips` feature | AWS-LC holds the certificate; kyberlib's `fips` feature runs its typed API inside that module and never falls back to its own code |
 | Formal verification | `libcrux-ml-kem` | Verified with F\* and hax; eprint 2026/192 reported bugs in its verified surface, so treat proofs as a strong signal, not a guarantee |
 | The most widely used pure-Rust crate | `ml-kem` | The RustCrypto default, with the most downstream crates (HPKE, TLS providers, hybrids) already built on it |
-| SIMD speed today | `libcrux-ml-kem` or `aws-lc-rs` | kyberlib is portable Rust only, with no AVX2 or NEON path |
 | A third-party audit | No pure-Rust crate has one | The nearest is `aws-lc-rs`'s FIPS 140-3 validation of the C module. kyberlib's audit is [not done yet](/security/#has-it-been-audited) |
 | Evidence to hand a reviewer | kyberlib | Each claim links to a check in CI or a record kept per release (see below) |
 | Kyber Round 3 compatibility | `pqcrypto-kyber`, then migrate | Unmaintained, and Round 3 is not FIPS 203; the [migration guide](/migration/) covers the move |
@@ -124,17 +123,17 @@ Start from what your review will ask for, not from a feature list.
 ## How do the crates differ?
 
 Versions, minimum Rust versions, licences and downloads are from the
-crates.io API on 15 December 2026.
+crates.io API on 17 December 2026.
 
 | Crate | Version | MSRV | Licence | Approach | Downloads, 90 days |
 | :--- | :--- | :--- | :--- | :--- | ---: |
-| kyberlib | 0.0.25 | 1.89 | MIT or Apache-2.0 | Pure Rust, no `unsafe`; optional AWS-LC backend | 930 |
-| `ml-kem` | 0.3.8 | 1.89 | Apache-2.0 or MIT | Pure Rust (RustCrypto) | 16.1 million |
+| kyberlib | 0.0.26 | 1.89 | MIT or Apache-2.0 | Pure Rust; `unsafe` only in the opt-out `kyberlib-simd` kernels; optional AWS-LC backend | 951 |
+| `ml-kem` | 0.3.8 | 1.89 | Apache-2.0 or MIT | Pure Rust (RustCrypto) | 16.4 million |
 | `libcrux-ml-kem` | 0.0.13 | 1.88 | Apache-2.0 | Pure Rust, formally verified (Cryspen) | 3.0 million |
-| `aws-lc-rs` | 1.20.0 | 1.71 | ISC and (Apache-2.0 or ISC) | Bindings to the AWS-LC C library | 152 million (whole crate) |
-| `oqs` | 0.11.0 | not declared | MIT or Apache-2.0 | Bindings to liboqs (C) | 212,000 |
-| `pqcrypto-mlkem` | 0.1.1 | not declared | MIT or Apache-2.0 | Bindings to PQClean (C) | 139,000 |
-| `pqcrypto-kyber` | 0.8.1 | not declared | MIT or Apache-2.0 | Bindings to PQClean Kyber Round 3 (C) | 158,000 |
+| `aws-lc-rs` | 1.20.0 | 1.71 | ISC and (Apache-2.0 or ISC) | Bindings to the AWS-LC C library | 154 million (whole crate) |
+| `oqs` | 0.11.0 | not declared | MIT or Apache-2.0 | Bindings to liboqs (C) | 219,000 |
+| `pqcrypto-mlkem` | 0.1.1 | not declared | MIT or Apache-2.0 | Bindings to PQClean (C) | 141,000 |
+| `pqcrypto-kyber` | 0.8.1 | not declared | MIT or Apache-2.0 | Bindings to PQClean Kyber Round 3 (C) | 161,000 |
 
 kyberlib is the least used of the seven by four orders of magnitude. If
 adoption is what your review weighs, `ml-kem` or `aws-lc-rs` is the safer
@@ -151,9 +150,15 @@ In evidence you can check without asking anyone:
   branches on x86_64 and aarch64, a Valgrind check at every optimisation
   level and a CI guard against division on secret values. See
   [benchmarks](/benchmarks/#is-decapsulation-constant-time).
+- **Speed.** From 0.0.26, AVX2 and AVX-512 kernels on x86_64 and NEON and
+  SHA-3 kernels on aarch64 made kyberlib faster than `ml-kem` 0.3.8 at
+  every operation the white paper times. See
+  [benchmarks](/benchmarks/#how-does-it-compare-with-ml-kem).
 - **Memory safety.** `#![forbid(unsafe_code)]` in every build of the core,
   a weekly Miri sweep including a big-endian target, and fuzzing with a
-  nightly soak.
+  nightly soak. The SIMD kernels' `unsafe` code is kept in one crate,
+  `kyberlib-simd`, behind a safe API; the default `simd` feature can be
+  turned off to leave it out.
 - **Releases.** A cosign signature, SLSA provenance, SBOMs, a CycloneDX
   cryptography bill of materials and checksums on every GitHub release.
   See [verifying a release](/security/#verifying-a-release).
@@ -162,8 +167,9 @@ In evidence you can check without asking anyone:
 
 - **No audit yet.** A third-party audit gates version 1.0; until then the
   [security page](/security/) labels each claim by its evidence.
-- **No SIMD.** Portable Rust only: one ML-KEM-768 key exchange takes about
-  117 µs on one core ([benchmarks](/benchmarks/)).
+- **Only measured against `ml-kem`.** No benchmark against `libcrux-ml-kem`
+  or `aws-lc-rs` has been run, so how kyberlib compares with them is not
+  known ([benchmarks](/benchmarks/)).
 - **One maintainer.** Every change is reviewed and merged by the same
   person; there is no second reviewer yet.
 - **Two crates unpublished.** The TLS hybrids and PKCS#8 encoding live in

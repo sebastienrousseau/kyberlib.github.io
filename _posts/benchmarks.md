@@ -2,7 +2,7 @@
 name: "kyberlib"
 short_name: "kyberlib"
 title: "kyberlib benchmarks: ML-KEM-768 timings and dudect results"
-description: "Measured ML-KEM-768 timings for kyberlib 0.0.25 in pure Rust on one pinned core, the release regression check, and the dudect constant-time test results."
+description: "Measured ML-KEM-768 timings for kyberlib 0.0.26 on one pinned core, the release regression check, and the dudect constant-time test results."
 keywords: "kyberlib benchmark, ML-KEM-768 performance, Rust ML-KEM speed, dudect"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -12,8 +12,8 @@ language: "en-GB"
 schema: "page"
 changefreq: "monthly"
 eyebrow: "Performance"
-headline: "ML-KEM-768 timings for kyberlib 0.0.25"
-lead: "Measured on one pinned laptop core for the 0.0.25 release, with the regression check against 0.0.24 and the dudect timing test."
+headline: "ML-KEM-768 timings for kyberlib 0.0.26"
+lead: "Measured on one pinned laptop core for the 0.0.26 release, with the regression check against 0.0.25 and the dudect timing test."
 nav_docs: "true"
 banks_menu: "true"
 brand_name: "kyberlib"
@@ -80,7 +80,7 @@ nav_security_4_title: "Verify a release"
 nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
 nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
 nav_benchmarks_1_title: "ML-KEM-768 timings"
-nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.26."
 nav_benchmarks_2_anchor: "what-machine-was-that"
 nav_benchmarks_2_title: "Test machine"
 nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
@@ -103,9 +103,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.25"
+product_version: "0.0.26"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-benchmarks-0.0.25.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-benchmarks-0.0.26.png"
 breadcrumb_name: "Benchmarks"
 photo: "https://cloudcdn.pro/kyberlib/v1/images/chip-corbeel"
 photo_alt: "A processor on a circuit board, tilted inside a glowing orange ring among copper spheres"
@@ -115,59 +115,71 @@ nav_benchmarks: "true"
 
 These figures come from the repository's
 [docs/BENCHMARKS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/BENCHMARKS.md),
-measured for kyberlib 0.0.25 on 12 December 2026 with full Criterion windows
-(100 samples). Each is the Criterion mean time per operation, the centre of
-the 95% confidence interval; lower is better.
+measured for kyberlib 0.0.26 on 16 December 2026 with full Criterion windows
+(100 samples), with the default features: the `kyberlib-simd` AVX2 and
+AVX-512 kernels and the typed keys' cache. Each is the Criterion mean time
+per operation, the centre of the 95% confidence interval; lower is better.
 
 | Operation | Typed `KemCore` API | Legacy free functions |
 | :--- | ---: | ---: |
-| Key generation | 35.69 µs | 34.32 µs |
-| Encapsulation | 35.77 µs | 33.39 µs |
-| Decapsulation, valid ciphertext | 39.41 µs | 39.21 µs |
-| Decapsulation, tampered ciphertext | not measured | 39.19 µs |
+| Key generation | 10.59 µs | 24.90 µs |
+| Encapsulation | 3.10 µs | 16.86 µs |
+| Decapsulation, valid ciphertext | 7.29 µs | 18.19 µs |
+| Decapsulation, tampered ciphertext | not measured | 18.11 µs |
 
 A full handshake through the typed API (key generation, encapsulation and
-decapsulation) took 116.92 µs, about 8,550 handshakes per second on one core.
-Valid and tampered decapsulation differ by 0.02 µs (0.05%), as FIPS 203
-implicit rejection requires; the dudect test below measures that properly.
+decapsulation) took 21.07 µs, about 47,460 handshakes per second on one core.
+The typed keys keep the expanded matrix and the hash of the encapsulation
+key, so encapsulation and decapsulation skip work the legacy functions redo
+on every call. Criterion times valid and tampered decapsulation in separate
+runs, so their 0.09 µs difference is not a timing-leak test; the dudect test
+below interleaves the two and finds no difference.
 
 ## What machine was that?
 
 | Component | Setting |
 | :--- | :--- |
-| **CPU** | AMD Ryzen AI 9 HX 370, core 4, a compact Zen 5c core (3.29 GHz maximum), pinned with `taskset -c 4` |
+| **CPU** | AMD Ryzen AI 9 HX 370, core 6, a compact Zen 5c core (3.29 GHz maximum), pinned with `taskset -c 6` (core 4 up to 0.0.25) |
 | **Memory** | 16 GiB |
 | **Operating system** | Linux 7.3.8, `performance` governor, boost on |
 | **Toolchain** | rustc 1.100.1 |
-| **Backend** | Pure Rust: default features plus `benchmarking` |
+| **Backend** | Default features plus `benchmarking`: the `kyberlib-simd` kernels, AVX2 and AVX-512 on this CPU |
 
 These are not peak-performance figures: the same chip's full Zen 5 cores run
 at up to 5.16 GHz. The host stays the same from release to release so that
-each release is compared like with like. kyberlib has no SIMD backend:
-`aws-lc-rs` and `libcrux-ml-kem` have AVX2 and NEON paths and should be faster
-on hosts with those instruction sets. No cross-crate benchmark has been run on
-this host.
+each release is compared like with like.
 
-## Did 0.0.25 get slower?
+## How does it compare with `ml-kem`?
+
+The [white paper](https://github.com/sebastienrousseau/kyberlib/tree/main/paper)
+times kyberlib 0.0.26 against RustCrypto's `ml-kem` 0.3.8 in one Criterion
+run on one of this chip's full Zen 5 cores (5.16 GHz maximum), both crates
+with their default features, so both keep the expanded matrix in each key.
+Comparing medians, kyberlib took 0.65 to 0.94 times `ml-kem`'s time for key
+generation, encapsulation and decapsulation in all three parameter sets. On
+an Apple M1 Pro, with the NEON and SHA-3 kernels and no core pinning, the
+ratio was 0.81 to 1.00. No other crate has been timed on these machines.
+
+## Did 0.0.26 get slower?
 
 No. Before each release, the previous tag is benchmarked as a baseline on the
 same core, and the release fails if any operation is more than 5% slower with
-its whole 95% confidence interval on the slow side. For 0.0.25 against
-0.0.24 all eight benchmarks were within 5%, and every operation within 1.5%:
+its whole 95% confidence interval on the slow side. For 0.0.26 against
+0.0.25 all eight shared benchmarks were faster:
 
-| Benchmark | Change from 0.0.24 |
+| Benchmark | Change from 0.0.25 |
 | :--- | ---: |
-| `legacy/keypair` | -0.61% |
-| `legacy/encapsulate` | +0.70% |
-| `legacy/decapsulate/valid` | -0.18% |
-| `legacy/decapsulate/invalid` | -0.07% |
-| `typed/MlKem768::generate` | -0.57% |
-| `typed/EncapKey::encapsulate` | -1.48% |
-| `typed/DecapKey::decapsulate` | +0.14% |
-| `handshake/MlKem768/full` | -1.16% |
+| `legacy/keypair` | -28.67% |
+| `legacy/encapsulate` | -49.99% |
+| `legacy/decapsulate/valid` | -53.79% |
+| `legacy/decapsulate/invalid` | -54.03% |
+| `typed/MlKem768::generate` | -70.16% |
+| `typed/EncapKey::encapsulate` | -91.35% |
+| `typed/DecapKey::decapsulate` | -81.38% |
+| `handshake/MlKem768/full` | -82.00% |
 
-The strict `try_decapsulate` path added in 0.0.25 is not in these
-benchmarks.
+The nine per-parameter-set benchmarks new in 0.0.26 had no 0.0.25 baseline;
+0.0.27 is compared against all seventeen.
 
 ## Is decapsulation constant time?
 
@@ -176,19 +188,22 @@ distributions (Reparaz, Balasch and Verbauwhede, eprint 2016/1123). The
 release gate fails when the largest |t| reaches 4.5, and each release's full
 run is committed under
 [docs/audits/dudect](https://github.com/sebastienrousseau/kyberlib/tree/main/docs/audits/dudect).
-The 0.0.25 run, 200,000 samples per class on a pinned core:
+The 0.0.26 run, at least 200,000 samples per class on a pinned core:
 
 | Test | Largest \|t\| | Result |
 | :--- | ---: | :--- |
-| Decapsulation with real key pairs | 2.06 | Pass |
-| Valid against invalid ciphertexts | 2.70 | Pass |
+| Decapsulation with real key pairs | 1.48 | Pass |
+| Valid against invalid ciphertexts | 2.59 | Pass |
+| Valid against invalid ciphertexts, typed keys (cache and SIMD) | 1.87 | Pass |
 
-The run used a laptop core with boost on, not an isolated host; a rerun on an
-isolated core with boost off is still required before version 1.0. A passing
-dudect run is evidence, not a proof. CI runners are too noisy for this test,
-so it runs on the reference host before each release. The
-[security page](/security/) sets this result beside the other constant-time
-evidence and says what each piece covers.
+The third test is new in 0.0.26: it measures the path most callers now take.
+A separate full run of the aarch64 kernels on an Apple M1 Pro also passes
+(largest |t| 2.52, not pinned). The runs used a laptop core with boost on,
+not an isolated host; a rerun on an isolated core with boost off is still
+required before version 1.0. A passing dudect run is evidence, not a proof.
+CI runners are too noisy for this test, so it runs on the reference host
+before each release. The [security page](/security/) sets this result beside
+the other constant-time evidence and says what each piece covers.
 
 ## How do I reproduce them?
 

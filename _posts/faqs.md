@@ -82,7 +82,7 @@ nav_security_4_title: "Verify a release"
 nav_security_4_desc: "SLSA provenance, cosign bundles and checksums."
 nav_benchmarks_1_anchor: "how-fast-is-ml-kem-768"
 nav_benchmarks_1_title: "ML-KEM-768 timings"
-nav_benchmarks_1_desc: "Criterion means per operation for 0.0.25."
+nav_benchmarks_1_desc: "Criterion means per operation for 0.0.26."
 nav_benchmarks_2_anchor: "what-machine-was-that"
 nav_benchmarks_2_title: "Test machine"
 nav_benchmarks_2_desc: "CPU, core pinning, toolchain and backend."
@@ -105,9 +105,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.25"
+product_version: "0.0.26"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-faqs-0.0.25.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-faqs-0.0.26.png"
 breadcrumb_name: "FAQ"
 ---
 ## What is kyberlib?
@@ -148,7 +148,7 @@ Only as an experimental preview. [kyberlib-cli](https://github.com/sebastienrous
 
 ## When should I use a different library?
 
-When you need an audited library today (none of the pure-Rust ML-KEM crates has a published third-party audit), a FIPS 140-3 certificate you cannot check coverage for yourself, SIMD speed today (`aws-lc-rs` and `libcrux-ml-kem` have AVX2 and NEON paths), or the hybrid and key-file crates from crates.io. The [crate comparison](/compare/) says which crate fits each case.
+When you need an audited library today (none of the pure-Rust ML-KEM crates has a published third-party audit), a FIPS 140-3 certificate you cannot check coverage for yourself, or the hybrid and key-file crates from crates.io. The [crate comparison](/compare/) says which crate fits each case.
 
 ## What does it cost, and under which licence?
 
@@ -236,7 +236,7 @@ Nothing. kyberlib is free software under the Apache License 2.0 or the MIT licen
       "name": "When should I use a different library?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When you need an audited library today (none of the pure-Rust ML-KEM crates has a published third-party audit), a FIPS 140-3 certificate you cannot check coverage for yourself, SIMD speed today (aws-lc-rs and libcrux-ml-kem have AVX2 and NEON paths), or the hybrid and key-file crates from crates.io."
+        "text": "When you need an audited library today (none of the pure-Rust ML-KEM crates has a published third-party audit), a FIPS 140-3 certificate you cannot check coverage for yourself, or the hybrid and key-file crates from crates.io."
       }
     },
     {
