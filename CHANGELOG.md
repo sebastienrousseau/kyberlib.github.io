@@ -4,6 +4,24 @@
 
 All notable changes to kyberlib.com are documented here.
 
+## [0.0.27] - 2026-12-17
+
+In lockstep with kyberlib 0.0.27.
+
+### Changed
+
+- Release facts follow kyberlib 0.0.27: `VERSION`, every page's
+  `product_version` and Open Graph card name, the install snippets, the
+  changelog and about pages, the security page's supported version and
+  verification recipe, and the banks page's verification steps, rerun
+  against `v0.0.27` on 2026-12-17 (download and checksums, SLSA
+  provenance, cosign: each passes).
+- The benchmarks page keeps the 0.0.26 timings, since 0.0.27 changed no
+  library code, and reports the 0.0.27 regression check (all seventeen
+  benchmarks within the 5% gate) and the 0.0.27 dudect run (largest
+  |t| 2.11); the security and banks pages cite that run.
+- The README screenshot is `kyberlib-com-0.0.27.png` on cloudcdn.pro.
+
 ## [0.0.26] - 2026-12-17
 
 In lockstep with kyberlib 0.0.26.

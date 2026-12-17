@@ -1,8 +1,8 @@
 ---
 name: "kyberlib"
 short_name: "kyberlib"
-title: "Upgrade to kyberlib 0.0.26 from 0.0.6 or other ML-KEM crates"
-description: "How to move to kyberlib 0.0.26: from CRYSTALS-Kyber Round 3 in 0.0.6 to FIPS 203 ML-KEM, the API changes since 0.0.7, and switching from another Rust crate."
+title: "Upgrade to kyberlib 0.0.27 from 0.0.6 or other ML-KEM crates"
+description: "How to move to kyberlib 0.0.27: from CRYSTALS-Kyber Round 3 in 0.0.6 to FIPS 203 ML-KEM, the API changes since 0.0.7, and switching from another Rust crate."
 keywords: "kyberlib migration, CRYSTALS-Kyber to ML-KEM, pqcrypto-kyber migration, ml-kem crate alternative"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -103,9 +103,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.26"
+product_version: "0.0.27"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-migration-0.0.26.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-migration-0.0.27.png"
 breadcrumb_name: "Migration"
 ---
 ## From kyberlib 0.0.6 or earlier
@@ -121,7 +121,7 @@ The byte-level changes are in
 ```diff
  [dependencies]
 -kyberlib = "0.0.6"
-+kyberlib = "0.0.26"
++kyberlib = "0.0.27"
 ```
 
 The free functions still compile and now call the typed API. Moving to the

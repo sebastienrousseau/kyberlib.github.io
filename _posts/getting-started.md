@@ -103,9 +103,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.26"
+product_version: "0.0.27"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-getting-started-0.0.26.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-getting-started-0.0.27.png"
 breadcrumb_name: "Getting started"
 photo: "https://cloudcdn.pro/kyberlib/v1/images/quantum-white-nelyubova"
 photo_alt: "A white quantum computer render with copper rings, framed by a circular chamber"
@@ -127,7 +127,7 @@ or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-kyberlib = "0.0.26"
+kyberlib = "0.0.27"
 rand = "0.8"
 ```
 
@@ -188,7 +188,7 @@ Turn off the default features and supply your own random-number generator:
 
 ```toml
 [dependencies]
-kyberlib = { version = "0.0.26", default-features = false }
+kyberlib = { version = "0.0.27", default-features = false }
 ```
 
 The crate then builds without `std` but still needs `alloc`. See

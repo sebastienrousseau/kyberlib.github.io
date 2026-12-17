@@ -103,9 +103,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.26"
+product_version: "0.0.27"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-features-0.0.26.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-features-0.0.27.png"
 breadcrumb_name: "Features"
 photo: "https://cloudcdn.pro/kyberlib/v1/images/wafer-ockel"
 photo_alt: "Close-up of a silicon wafer, its chips catching the light in iridescent colours"
@@ -203,7 +203,7 @@ features:
 
 ```toml
 [dependencies]
-kyberlib = { version = "0.0.26", default-features = false }
+kyberlib = { version = "0.0.27", default-features = false }
 ```
 
 It still needs `alloc`. kyberlib never looks for randomness itself: every

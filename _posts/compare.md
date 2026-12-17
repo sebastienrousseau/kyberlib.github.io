@@ -102,9 +102,9 @@ nav_faq_4_anchor: "what-does-it-cost-and-under-which-licence"
 nav_faq_4_title: "Cost and licence"
 nav_faq_4_desc: "Free, under Apache-2.0 or MIT."
 form_origin: "https://formspree.io"
-product_version: "0.0.26"
+product_version: "0.0.27"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-compare-0.0.26.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-compare-0.0.27.png"
 breadcrumb_name: "Compare"
 ---
 ## Which crate should I pick?
@@ -127,7 +127,7 @@ crates.io API on 17 December 2026.
 
 | Crate | Version | MSRV | Licence | Approach | Downloads, 90 days |
 | :--- | :--- | :--- | :--- | :--- | ---: |
-| kyberlib | 0.0.26 | 1.89 | MIT or Apache-2.0 | Pure Rust; `unsafe` only in the opt-out `kyberlib-simd` kernels; optional AWS-LC backend | 951 |
+| kyberlib | 0.0.27 | 1.89 | MIT or Apache-2.0 | Pure Rust; `unsafe` only in the opt-out `kyberlib-simd` kernels; optional AWS-LC backend | 951 |
 | `ml-kem` | 0.3.8 | 1.89 | Apache-2.0 or MIT | Pure Rust (RustCrypto) | 16.4 million |
 | `libcrux-ml-kem` | 0.0.13 | 1.88 | Apache-2.0 | Pure Rust, formally verified (Cryspen) | 3.0 million |
 | `aws-lc-rs` | 1.20.0 | 1.71 | ISC and (Apache-2.0 or ISC) | Bindings to the AWS-LC C library | 154 million (whole crate) |

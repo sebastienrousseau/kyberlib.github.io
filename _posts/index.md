@@ -146,7 +146,7 @@ highlight_3_text: "Public key 1,568, secret key 3,168, ciphertext 1,568. The hig
 highlight_3_href: "guide/#parameter-sets"
 highlight_3_link: "Compare the parameter sets"
 install_heading: "A shared secret in ten lines of Rust"
-install_lead: "Add the crate, generate a key pair, encapsulate against the public key and decapsulate with the secret key. kyberlib 0.0.26 needs Rust 1.89 or newer."
+install_lead: "Add the crate, generate a key pair, encapsulate against the public key and decapsulate with the secret key. kyberlib 0.0.27 needs Rust 1.89 or newer."
 install_label: "Ways to add kyberlib"
 install_1: "cargo add kyberlib"
 install_2: "cargo add kyberlib-wasm"
@@ -163,9 +163,9 @@ metric_3_label: "Build provenance"
 metric_3_value: "SLSA attestation"
 metric_4_label: "Cryptography bill of materials"
 metric_4_value: "CycloneDX 1.6"
-product_version: "0.0.26"
+product_version: "0.0.27"
 footer_independence: "kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer."
-og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-home-0.0.26.png"
+og_image: "https://cloudcdn.pro/kyberlib/v1/images/og-home-0.0.27.png"
 photo: "https://cloudcdn.pro/kyberlib/v1/images/quantum-nelyubova"
 photo_alt: "A quantum computer render: gold-ringed stages and silver wiring hanging in the dark"
 headline_muted: "In ten lines of Rust."
@@ -277,7 +277,7 @@ and is dual-licensed under Apache-2.0 or MIT.
 ## The kyberlib ecosystem
 
 kyberlib is one library and the tools built around it, all at version
-0.0.26. `kyberlib`, `kyberlib-simd` and `kyberlib-wasm` are on crates.io.
+0.0.27. `kyberlib`, `kyberlib-simd` and `kyberlib-wasm` are on crates.io.
 `kyberlib-hybrid` and `kyberlib-pkcs8` are complete but stay
 unpublished until the third-party audit. The CLI, the C library and the
 two SDKs are experimental previews: built from source, not published,

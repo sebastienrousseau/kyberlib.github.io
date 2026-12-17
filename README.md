@@ -22,7 +22,7 @@ Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/release
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/kyberlib/v1/images/kyberlib-com-0.0.26.png" alt="The kyberlib.com home page: a dark stage with the headline Quantum-safe key exchange. In ten lines of Rust., the cargo add kyberlib command and the Get started and Why kyberlib? buttons, beside a quantum computer render" width="100%" />
+  <img src="https://cloudcdn.pro/kyberlib/v1/images/kyberlib-com-0.0.27.png" alt="The kyberlib.com home page: a dark stage with the headline Quantum-safe key exchange. In ten lines of Rust., the cargo add kyberlib command and the Get started and Why kyberlib? buttons, beside a quantum computer render" width="100%" />
 </p>
 
 ---
