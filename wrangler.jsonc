@@ -3,7 +3,7 @@
 // assets). The top level deploys a preview to workers.dev only; the
 // production environment also takes over kyberlib.com.
 {
-  "name": "kyberlib-preview",
+  "name": "kyberlib-site-preview",
   "compatibility_date": "2026-11-30",
   "main": "worker/notFound.js",
   "assets": {
@@ -18,7 +18,7 @@
   "preview_urls": false,
   "env": {
     "production": {
-      "name": "kyberlib",
+      "name": "kyberlib-site",
       "workers_dev": false,
       "routes": [
         { "pattern": "kyberlib.com/*", "zone_name": "kyberlib.com" }

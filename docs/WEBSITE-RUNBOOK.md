@@ -12,6 +12,9 @@ Policy: <https://sebastienrousseau.com/about/#security>. Retired paths:
 <https://docs.kyberlib.com/kyberlib/index.html>, a zone rule.
 
 ## 1. Hosting and deploy
+- [x] Workers named by product and type
+  (2026-12-29: `kyberlib` is now `kyberlib-site` and `kyberlib-preview` is now
+  `kyberlib-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route kyberlib.com/*
   (`wrangler.jsonc`: `kyberlib-preview` on workers.dev, `env.production`
   `kyberlib` with route `kyberlib.com/*`, zone_name `kyberlib.com`;

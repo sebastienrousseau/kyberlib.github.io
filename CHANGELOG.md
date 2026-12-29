@@ -4,6 +4,14 @@
 
 All notable changes to kyberlib.com are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- The Cloudflare Workers say what they are: `kyberlib` is now `kyberlib-site` and
+  `kyberlib-preview` is now `kyberlib-site-preview`. The route and the site are
+  unchanged.
+
 ## [0.0.27] - 2026-12-17
 
 In lockstep with kyberlib 0.0.27.
